@@ -1,5 +1,44 @@
 # lg-tv-launcher
 
-An inputs-focused launcher for LG TVs. It runs through [Glasshouse](https://github.com/rorygallagher2024/glasshouse).
+A home screen for LG TVs that puts what is plugged in first: each input with its device's picture, logo and name. Apps are there too, one step away.
 
-The launcher code has not been added yet.
+It runs through [Glasshouse](https://github.com/rorygallagher2024/glasshouse), which puts it in place of LG's Home on a rooted TV. It has not been tried on a TV yet.
+
+## Try it on a computer
+
+With Node 22 or newer:
+
+```
+npm start
+```
+
+Open <http://localhost:8090>. A stand-in plays the TV. The arrow keys are the remote's, Enter is OK (hold it for options) and Escape is Back.
+
+- `?tv=simple` picks another stand-in TV: `mixed`, `simple`, `unknown`, `many`, `one`, `empty` or `none`.
+- `?layout=side-menu` shows one layout, even one that is not ready yet.
+- `?slow` starts as a TV that is still booting.
+- `FakeTV` in the browser's console plugs things in, covers the launcher and more: see [dev/glasshouse.js](dev/glasshouse.js).
+
+## Where things are
+
+| Folder | What it holds |
+| --- | --- |
+| `app/` | The launcher, exactly as it is packaged |
+| `app/core/` | What every layout shares: reading the TV, the remote, saved choices, the shared screens |
+| `app/layouts/` | One folder for each layout |
+| `app/devices/` | The device library: names, logos, pictures and name matching |
+| `dev/` | The stand-in for Glasshouse, and a small server |
+| `test/` | `npm test`. The browser tests need Playwright and are skipped without it |
+
+- [Adding a layout](docs/LAYOUTS.md)
+- [The device library's calls](docs/DEVICES.md)
+
+## Rules for everything in `app/`
+
+- **ES5 and old CSS.** The oldest TVs Glasshouse supports run Chromium 38. `npm test` checks.
+- **No device photos.** This repository is public and most product photos may not be shared. Drawings are fine. Photos are added when packaging, on your own computer.
+- **Nothing from the internet.** Fonts and pictures are bundled.
+
+## Credits
+
+The fonts are [Onest](https://github.com/simpals/onest) and [Instrument Sans](https://github.com/Instrument/instrument-sans), under the SIL Open Font License; each folder of fonts has its licence. Brand names and logos belong to their owners.

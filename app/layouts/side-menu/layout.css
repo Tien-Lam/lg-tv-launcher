@@ -1,0 +1,44 @@
+@font-face { font-family: 'Onest'; font-weight: 500; src: url(fonts/onest-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Onest'; font-weight: 600; src: url(fonts/onest-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Onest'; font-weight: 700; src: url(fonts/onest-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Onest Ext'; font-weight: 500; src: url(fonts/onest-latin-ext-500-normal.woff2) format('woff2'); unicode-range: U+100-2BA, U+300-36F, U+1E00-1EFF; }
+@font-face { font-family: 'Onest Ext'; font-weight: 600; src: url(fonts/onest-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+100-2BA, U+300-36F, U+1E00-1EFF; }
+@font-face { font-family: 'Onest Ext'; font-weight: 700; src: url(fonts/onest-latin-ext-700-normal.woff2) format('woff2'); unicode-range: U+100-2BA, U+300-36F, U+1E00-1EFF; }
+
+.side-menu { background: #2b211d; font-family: 'Onest', 'Onest Ext', sans-serif; }
+.layout-side-menu .toast { background: #ff9470; color: #2a1610; font-family: 'Onest', 'Onest Ext', sans-serif; }
+
+/* Inputs: rows scroll under the top edge, with room round them for the focus ring. */
+.side-menu .inputs { position: absolute; left: 1.76rem; top: 0; width: 17rem; height: 9.02rem; overflow: hidden; }
+.side-menu .rows { position: absolute; left: .2rem; top: .6rem; width: 16.6rem; transition: transform .2s; }
+.side-menu .tile { position: absolute; border-radius: .32rem; background: #7b6056; transition: background-color .2s; }
+.side-menu .tile.empty { background: #46382f; }
+.side-menu .tile.empty .shot, .side-menu .tile.empty .words { opacity: .55; }
+.side-menu .tile.focus { background: #a97560; box-shadow: 0 0 0 .08rem #ff9470; }
+.side-menu .tile.empty.focus { background: #5c493e; }
+.side-menu .shot { position: absolute; left: 0; right: 0; top: 0; bottom: 1.22rem; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+.side-menu .words { position: absolute; left: .3rem; right: .26rem; bottom: .26rem; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.side-menu .words .logo { margin-right: .22rem; }
+.side-menu .text { -webkit-flex: 1; flex: 1; min-width: 0; }
+.side-menu .name, .side-menu .port { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.side-menu .name { font-size: .35rem; line-height: .42rem; font-weight: 700; }
+.side-menu .port { margin-top: .02rem; font-size: .27rem; line-height: .33rem; font-weight: 500; color: #fff1ea; }
+.side-menu .none { position: absolute; left: 0; top: 3.4rem; width: 100%; text-align: center; font-size: .4rem; font-weight: 600; }
+
+.side-menu .app { position: absolute; top: 9.2rem; width: 3.112rem; height: 1.04rem; padding: 0 .22rem; border-radius: .2rem; background: #1c1512; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.side-menu .app.focus { box-shadow: 0 0 0 .07rem #ff9470; }
+.side-menu .app .app-icon { margin-right: .18rem; }
+.side-menu .app .title { -webkit-flex: 1; flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .28rem; line-height: .4rem; font-weight: 600; }
+
+.side-menu .shade { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #120c0a; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.side-menu .menu { position: absolute; left: 0; top: 0; width: 1.48rem; height: 100%; padding: .6rem .24rem; background: #1c1512; overflow: hidden; transition: width .22s; }
+.side-menu .time { height: 1.32rem; padding-left: .04rem; font-size: .34rem; line-height: .64rem; font-weight: 700; white-space: nowrap; }
+.side-menu .item { width: 1rem; height: 1rem; margin-bottom: .12rem; padding: 0 .27rem; border-radius: .24rem; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; color: #f6e8e1; font-size: .36rem; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.side-menu .item .icon { margin-right: .26rem; }
+.side-menu .item span { opacity: 0; }
+.side-menu .item.focus { background: #ff9470; color: #2a1610; }
+.side-menu.open .menu { width: 4rem; }
+.side-menu.open .shade { opacity: .55; }
+.side-menu.open .time { padding-left: .24rem; font-size: .64rem; }
+.side-menu.open .item { width: 3.52rem; }
+.side-menu.open .item span { opacity: 1; }

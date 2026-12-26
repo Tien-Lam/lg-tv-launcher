@@ -1,0 +1,12 @@
+{
+  "name": "lg-tv-launcher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An inputs-focused launcher for LG TVs, run through Glasshouse",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node dev/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

@@ -1,0 +1,31 @@
+/* Shared by every layout. 1rem is 100 design pixels on a 1920x1080 screen. */
+@font-face { font-family: 'Instrument Sans'; font-weight: 500; src: url(../fonts/instrument-sans-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Instrument Sans'; font-weight: 600; src: url(../fonts/instrument-sans-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Instrument Sans'; font-weight: 700; src: url(../fonts/instrument-sans-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Instrument Sans Ext'; font-weight: 500; src: url(../fonts/instrument-sans-latin-ext-500-normal.woff2) format('woff2'); unicode-range: U+100-2BA, U+300-36F, U+1E00-1EFF; }
+@font-face { font-family: 'Instrument Sans Ext'; font-weight: 600; src: url(../fonts/instrument-sans-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+100-2BA, U+300-36F, U+1E00-1EFF; }
+@font-face { font-family: 'Instrument Sans Ext'; font-weight: 700; src: url(../fonts/instrument-sans-latin-ext-700-normal.woff2) format('woff2'); unicode-range: U+100-2BA, U+300-36F, U+1E00-1EFF; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; background: #000; }
+body { font-size: .3rem; -webkit-user-select: none; user-select: none; }
+#stage {
+  position: absolute; left: 50%; top: 50%; width: 19.2rem; height: 10.8rem; margin: -5.4rem 0 0 -9.6rem;
+  overflow: hidden; color: #fff; font-family: 'Instrument Sans', 'Instrument Sans Ext', sans-serif;
+}
+.layout, .panel { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; }
+.picture, .logo, .icon { display: block; -webkit-flex: none; flex: none; }
+.app-icon { display: block; -webkit-flex: none; flex: none; border-radius: 22%; overflow: hidden; text-align: center; font-weight: 700; background: rgba(255, 255, 255, .16); }
+.app-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* Nothing moves behind another app. */
+.covered *, .covered { transition: none !important; animation-play-state: paused !important; }
+
+/* Messages. A layout can restyle them under its own class: .layout-side-menu .toast */
+.toast {
+  position: absolute; left: 50%; top: .56rem; max-width: 16rem; padding: .22rem .44rem; border-radius: .44rem;
+  -webkit-transform: translateX(-50%); transform: translateX(-50%);
+  background: #eaf2ff; color: #10223d; font-size: .36rem; line-height: .44rem; font-weight: 700; text-align: center;
+  opacity: 0; pointer-events: none;
+}
+.toast.on { opacity: 1; }
