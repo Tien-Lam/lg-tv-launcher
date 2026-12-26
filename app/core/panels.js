@@ -64,7 +64,12 @@
 
     function hide(hidden) {
       Launcher.closePanel(panel);
-      tv.setHidden('input', input, hidden, told(hidden ? input.name + ' is hidden. Settings can show it again.' : input.name + ' is shown again'));
+      tv.setHidden('input', input, hidden, function (err) {
+        var now = again(input);
+        // The dashboard can hide every input, or every empty one, which showing one does not undo.
+        if (!err && !hidden && now && now.hidden) return say(input.name + ' stays hidden: see Inputs on the Glasshouse dashboard’s Home tab', 5000);
+        told(hidden ? input.name + ' is hidden. Settings can show it again.' : input.name + ' is shown again')(err);
+      });
     }
 
     // The layout behind moves the input as the arrows are pressed.

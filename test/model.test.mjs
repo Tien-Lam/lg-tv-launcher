@@ -87,3 +87,27 @@ test('the dashboard offers exactly the layouts that are ready', () => {
   assert.deepEqual(layout.options.map((o) => o.value).sort(), ready.map((l) => l.id).sort());
   assert.equal(layout.default, DEFAULT_LAYOUT);
 });
+
+test('saved values that make no sense are left out', () => {
+  const read = (values) => structuredClone(model.saved(values));
+  for (const nothing of [undefined, null, 'x', [1], { inputs: 'x', ports: 7, history: { a: 1 }, last: {} }]) {
+    const s = read(nothing);
+    assert.deepEqual([s.inputs, s.ports, s.pictures, s.history, s.last, s.clock24], [{}, {}, {}, [], null, true]);
+  }
+  const src = 'data:image/webp;base64,AA';
+  const s = read({
+    inputs: { a: null, b: { name: 5, device: {}, asked: true }, c: { name: 'Den', device: 'ps5' } },
+    ports: { 1: null, 2: { device: 'ps5' }, 3: { device: 'ps5', name: 'PS5' } },
+    history: [null, 5, ['input'], ['input', 'a', 'soon'], ['input', 'a', 9]], last: 'a', layout: 'shelf', clock24: false,
+    'picture:a': true, 'picture:b': { src, w: 0, h: 5 }, 'picture:c': { src: 'http://example.com/x.png', w: 1, h: 1 }, 'picture:d': { src, w: 4, h: 3 },
+  });
+  assert.deepEqual(s, {
+    inputs: { a: {}, b: { asked: true }, c: { name: 'Den', device: 'ps5' } }, ports: { 3: { device: 'ps5', name: 'PS5' } },
+    history: [['input', 'a', 9]], last: 'a', layout: 'shelf', clock24: false, pictures: { d: { src, w: 4, h: 3 } },
+  });
+});
+
+test('an answer that is not a catalogue is not used', () => {
+  for (const c of [null, undefined, 'x', {}, { apps: [] }, { inputs: [] }]) assert.equal(model.catalogue(c), null);
+  assert.deepEqual(structuredClone(model.catalogue({ inputs: [null, { id: 'hdmi1' }], apps: [null] })), { inputs: [{ id: 'hdmi1' }], apps: [] });
+});
