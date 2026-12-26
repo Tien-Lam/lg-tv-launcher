@@ -94,11 +94,11 @@
         mark.appendChild(logo);
       }
 
-      var picture = item.picture, most = /\.svg$/.test(picture.src) ? 9 : MAX_ZOOM;
+      var picture = item.picture;
       var shot = el('div', 'shot', null, box), stand = el('div', 'stand', null, shot);
-      // Stand-in pictures have room round them, so a shadow would hang below.
-      if (picture.kind !== 'generic') el('div', 'shadow', null, stand);
-      var img = ui.picture(picture, Math.min(PICTURE_W, picture.w * most), Math.min(PICTURE_H, picture.h * most));
+      // A port is in the TV, not standing on anything.
+      if (!item.empty) el('div', 'shadow', null, stand);
+      var img = ui.picture(picture, Math.min(PICTURE_W, picture.w * MAX_ZOOM), Math.min(PICTURE_H, picture.h * MAX_ZOOM));
       // The owner's own pictures are often plain rectangles.
       if (!picture.kind && !item.live) img.className += ' own';
       // A picture that will not load takes its shadow with it.
