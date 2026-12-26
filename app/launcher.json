@@ -6,6 +6,7 @@
       "options": [
         { "value": "shelf", "label": "The shelf" },
         { "value": "one-at-a-time", "label": "One at a time" },
+        { "value": "four-doors", "label": "Four doors" },
         { "value": "right-now", "label": "Right now" },
         { "value": "side-menu", "label": "Side menu" }
       ],

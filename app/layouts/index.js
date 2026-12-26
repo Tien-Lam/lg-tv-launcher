@@ -8,7 +8,7 @@
 
     { id: 'one-at-a-time', name: 'One at a time', ready: true },
 
-    { id: 'four-doors', name: 'Four doors', ready: false },
+    { id: 'four-doors', name: 'Four doors', ready: true },
 
     { id: 'right-now', name: 'Right now', ready: true },
 

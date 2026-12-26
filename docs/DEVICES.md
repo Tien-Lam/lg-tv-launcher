@@ -70,4 +70,6 @@ node tools/package.mjs --photos <folder>   # with photos, for your own TV
 
 Only photos with a transparent background are used. The others show as a box on a tile, so those devices keep their drawings; add `--boxed` to use them anyway.
 
+`tools/devices/trim-photos.py` prepares that folder from the collected photos. It cuts off shadows and reflections under a device, so that it stands on the bottom edge of its picture.
+
 This writes a `.zip` to `dist/` for uploading on the Glasshouse dashboard, and leaves the same files unpacked beside it. The one with photos is named `-private`; don't attach it to a release. It needs Node.js 22.2 or later and nothing else.
