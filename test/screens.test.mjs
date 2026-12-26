@@ -147,3 +147,50 @@ test('a mouse or Magic Remote works too', { skip }, async () => {
   assert.equal(await t.panels(), 1);
   await t.close();
 });
+
+test('moving says the place, also where the layout does not show it', { skip }, async () => {
+  const t = await open('?tv=simple&layout=right-now');
+  const place = () => t.page.evaluate(() => document.querySelector('.options .body').textContent);
+  await t.hold();
+  await t.press('ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter');
+  assert.match(await place(), /Place 1 of 4/);
+  await t.press('ArrowRight');
+  assert.match(await place(), /Place 2 of 4/);
+  await t.close();
+});
+
+test('the wheel goes down the shared screens, whichever way it turns the layouts', { skip }, async () => {
+  const t = await open('?tv=simple');
+  await t.page.evaluate(() => window.Launcher.api.showSettings());
+  await t.page.mouse.move(1270, 710);
+  await t.page.mouse.wheel(0, 100);
+  await t.settle();
+  assert.equal(await t.focus(), 'Inputs');
+  await t.close();
+});
+
+test('showing an empty port does not promise what Glasshouse may refuse', { skip }, async () => {
+  const t = await open('?tv=simple');
+  await t.page.evaluate(() => window.Launcher.tv.setHidden('input', window.Launcher.tv.state.inputs[2], true, () => {}));
+  await t.settle();
+  await t.page.evaluate(() => window.Launcher.api.showOptions(window.Launcher.tv.state.hiddenInputs[0]));
+  await t.press('ArrowDown', 'Enter');
+  assert.match(await t.page.evaluate(() => document.querySelector('.toast.on').textContent), /unless Glasshouse is set to hide unused inputs/);
+  await t.close();
+});
+
+test('an input is still the last one opened after its device goes quiet', { skip }, async () => {
+  const t = await open('?tv=simple');
+  const last = () => t.page.evaluate(() => { const s = window.Launcher.tv.state; return s.inputs.findIndex((i) => i.key === s.last); });
+  await t.page.evaluate(() => window.Launcher.api.open(window.Launcher.tv.state.inputs[1]));
+  await t.settle();
+  await t.page.evaluate(() => window.FakeTV.plug(2, null));
+  await t.settle();
+  assert.equal(await last(), 1);
+  await t.page.evaluate(() => window.Launcher.api.open(window.Launcher.tv.state.inputs[1]));
+  await t.settle();
+  await t.page.evaluate(() => window.FakeTV.plug(2, 'PlayStation 5'));
+  await t.settle();
+  assert.equal(await last(), 1);
+  await t.close();
+});

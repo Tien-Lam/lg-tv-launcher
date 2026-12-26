@@ -87,3 +87,11 @@ test('the dashboard offers exactly the layouts that are ready', () => {
   assert.deepEqual(layout.options.map((o) => o.value).sort(), ready.map((l) => l.id).sort());
   assert.equal(layout.default, DEFAULT_LAYOUT);
 });
+
+test('a quiet device keeps the picture and the key it had', () => {
+  const saved = none();
+  saved.pictures['hdmi1|ps5'] = { src: 'own', w: 1, h: 1 };
+  saved.ports = structuredClone(model.ports(read([hdmi(1, 'PS5')]).inputs, saved));
+  const [i] = read([hdmi(1, 'HDMI 1')], saved).inputs;
+  assert.deepEqual([i.picture.src, i.key, i.was], ['own', 'hdmi1|hdmi 1', 'hdmi1|ps5']);
+});

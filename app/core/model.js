@@ -68,7 +68,7 @@
     if (!view.device && portName(raw.title) && !own.name && !picture && saved.ports[raw.port]) {
       before = saved.ports[raw.port];
       view.device = devices.get(before.device);
-      if (view.device) { view.recognised = 'remembered'; view.name = before.name; }
+      if (view.device) { view.recognised = 'remembered'; view.name = before.name; view.was = before.key; }
     }
     if (!view.device) {
       // A USB drive has a name of its own, and no model worth asking for.
@@ -87,7 +87,7 @@
 
   /*
    * saved: { inputs: { key: { device, name, asked } },
-   *          ports: { port: { device, name } }, pictures: { key: { src, w, h } } }
+   *          ports: { port: { device, name, key } }, pictures: { key: { src, w, h } } }
    */
   model.inputs = function (list, saved, devices) {
     var inputs = [], extras = [], tuner = null, hidden = [], perPort = {}, used = {}, i;
@@ -98,7 +98,7 @@
       var view = { id: raw.id, key: keyFor(raw, used), title: clean(raw.title), port: portLabel(raw), portNumber: raw.port || 0,
         empty: raw.unused === true, hidden: raw.hidden === true, shared: false };
       identify(view, raw, saved, devices);
-      view.picture = !view.empty && saved.pictures[view.key] || view.device.picture;
+      view.picture = !view.empty && (saved.pictures[view.key] || saved.pictures[view.was]) || view.device.picture;
       view.ask = view.recognised === 'unknown' && !(saved.inputs[view.key] || {}).asked;
       if (raw.port && !raw.unused) perPort[raw.port] = (perPort[raw.port] || 0) + 1;
       if (view.hidden) hidden.push(view); else inputs.push(view);
@@ -122,8 +122,8 @@
       v = all[i];
       if (!v.portNumber || v.shared || !v.device.id || portName(v.title) || v.recognised === 'remembered') continue;
       k = next[v.portNumber];
-      if (k && k.device === v.device.id && k.name === v.name) continue;
-      next[v.portNumber] = { device: v.device.id, name: v.name };
+      if (k && k.device === v.device.id && k.name === v.name && k.key === v.key) continue;
+      next[v.portNumber] = { device: v.device.id, name: v.name, key: v.key };
       changed = true;
     }
     return changed ? next : null;

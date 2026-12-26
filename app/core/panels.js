@@ -64,7 +64,8 @@
 
     function hide(hidden) {
       Launcher.closePanel(panel);
-      tv.setHidden('input', input, hidden, told(hidden ? input.name + ' is hidden. Settings can show it again.' : input.name + ' is shown again'));
+      tv.setHidden('input', input, hidden, told(hidden ? input.name + ' is hidden. Settings can show it again.'
+        : input.name + ' is shown again' + (input.empty ? ', unless Glasshouse is set to hide unused inputs' : '')));
     }
 
     // The layout behind moves the input as the arrows are pressed.
@@ -72,8 +73,14 @@
       ui.clear(body);
       body.style.height = 'auto';
       el('div', 'text', 'Press left or right to move it. Press OK when it is in place.', body);
-      var busy = false;
-      mode = { key: function (name) {
+      // Not every layout shows every step: Right now keeps its suggestion first.
+      var place = el('div', 'text', null, body), busy = false;
+      function update() {
+        var all = tv.state.inputs, at = model.indexOf(all, input.key);
+        place.textContent = at < 0 ? '' : 'Place ' + (at + 1) + ' of ' + all.length;
+      }
+      update();
+      mode = { update: update, key: function (name) {
         if (name === 'ok') Launcher.closePanel(panel);
         var by = name === 'left' || name === 'up' ? -1 : name === 'right' || name === 'down' ? 1 : 0;
         if (!by || busy) return name !== 'back';
@@ -117,6 +124,7 @@
     panel.update = function () {
       var now = again(input);
       if (now) { input = now; title.textContent = now.name; }
+      if (mode.update) mode.update();
     };
     main();
     Launcher.openPanel(panel);
