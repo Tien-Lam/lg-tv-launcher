@@ -42,3 +42,8 @@
 .right-now .button.focus { box-shadow: 0 0 0 .06rem #fff; }
 .right-now .button .title { position: absolute; left: 50%; top: .92rem; -webkit-transform: translateX(-50%); transform: translateX(-50%); white-space: nowrap; font-size: .28rem; line-height: .34rem; font-weight: 700; opacity: 0; }
 .right-now .button.focus .title { opacity: 1; }
+
+.layout-right-now .options .card { background: #22173f; font-family: 'Gabarito', 'Gabarito Ext', sans-serif; }
+.layout-right-now .options.moving .card { background: #fff; color: #161226; }
+.layout-right-now .options .row.focus { background: #fff; color: #161226; }
+.layout-right-now .options .field:focus { border-color: #e2725b; }

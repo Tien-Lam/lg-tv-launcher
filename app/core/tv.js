@@ -203,8 +203,18 @@
     if (at < 0 || !other) return cb(null);
     var ids = catalogue.inputs.map(function (i) { return i.id; });
     var a = ids.indexOf(input.id), b = ids.indexOf(other.id);
+    if (a < 0 || b < 0) return cb(null); // Its id has just changed: the next press has the new one.
     ids.splice(a, 1);
     ids.splice(b, 0, input.id);
-    shared('setOrder', ['input', ids], cb);
+    shared('setOrder', ['input', ids], function (err) {
+      // Shown before Glasshouse is read again, so that the next move starts from here.
+      if (!err) {
+        // What appeared in the meantime goes last, as Glasshouse puts it.
+        var place = function (i) { var at = ids.indexOf(i.id); return at < 0 ? ids.length : at; };
+        catalogue.inputs.sort(function (x, y) { return place(x) - place(y); });
+        build();
+      }
+      cb(err);
+    });
   };
 })();

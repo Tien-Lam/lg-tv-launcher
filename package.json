@@ -4,7 +4,7 @@
   "private": true,
   "description": "An inputs-focused launcher for LG TVs, run through Glasshouse",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": { "node": ">=22.2" },
   "scripts": {
     "start": "node dev/server.mjs",
     "test": "node --test test/*.test.mjs"

@@ -14,6 +14,8 @@ body { font-size: .3rem; -webkit-user-select: none; user-select: none; }
   overflow: hidden; color: #fff; font-family: 'Instrument Sans', 'Instrument Sans Ext', sans-serif;
 }
 .layout, .panel { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; }
+/* What a layout stacks stays under the panels, messages and dimming. */
+.layout { z-index: 0; }
 .picture, .logo, .icon { display: block; -webkit-flex: none; flex: none; }
 .app-icon { display: block; -webkit-flex: none; flex: none; border-radius: 22%; overflow: hidden; text-align: center; font-weight: 700; background: rgba(255, 255, 255, .16); }
 .app-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -29,6 +31,10 @@ body { font-size: .3rem; -webkit-user-select: none; user-select: none; }
   opacity: 0; pointer-events: none;
 }
 .toast.on { opacity: 1; }
+
+/* A screen left on is darkened, so that it does not wear into an OLED panel. */
+.dim { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #000; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.dim.on { opacity: .75; transition: opacity 3s; }
 
 /* The shared screens */
 .grid-box { position: absolute; overflow: hidden; }
@@ -52,6 +58,12 @@ body { font-size: .3rem; -webkit-user-select: none; user-select: none; }
 .options .row { font-size: .34rem; font-weight: 500; }
 .options .row.focus { background: #eaf2ff; color: #10223d; }
 .options .text { padding: .12rem .44rem .4rem; font-size: .32rem; line-height: .44rem; }
+/* Moving an input: a bar along the top, so that the layout can be seen. */
+.options.moving .veil { opacity: 0; }
+.options.moving .card { left: 50%; right: auto; top: .24rem; width: auto; padding: .2rem .2rem; -webkit-transform: translateX(-50%); transform: translateX(-50%); display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; background: #eaf2ff; color: #10223d; }
+.options.moving .title { max-width: 3.6rem; padding: 0 .3rem; font-size: .36rem; }
+.options.moving .text { padding: 0 .3rem 0 0; white-space: nowrap; }
+.options.moving ~ .toast { top: 1.3rem; }
 .options .field { display: block; width: 4.96rem; height: .92rem; margin: .16rem .44rem .1rem; padding: 0 .24rem; border: .05rem solid #6883b3; border-radius: .2rem; outline: none; background: #fff; color: #10223d; font: inherit; font-size: .34rem; font-weight: 600; }
 .options .field:focus { border-color: #ff9470; }
 

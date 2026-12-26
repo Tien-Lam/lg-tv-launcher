@@ -242,9 +242,10 @@
       i = again ? 0 : Launcher.model.indexOf(items, key);
       at = i >= 0 ? i : Math.max(0, Math.min(items.length - 1, at));
       key = items.length ? items[at].key : null;
-      drawHero();
       if (again) zone = 'inputs';
       if (zone === 'inputs' && items.length) show(); else toCorner(button);
+      // Last, as it measures: a tile measured before it is in focus would fade in again.
+      drawHero();
     }
 
     function tick() {

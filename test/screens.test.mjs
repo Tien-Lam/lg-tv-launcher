@@ -87,6 +87,60 @@ test('move, hide, and show again from Settings', { skip }, async () => {
   await t.close();
 });
 
+test('moves pressed before Glasshouse has been read again all count', { skip }, async () => {
+  const t = await open('?tv=mixed');
+  const first = (await t.inputs())[0];
+  await t.hold();
+  await t.press('ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter');
+  // Reading everything again never finishes, as on a TV slower than the presses.
+  await t.page.evaluate(() => { window.Glasshouse.channels = () => {}; });
+  for (const place of [1, 2, 3]) {
+    await t.page.keyboard.press('ArrowRight');
+    await t.page.waitForFunction(([name, at]) => window.Launcher.tv.state.inputs[at].name === name, [first, place], { timeout: 2000 });
+  }
+  await t.reload();
+  assert.equal((await t.inputs())[3], first);
+  await t.close();
+});
+
+test('a device that appears during a move does not jump to the front', { skip }, async () => {
+  const t = await open('?tv=simple');
+  const [first, second] = await t.inputs();
+  const names = await t.page.evaluate(() => new Promise((done) => {
+    const { tv } = window.Launcher, { setOrder } = window.Glasshouse;
+    window.Glasshouse.setOrder = (kind, ids, cb) => setTimeout(() => setOrder(kind, ids, cb), 300);
+    tv.move(tv.state.inputs[0], 1, () => done(tv.state.inputs.map((i) => i.name)));
+    window.FakeTV.plug(3, 'Xbox');
+  }));
+  assert.deepEqual(names.slice(0, 2), [second, first]);
+  assert.equal(names.length, 4);
+  assert.ok(names.includes('Xbox'));
+  await t.close();
+});
+
+test('Settings says which layout is in use as soon as it changes', { skip }, async () => {
+  const t = await open('?tv=simple');
+  await t.page.evaluate(() => window.Launcher.api.showSettings());
+  await t.press('ArrowRight', 'Enter');
+  await t.page.waitForFunction(() => window.Launcher.layoutInUse() === 'shelf');
+  await t.settle();
+  assert.equal(await t.focus(), 'The shelf, in use');
+  await t.close();
+});
+
+test('a layout chosen while an app is open is told it is covered', { skip }, async () => {
+  const t = await open('?tv=simple');
+  await t.page.evaluate(() => {
+    window.told = [];
+    window.Launcher.addLayout('shelf', () => ({ update() {}, key() {}, covered(now) { window.told.push(now); } }));
+    window.FakeTV.cover(true);
+    window.FakeTV.dashboard('layout', 'shelf');
+  });
+  await t.page.waitForFunction(() => window.Launcher.layoutInUse() === 'shelf');
+  assert.deepEqual(await t.page.evaluate(() => window.told), [true]);
+  await t.close();
+});
+
 test('Back leaves each screen, and Home leaves them all', { skip }, async () => {
   const t = await open('?tv=mixed');
   for (const show of ['showApps', 'showSettings']) {
@@ -146,4 +200,37 @@ test('a mouse or Magic Remote works too', { skip }, async () => {
   await t.page.mouse.up();
   assert.equal(await t.panels(), 1);
   await t.close();
+});
+
+test('a screen left on is darkened until the remote is used', { skip }, async () => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  const page = await context.newPage();
+  await page.clock.install();
+  // The shelf stacks its focused name over the others, which must not lift it over the darkening.
+  await page.goto(site.url + '?tv=simple&layout=shelf');
+  await page.waitForFunction(() => window.Launcher.tv.state.ready && document.querySelector('.tag.focus'));
+  const dimmed = () => page.evaluate(() => document.querySelector('.dim').classList.contains('on'));
+  await page.clock.runFor(4 * 60000);
+  await page.keyboard.press('ArrowRight');
+  await page.clock.runFor(4 * 60000);
+  assert.equal(await dimmed(), false);
+  await page.clock.runFor(3 * 60000);
+  assert.equal(await dimmed(), true);
+  assert.equal(await page.evaluate(() => {
+    document.querySelector('.dim').style.pointerEvents = 'auto';
+    const r = document.querySelector('.tag.focus').getBoundingClientRect();
+    return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).className;
+  }), 'dim on');
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await dimmed(), false);
+  // Behind an app nothing is darkened, and coming back starts the wait again.
+  await page.evaluate(() => window.FakeTV.cover(true));
+  await page.clock.runFor(12 * 60000);
+  assert.equal(await dimmed(), false);
+  await page.evaluate(() => window.FakeTV.cover(false));
+  await page.clock.runFor(4 * 60000);
+  assert.equal(await dimmed(), false);
+  await page.clock.runFor(2 * 60000);
+  assert.equal(await dimmed(), true);
+  await context.close();
 });
