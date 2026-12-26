@@ -27,7 +27,7 @@ body { font-size: .3rem; -webkit-user-select: none; user-select: none; }
 .toast {
   position: absolute; left: 50%; top: .56rem; max-width: 16rem; padding: .22rem .44rem; border-radius: .44rem;
   -webkit-transform: translateX(-50%); transform: translateX(-50%);
-  background: #eaf2ff; color: #10223d; font-size: .36rem; line-height: .44rem; font-weight: 700; text-align: center;
+  background: #eaf2ff; color: #10223d; font-size: .36rem; line-height: .44rem; font-weight: 700; text-align: center; word-wrap: break-word;
   opacity: 0; pointer-events: none;
 }
 .toast.on { opacity: 1; }

@@ -178,6 +178,18 @@ test('shelf: a press either shows or leaves the order alone, for devices of all 
   await close();
 });
 
+test('right-now: an app covering a move leaves the focus on the input being moved', { skip }, async () => {
+  const { page, close } = await open('?layout=right-now&tv=simple');
+  await five(page);
+  const focused = () => page.evaluate(() => document.querySelector('.tile.focus .label').textContent);
+  for (let i = 0; i < 5 && await focused() !== 'Xbox'; i++) await page.keyboard.press('ArrowRight');
+  await startMove(page, 'Xbox');
+  await page.evaluate(() => { window.FakeTV.cover(true); window.FakeTV.cover(false); });
+  await settle(page);
+  assert.equal(await focused(), 'Xbox');
+  await close();
+});
+
 test('an input moved from Settings goes one place at a time, whatever the layout', { skip }, async () => {
   for (const id of ['shelf', 'four-doors']) {
     const { page, close } = await open(`?layout=${id}&tv=simple`);

@@ -6,7 +6,8 @@
   var Launcher = window.Launcher;
   var ui = Launcher.ui, tv = Launcher.tv, model = Launcher.model;
   var stage = document.getElementById('stage');
-  var registered = {}, current = null, loading = null;
+  var registered = {}, current = null, loading = null, broken = {};
+  var chosen, announced = null; // The layout saved, and the one to say is in use once it is
   var panels = [];
   var covered = false, moving = false;
 
@@ -111,10 +112,19 @@
   // For trying out one that is not ready: ?layout=four-doors
   var tried = /[?&]layout=([a-z-]+)/.exec(location.search);
 
+  // The layout chosen, or if it will not load the one on screen, the default or any other. Null when none will.
   function wanted() {
-    var layout = tried ? find(tried[1]) : find(tv.state.settings.layout);
-    return layout && (layout.ready || tried) ? layout.id : Launcher.DEFAULT_LAYOUT;
+    var layout = tried ? find(tried[1]) : find(tv.state.settings.layout), i;
+    if (layout && (layout.ready || tried)) {
+      if (!broken[layout.id]) return layout.id;
+      if (working()) return current.id;
+    }
+    if (!broken[Launcher.DEFAULT_LAYOUT]) return Launcher.DEFAULT_LAYOUT;
+    for (i = 0; i < Launcher.LAYOUTS.length; i++) if (Launcher.LAYOUTS[i].ready && !broken[Launcher.LAYOUTS[i].id]) return Launcher.LAYOUTS[i].id;
+    return null;
   }
+
+  function working() { return !!(current && current.layout.update); }
 
   function call(name, a, b) {
     if (current && current.layout[name]) return current.layout[name](a, b);
@@ -138,23 +148,26 @@
     current = null;
   }
 
+  // Not tried again until a layout is chosen.
   function failed(id, err) {
     loading = null;
     if (window.console) console.error('Layout ' + id + ' failed', err);
-    tried = null;
-    if (id === Launcher.DEFAULT_LAYOUT) return say('The layout could not be loaded', 0);
+    broken[id] = true;
+    announced = null;
+    if (!wanted()) return say('No layout could be loaded. Hold Home for LG’s Home.', 0);
     say('That layout could not be loaded', 5000);
-    tv.state.settings.layout = Launcher.DEFAULT_LAYOUT;
     useLayout();
   }
 
   // Only the layout in use is loaded: its style and script are fetched here.
   function useLayout() {
     var id = wanted();
-    if (loading === id || (!loading && current && current.id === id)) return;
+    if (!id || loading === id) return;
+    if (working() && current.id === id) { loading = null; return; } // Anything on its way is no longer wanted
     loading = id;
     var style = ui.el('link'), base = 'layouts/' + id + '/', waiting = 2;
     function ready() {
+      if (loading !== id && style.parentNode) document.head.removeChild(style); // Another was chosen meanwhile
       if (--waiting || loading !== id) return;
       drop();
       loading = null;
@@ -173,6 +186,8 @@
         current.layout = {};
         return failed(id, e);
       }
+      if (/^No layout/.test(toast.textContent)) say('');
+      announce();
       updatePanels(); // Settings says which layout is in use.
     }
     function broke() {
@@ -193,7 +208,18 @@
   }
 
   Launcher.layoutInUse = function () { return current && current.id; };
-  Launcher.chooseLayout = function (id, cb) { tried = null; tv.setSetting('layout', id, cb); };
+  function announce() {
+    if (loading || !current || current.id !== announced) return;
+    say(find(announced).name + ' is in use');
+    announced = null;
+  }
+  Launcher.chooseLayout = function (id, cb) {
+    tried = null;
+    broken = {};
+    announced = id;
+    tv.setSetting('layout', id, cb);
+    announce();
+  };
 
   // ---- Events
   function key(name) {
@@ -212,6 +238,8 @@
 
   function update(state) {
     if (/^Waiting/.test(toast.textContent)) say('');
+    // With nothing on screen, all of them are tried again.
+    if (state.settings.layout !== chosen || !wanted()) { chosen = state.settings.layout; broken = {}; }
     useLayout();
     if (current && !loading) call('update', state);
     updatePanels();

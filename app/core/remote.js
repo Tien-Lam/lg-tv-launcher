@@ -25,7 +25,8 @@
         }
         if (e.keyCode === OK) {
           e.preventDefault();
-          if (down) return;
+          // A repeat without a press here began somewhere else: in a text field, or before an app closed.
+          if (down || e.repeat) return;
           down = true;
           held = false;
           timer = setTimeout(function () { held = true; send('hold'); }, HOLD_MS);

@@ -12,7 +12,7 @@ before(async () => { if (!skip) { site = await serve({ port: 0 }); browser = awa
 after(async () => { await browser?.close(); site?.server.close(); });
 
 // change(Glasshouse) runs before the launcher starts. store is what was saved earlier.
-async function open(t, tv, { store, change, layout } = {}) {
+async function open(t, tv, { store, change, layout, missing } = {}) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   t.after(() => context.close());
   const page = await context.newPage();
@@ -28,8 +28,9 @@ async function open(t, tv, { store, change, layout } = {}) {
       await route.fulfill({ response, body: `${await response.text()}\n(${change})(window.Glasshouse);` });
     });
   }
+  if (missing) await page.route(missing, (route) => route.abort());
   await page.goto(`${site.url}?tv=${tv}${layout ? `&layout=${layout}` : ''}`);
-  await page.waitForFunction(() => window.Launcher.tv.state.ready && document.querySelector('.layout *'), null, { timeout: 5000 });
+  await page.waitForFunction(() => window.Launcher.tv.state.ready && document.querySelector('.layout *, .toast.on'), null, { timeout: 5000 });
   return { page, errors, names: () => page.evaluate(() => window.Launcher.tv.state.inputs.map((i) => i.name)) };
 }
 const toast = (page, text) => page.waitForFunction((re) => new RegExp(re).test(document.querySelector('.toast.on')?.textContent), text, { timeout: 3000 });
@@ -212,4 +213,91 @@ test('a quiet device is still known after a restart', { skip }, async (t) => {
   await page.reload();
   await page.waitForFunction(() => window.Launcher.tv.state.ready);
   assert.equal((await names())[0], before);
+});
+
+test('holding OK to save a name does not press what is behind', { skip }, async (t) => {
+  const { page, names } = await open(t, 'simple');
+  await page.evaluate(() => window.Launcher.api.showOptions(window.Launcher.tv.state.inputs[0]));
+  for (const k of ['ArrowDown', 'ArrowDown', 'Enter']) await page.keyboard.press(k);
+  await page.keyboard.type('Den');
+  await page.keyboard.down('Enter');
+  await page.keyboard.down('Enter'); // a repeat, as from a held key
+  await page.waitForTimeout(700);
+  await page.keyboard.up('Enter');
+  assert.equal((await names())[0], 'Den');
+  assert.equal(await page.locator('.panel').count(), 0);
+  assert.deepEqual(await page.evaluate(() => window.FakeTV.opened), []);
+});
+
+test('an app without an icon shows a whole first letter', { skip }, async (t) => {
+  const { page } = await open(t, 'simple');
+  const letter = (title) => page.evaluate((x) => window.Launcher.ui.appIcon({ title: x }, 50).textContent, title);
+  assert.deepEqual([await letter('\u{1F3AE} Games'), await letter('plex'), await letter('')], ['\u{1F3AE}', 'P', '?']);
+});
+
+test('a message with a long unbroken name stays on its card', { skip }, async (t) => {
+  const { page } = await open(t, 'simple');
+  await page.evaluate(() => window.Launcher.api.say(`Switching to ${'W'.repeat(90)}`));
+  assert.ok(await page.evaluate(() => { const e = document.querySelector('.toast'); return e.scrollWidth <= e.clientWidth; }));
+});
+
+test('a layout that will not load is replaced once', { skip }, async (t) => {
+  let asked = 0;
+  const { page } = await open(t, 'simple', { store: { layout: 'shelf' }, missing: (url) => url.pathname.endsWith('/shelf/layout.js') && !!++asked });
+  await page.waitForSelector('#stage.layout-side-menu');
+  await page.evaluate(() => new Promise((done) => window.Launcher.tv.refresh(done)));
+  await page.waitForTimeout(200);
+  assert.equal(asked, 1);
+  assert.equal(await page.evaluate(() => window.Launcher.layoutInUse()), 'side-menu');
+});
+
+test('a layout chosen again on the dashboard is tried again', { skip }, async (t) => {
+  let failures = 1;
+  const { page } = await open(t, 'simple', { store: { layout: 'shelf' }, missing: (url) => url.pathname.endsWith('/shelf/layout.js') && failures-- > 0 });
+  await page.waitForSelector('#stage.layout-side-menu');
+  for (const id of ['four-doors', 'shelf']) {
+    await page.evaluate((x) => window.FakeTV.dashboard('layout', x), id);
+    await page.waitForSelector(`#stage.layout-${id}`);
+  }
+});
+
+test('another layout stands in when even the default will not load', { skip }, async (t) => {
+  let asked = 0;
+  const { page } = await open(t, 'simple', { missing: (url) => url.pathname.endsWith('/side-menu/layout.js') && !!++asked });
+  await page.waitForSelector('#stage.layout-shelf');
+  await page.evaluate(() => new Promise((done) => window.Launcher.tv.refresh(done)));
+  assert.equal(asked, 1);
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.FakeTV.opened.length === 1);
+});
+
+test('Settings says a layout is in use only when it is', { skip }, async (t) => {
+  const { page } = await open(t, 'simple', { missing: '**/shelf/layout.js' });
+  await page.waitForSelector('#stage.layout-side-menu');
+  const choose = (id) => page.evaluate((x) => new Promise((done) => window.Launcher.chooseLayout(x, done)), id);
+  await choose('shelf');
+  await page.waitForTimeout(200);
+  await toast(page, 'could not be loaded');
+  await choose('four-doors');
+  await toast(page, 'Four doors is in use');
+  assert.equal(await page.locator('link[href*="layouts/"]').count(), 1);
+});
+
+test('a failed choice keeps the layout on screen', { skip }, async (t) => {
+  const { page } = await open(t, 'simple', { store: { layout: 'four-doors' }, missing: '**/side-menu/layout.js' });
+  await page.waitForSelector('#stage.layout-four-doors');
+  await page.evaluate(() => new Promise((done) => window.Launcher.chooseLayout('side-menu', done)));
+  await toast(page, 'could not be loaded');
+  await page.waitForTimeout(200);
+  assert.equal(await page.locator('#stage.layout-four-doors').count(), 1);
+});
+
+test('comes back by itself after every layout failed', { skip }, async (t) => {
+  let down = true;
+  const { page } = await open(t, 'simple', { missing: (url) => down && /\/layouts\/.*\/layout\./.test(url.pathname) });
+  await toast(page, 'No layout could be loaded');
+  down = false;
+  await page.evaluate(() => { window.FakeTV.cover(true); window.FakeTV.home(); });
+  await page.waitForSelector('#stage.layout-side-menu');
+  assert.equal(await page.locator('.toast.on').count(), 0);
 });
