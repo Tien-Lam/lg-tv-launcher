@@ -118,28 +118,30 @@
 
     // items is what the row shows: the suggestion, the other inputs, then Live TV.
     var state = null, items = [], tiles = [], buttons = [], suggestion = null, heading = null;
-    var zone = 'inputs', key = null, at = 0, button = 0, touched = 0, timer = null, sky = null, moving = false;
+    var zone = 'inputs', key = null, at = 0, button = 0, touched = 0, timer = null, sky = null, moving = false, from = 0, first = 0, byPointer = false;
 
     function idle() { return Math.abs(new Date().getTime() - touched) > IDLE_MS; }
     function touch() { touched = new Date().getTime(); }
 
     // ---- Focus
-    function show() {
+    function show(pointed) {
       var i;
       for (i = 0; i < tiles.length; i++) ui.toggle(tiles[i], 'focus', i === at);
       for (i = 0; i < buttons.length; i++) ui.toggle(buttons[i].el, 'focus', zone === 'corner' && i === button);
       ui.toggle(root, 'in-corner', zone === 'corner');
-      var first = Math.max(0, Math.min(at - Math.floor(FIT / 2), items.length - FIT));
-      row.style.transform = 'translateX(' + ui.px(-first * STEP) + ')';
+      // The tile cut off by the edge would leave from under a pointer on it.
+      if (!pointed) first = ui.inSight(first, at, FIT, items.length);
+      ui.slide(row, 'translateX(' + ui.px(-first * STEP) + ')');
     }
-    function toInput(i) {
+    function toInput(i, pointed) {
       if (!items.length) return toCorner(button);
       var before = key;
       zone = 'inputs';
+      byPointer = !!pointed;
       at = i;
       key = items[at].key;
       if (key !== before) drawHero();
-      show();
+      show(pointed);
     }
     function toCorner(i) {
       zone = 'corner';
@@ -152,7 +154,10 @@
       if (!items.length) return;
       if (items[at].liveTv) api.openLiveTv(); else api.open(items[at]);
     }
-    function options() { if (items.length && !items[at].liveTv) api.showOptions(items[at]); }
+    function options() {
+      if (!items.length) return;
+      if (items[at].liveTv) open(); else api.showOptions(items[at]);
+    }
 
     // ---- The large input
     function shot(item, w, h) { return item.liveTv ? ui.icon('tv', Math.min(w, h) * 0.6) : ui.picture(item.picture, w, h); }
@@ -181,7 +186,10 @@
       } else if (item.empty) {
         line = 'Nothing plugged into';
         why = (item.name === item.port ? '' : item.port + '. ') + 'Whatever you plug in shows up here.';
-      } else if (suggestion && item.key === suggestion.key) { line = suggestion.line; why = suggestion.why || item.label; }
+      } else if (suggestion && item.key === suggestion.key) { 
+        line = suggestion.line;
+        why = suggestion.why ? (item.port ? item.port + '. ' : '') + suggestion.why : item.label;
+      }
 
       var stand = el('div', 'stand', null, hero);
       if (!item.liveTv) el('div', 'shadow', null, stand);
@@ -195,13 +203,17 @@
     }
 
     // ---- The row and the corner
-    function shortName(item) { return item.name.replace(/^Nintendo /, '').replace(/^PlayStation (\d)/, 'PS$1'); }
+    // Two of the same say where they are instead: their pictures and the large name say what.
+    function shortName(item) {
+      var twins = items.filter(function (x) { return x.name === item.name; }).length > 1;
+      return twins && item.port ? item.port : item.name.replace(/^Nintendo /, '').replace(/^PlayStation (\d)/, 'PS$1');
+    }
     function drawTile(item, i) {
       var tile = el('div', 'tile' + (item.empty ? ' empty' : ''), null, row);
       tile.style.left = ui.px(LEFT + i * STEP);
       el('div', 'shot', null, tile).appendChild(shot(item, 190, 112));
       el('div', 'label', shortName(item), tile);
-      ui.pointer(tile, { focus: function () { touch(); toInput(i); }, ok: open, hold: options });
+      ui.pointer(tile, { focus: function () { touch(); toInput(i, true); }, ok: open, hold: options });
       return tile;
     }
 
@@ -229,6 +241,7 @@
         suggestion = suggest(state, now);
         first = suggestion ? Launcher.model.indexOf(state.inputs, suggestion.key) : -1;
       }
+      var had = items.length, was = at;
       items = state.inputs.slice();
       // While one is being moved the row is in the owner's order, to show where it goes.
       if (first > 0 && !moving) items.unshift(items.splice(first, 1)[0]);
@@ -241,7 +254,7 @@
       at = i >= 0 ? i : Math.max(0, Math.min(items.length - 1, at));
       key = items.length ? items[at].key : null;
       if (again) zone = 'inputs';
-      if (zone === 'inputs' && items.length) show(); else toCorner(button);
+      if (zone === 'inputs' && items.length) show(byPointer && !again && at === was && items.length === had); else toCorner(button);
       // Last, as these measure: a tile measured before it is in focus would fade in again.
       drawHero();
       tiles.forEach(function (tile, j) { ui.shorten(tile.lastChild, { name: shortName(items[j]), device: items[j].device }); });
@@ -288,7 +301,7 @@
           if (name === 'left') toCorner(button - 1);
           else if (name === 'right') toCorner(button + 1);
           else if (name === 'down' || name === 'back') toInput(at);
-          else if (name === 'ok') buttons[button].ok();
+          else if (name === 'ok' || name === 'hold') buttons[button].ok();
         } else if (name === 'left') step(-1);
         else if (name === 'right') step(1);
         else if (name === 'up') toCorner(button);
@@ -296,7 +309,14 @@
         else if (name === 'ok') open();
         else if (name === 'hold') options();
       },
-      moving: function (now) { moving = now; if (state) arrange(false); },
+      moving: function (now) {
+        var place = Launcher.model.indexOf(state.inputs, key);
+        if (now) from = place;
+        // It goes back to the front, which would look as if the move had failed.
+        else if (suggestion && key === suggestion.key && place !== from) api.say('Moved to place ' + (place + 1) + '. The suggestion still comes first.', 4000);
+        moving = now;
+        arrange(false);
+      },
       home: restart,
       covered: function (now) {
         if (now) return clearTimeout(timer);

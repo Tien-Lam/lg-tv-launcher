@@ -16,7 +16,7 @@
 
 .right-now .clock { position: absolute; left: .96rem; top: .64rem; font-size: .38rem; line-height: .46rem; font-weight: 500; white-space: pre; }
 
-.right-now .hero { position: absolute; left: 10rem; top: 1.5rem; width: 8.24rem; height: 5.9rem; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+.right-now .hero { position: absolute; left: 10rem; top: 1.62rem; width: 8.24rem; height: 5.9rem; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
 .right-now .stand { position: relative; }
 .right-now .stand .picture { position: relative; }
 .right-now .shadow { position: absolute; left: 3%; right: 3%; bottom: -.34rem; height: .76rem; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)); }

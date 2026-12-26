@@ -18,9 +18,10 @@
 
   // The longest side in centimetres, for a device whose size is not known.
   // Soundbars are shorter than in life: a real one would fill the shelf.
-  var TYPICAL = { consoles: 30, streaming: 19, 'tv-boxes': 26, computers: 36, handhelds: 28, discs: 43, sound: 48,
+  var TYPICAL = { consoles: 30, streaming: 15, 'tv-boxes': 26, computers: 36, handhelds: 28, discs: 43, sound: 48,
     receivers: 43, retro: 22, phones: 15, cameras: 14, adapters: 13, other: 16 };
   var UNKNOWN = 22, EMPTY = 12, SMALLEST = 9;
+  var LEAST = { streaming: 15 }; // Their pictures often have the remote in them too.
 
   function sum(list) { return list.reduce(function (n, thing) { return n + thing.slot; }, 0); }
 
@@ -32,7 +33,7 @@
     var longest = Math.max(p.w, p.h);
     // A tall device beside its controller is still as high as it is tall.
     if (size && !input.empty && size.h > size.w && p.w < p.h * 1.5) longest = p.h;
-    var r = Math.max(cm, SMALLEST) * CM / longest;
+    var r = Math.max(cm, !input.empty && LEAST[input.device.category] || SMALLEST) * CM / longest;
     return ui.fit(p, Math.min(p.w * r, 620), Math.min(p.h * r, SHELVES[0].h));
   }
 
@@ -105,13 +106,10 @@
 
     var state = null, things = [], rows = [[], []], spines = [];
     // Focus is on a thing, by its key, or on a spine while `inApps`.
-    var inApps = false, key = null, at = 0, spine = 0;
+    var inApps = false, lit = false, key = null, at = 0, spine = 0;
     var LIVE = 'live tv';
 
-    function indexOf(k) {
-      for (var i = 0; i < things.length; i++) if (things[i].key === k) return i;
-      return -1;
-    }
+    function indexOf(k) { return Launcher.model.indexOf(things, k); }
 
     // ---- Drawing focus
     function heading(logo, title, where) {
@@ -141,6 +139,8 @@
         y = t.y - t.h / 2;
         heading(t.logo, t.name, t.label);
       }
+      light.style.transition = lit ? '' : 'none';
+      lit = true;
       light.style.webkitTransform = light.style.transform = 'translate(' + ui.px(x) + ',' + ui.px(y) + ')';
     }
 
@@ -230,14 +230,14 @@
         else go(nearest(rows[0], t.x));
       }
       else if (name === 'ok') t.ok();
-      else if (name === 'hold' && t.hold) t.hold();
+      else if (name === 'hold') (t.hold || t.ok)();
     }
 
     function spineKey(name) {
       if (name === 'left') toSpine(spine - 1);
       else if (name === 'right') { if (spine < spines.length - 1) toSpine(spine + 1); else go(rows[0][0] || rows[1][0]); }
       else if (name === 'down') go(nearest(rows[1], SPINE_X + spine * SPINE_STEP));
-      else if (name === 'ok') spines[spine].ok();
+      else if (name === 'ok' || name === 'hold') spines[spine].ok();
       else if (name === 'back') toThing(at);
     }
 
@@ -246,6 +246,12 @@
       key: function (name) {
         if (!state) return;
         if (inApps) spineKey(name); else thingKey(name);
+      },
+      // The wheel goes along the upper shelf, the lower one, then the apps.
+      wheel: function (by) {
+        if (!state) return;
+        var all = rows[0].concat(rows[1]), i = (inApps ? all.length + spine : all.indexOf(things[at])) + by;
+        if (i >= all.length) toSpine(i - all.length); else go(all[Math.max(0, i)]);
       },
       // The owner's order runs over both shelves, so past the first one that gives it another place.
       beside: function (input, by) {

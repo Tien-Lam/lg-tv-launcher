@@ -1,6 +1,6 @@
 /*
  * The remote's keys, as names: left, right, up, down, ok, back, and hold for OK
- * held down. The Magic Remote's wheel sends the arrows. On a computer, Enter is
+ * held down. The Magic Remote's wheel goes to Launcher.wheel, or sends up and down. On a computer, Enter is
  * OK and Escape or Backspace is Back.
  */
 (function () {
@@ -50,9 +50,7 @@
 
       if (window.Glasshouse.onWheel) {
         window.Glasshouse.onWheel(function (step, direction) {
-          // The shared screens are lists, which only up and down go through.
-          if (direction === 'vertical' || Launcher.panelOpen()) send(step > 0 ? 'down' : 'up');
-          else send(step > 0 ? 'right' : 'left');
+          if (direction === 'vertical') send(step > 0 ? 'down' : 'up'); else Launcher.wheel(step);
         });
       }
     },

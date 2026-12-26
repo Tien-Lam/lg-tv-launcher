@@ -33,7 +33,7 @@ curl --data-binary @dist/lg-input-launcher.zip -H 'Content-Type: application/oct
 curl -d '{"choose":"own"}' -H 'Content-Type: application/json' http://localhost:8080/api/home/launcher
 ```
 
-Then open <http://localhost:8080/home/launcher/>. Package and upload again after each change. `FakeTV` isn't there, so try covering the launcher in the browser only.
+Then open <http://localhost:8080/home/launcher/>. Choose the layout in the launcher's Settings, as Glasshouse drops `?layout=` from the address. Package and upload again after each change. `FakeTV` isn't there, so try covering the launcher in the browser only.
 
 ## The four reviews
 

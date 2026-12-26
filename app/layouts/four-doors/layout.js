@@ -24,7 +24,7 @@
     var state = null, doors = [], order = [], items = [];
     var shutWidth = 0, openWidth = WIDTH;
     // Where focus is: on an input, followed by its key, or in the rail.
-    var railed = false, key = null, input = 0, item = 0, live = false;
+    var railed = false, key = null, input = 0, item = 0, live = false, pickTop = 0;
 
     function doorOf(i) {
       for (var d = doors.length - 1; d > 0; d--) if (i >= doors[d].first) return d;
@@ -125,8 +125,8 @@
           ui.toggle(door.picks[i], 'focus', door.first + i === input && !railed);
         }
         // Two rows fit: keep the chosen one among them.
-        var row = Math.floor((input - door.first) / COLS), last = Math.ceil(door.picks.length / COLS) - 1;
-        door.rows.style.transform = 'translateY(' + ui.px(-Math.max(0, Math.min(row, last - 1)) * (pickHeight(door) + GAP)) + ')';
+        pickTop = ui.inSight(pickTop, Math.floor((input - door.first) / COLS), 2, Math.ceil(door.picks.length / COLS));
+        ui.slide(door.rows, 'translateY(' + ui.px(-pickTop * (pickHeight(door) + GAP)) + ')');
       }
       for (i = 0; i < items.length; i++) ui.toggle(items[i].el, 'focus', railed && i === item);
       ui.toggle(root, 'railed', railed);
@@ -232,7 +232,7 @@
 
     function inputKey(name) {
       var door = doors[doorOf(input)], at = input - door.first, count = door.inputs.length;
-      if (name === 'left') { if (input) toInput(input - 1); }
+      if (name === 'left') { if (input) toInput(input - 1); else toRail(item); }
       else if (name === 'right') { if (input < order.length - 1) toInput(input + 1); else toRail(item); }
       else if (name === 'up') { if (at >= COLS) toInput(input - COLS); }
       else if (name === 'down') {
@@ -243,10 +243,10 @@
     }
 
     function railKey(name) {
-      if (name === 'up') toRail(item - 1);
-      else if (name === 'down') toRail(item + 1);
+      if (name === 'up') toRail((item || items.length) - 1); // Round to Settings, the last
+      else if (name === 'down') toRail((item + 1) % items.length);
       else if (name === 'left' || name === 'back') toInput(input);
-      else if (name === 'ok') items[item].ok();
+      else if (name === 'ok' || name === 'hold') items[item].ok();
     }
 
     return {
@@ -254,6 +254,12 @@
       key: function (name) {
         if (!state) return;
         if (railed) railKey(name); else inputKey(name);
+      },
+      // The wheel goes through the doors and on down the rail.
+      wheel: function (by) {
+        if (!state) return;
+        var i = (railed ? order.length + item : input) + by;
+        if (i >= order.length) toRail(i - order.length); else toInput(i);
       },
       // What to move an input past: the next in its door, then the next door.
       beside: function (input, by) {

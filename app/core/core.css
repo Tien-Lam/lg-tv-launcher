@@ -74,7 +74,7 @@ body { font-size: .3rem; -webkit-user-select: none; user-select: none; }
 .picker .side .row { font-size: .3rem; }
 .picker .device .shot { height: 2.1rem; }
 /* Two lines: models often differ only in their last word. */
-.picker .device .name { height: .72rem; margin-top: .1rem; overflow: hidden; white-space: normal; font-size: .28rem; line-height: .36rem; font-weight: 600; text-align: center; }
+.picker .device .name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-height: .72rem; margin-top: .1rem; overflow: hidden; white-space: normal; font-size: .28rem; line-height: .36rem; font-weight: 600; text-align: center; }
 .picker .device.focus { background: #c3d5f2; color: #10223d; box-shadow: 0 0 0 .07rem #eaf2ff; }
 .picker .note { position: absolute; font-size: .34rem; line-height: .5rem; }
 .picker .row.button { background: #2c4470; }
@@ -107,7 +107,7 @@ body { font-size: .3rem; -webkit-user-select: none; user-select: none; }
 /* The page for adding pictures from a phone, which sizes itself like any web page. */
 .pictures-page, .pictures-page body { height: auto; overflow: auto; background: #1b2f52; font-size: 16px; }
 .pictures-page #stage { display: none; }
-.pictures { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; color: #fff; font: 500 17px/1.45 'Instrument Sans', 'Instrument Sans Ext', sans-serif; }
+.pictures { max-width: 640px; margin: 0 auto; padding: 24px 16px 96px; color: #fff; font: 500 17px/1.45 'Instrument Sans', 'Instrument Sans Ext', sans-serif; }
 .pictures h1 { font-size: 28px; line-height: 1.2; font-weight: 700; }
 .pictures p { margin: 12px 0 20px; color: #dbe6f8; }
 .picture-item { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center; margin-bottom: 12px; padding: 12px; border-radius: 14px; background: #2c4470; }
@@ -117,3 +117,4 @@ body { font-size: .3rem; -webkit-user-select: none; user-select: none; }
 .picture-item .words strong, .picture-item .words span { display: block; }
 .picture-item .words span { color: #dbe6f8; }
 .picture-item button { min-height: 44px; margin: 4px 0 4px 8px; padding: 0 16px; border: 0; border-radius: 22px; background: #eaf2ff; color: #10223d; font: inherit; font-weight: 600; }
+.pictures .result { position: fixed; left: 0; right: 0; bottom: 0; display: none; padding: 16px; background: #eaf2ff; color: #10223d; font-weight: 600; text-align: center; }

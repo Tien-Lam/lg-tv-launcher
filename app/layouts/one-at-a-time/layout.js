@@ -53,13 +53,13 @@
     var state = null, items = [], pills = [], apps = [], shift = 0, stripWidth = 0;
     // Where focus is: zone is 'inputs' or 'apps'. An input is followed by its key.
     var zone = 'inputs', key = null, at = 0, app = 0;
-    var scene = null, old = null, oldTimer = null, drawn = '';
+    var byPointer = false, scene = null, old = null, oldTimer = null, drawn = '';
 
     function open() {
       var item = items[at];
       if (item.live) api.openLiveTv(); else api.open(item);
     }
-    function options() { if (!items[at].live) api.showOptions(items[at]); }
+    function options() { if (items[at].live) open(); else api.showOptions(items[at]); }
 
     // ---- The scene: everything about the input in focus
     function dropOld() {
@@ -154,7 +154,7 @@
     }
 
     // ---- Focus
-    function show(way) {
+    function show(way, pointed) {
       var i, item = items[at];
       showScene(way);
       for (i = 0; i < pills.length; i++) {
@@ -167,7 +167,7 @@
         caption.textContent = apps[app].name;
         caption.style.right = ui.px(EDGE + (apps.length - 1 - app) * APP_STEP + APP / 2 - 150);
       }
-      keepInView();
+      if (!pointed) keepInView(); // The logos stay put under a pointer.
     }
 
     // Slides the logos just enough to show the one in focus and a little beyond it.
@@ -179,18 +179,19 @@
       var most = Math.max(0, all - stripWidth);
       shift = Math.max(right + 90 - stripWidth, Math.min(shift, left - 90));
       shift = Math.max(0, Math.min(most, shift));
-      pillsBox.style.transform = 'translateX(' + ui.px(-shift) + ')';
+      ui.slide(pillsBox, 'translateX(' + ui.px(-shift) + ')');
       ui.toggle(strip, 'more-left', shift > 1);
       ui.toggle(strip, 'more-right', shift < most - 1);
     }
 
-    function toInput(i, way) {
+    function toInput(i, way, pointed) {
       if (!items.length) return toApp(app);
       zone = 'inputs';
+      byPointer = !!pointed;
       if (i !== at && !way) way = i > at ? 1 : -1;
       at = i;
       key = items[at].key;
-      show(way);
+      show(way, pointed);
       preload();
     }
     function step(way) {
@@ -208,7 +209,7 @@
       var logo = item.empty ? null : ui.logo(item.device.logo, 66, 46);
       if (logo) pill.appendChild(logo);
       else el('div', 'text', item.live ? 'TV' : (item.empty || item.recognised === 'unknown') && item.port || item.name, pill);
-      ui.pointer(pill, { focus: function () { toInput(i); }, ok: open, hold: options });
+      ui.pointer(pill, { focus: function () { toInput(i, 0, true); }, ok: open, hold: options });
       return pill;
     }
 
@@ -220,7 +221,7 @@
     }
 
     function update(next) {
-      var first = !state, had = items.length, i;
+      var first = !state, had = items.length, was = at, i;
       state = next;
       if (first) key = state.last;
       items = state.inputs.concat(state.liveTv ? [LIVE] : []);
@@ -241,7 +242,7 @@
       ui.clear(pillsBox);
       pills = items.map(drawPill);
 
-      if (zone === 'inputs' || !had) toInput(at); else toApp(app);
+      if (zone === 'inputs' || !had) toInput(at, 0, byPointer && at === was && items.length === had); else toApp(app);
     }
 
     function inputsKey(name) {
@@ -256,7 +257,7 @@
       if (name === 'left') { if (app) toApp(app - 1); else toInput(at); }
       else if (name === 'right') toApp(app + 1);
       else if (name === 'up' || name === 'back') toInput(at);
-      else if (name === 'ok') apps[app].ok();
+      else if (name === 'ok' || name === 'hold') apps[app].ok();
     }
 
     // Names are measured, so again once the typeface is there.

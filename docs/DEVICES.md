@@ -39,7 +39,7 @@ A device is `{ id, name, brand, category, year, accent, logo, picture, size }`:
 | `brand` | "Xbox" | Something by this maker or in this line |
 | `category` | "Soundbar" | Something of this kind |
 
-For all but `model`, show `name` rather than the device's own name, and ask the owner to confirm the model.
+For all but `model`, show `name` rather than the device's own name. The owner can say which model it is with **Change device or picture**.
 
 ## Pictures
 

@@ -42,9 +42,10 @@
 .one-at-a-time .more-right { -webkit-mask-image: linear-gradient(to left, transparent, #000 .8rem); }
 .one-at-a-time .more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 .8rem, #000 calc(100% - .8rem), transparent); }
 .one-at-a-time .pills { position: absolute; left: 0; top: 0; white-space: nowrap; display: -webkit-flex; display: flex; transition: transform .2s; }
+/* As wide in focus as out of it, or the others would slide away under a pointer. */
 .one-at-a-time .pill { -webkit-flex: none; flex: none; min-width: 1.04rem; height: .92rem; margin-right: .14rem; border-radius: .46rem; background: rgba(0, 0, 0, .34); display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
 .one-at-a-time .pill:last-child { margin-right: 0; }
-.one-at-a-time .pill.on { min-width: 1.84rem; background: #fff; }
+.one-at-a-time .pill.on { background: #fff; }
 .one-at-a-time .pill.on .logo { transform: scale(1.2); }
 .one-at-a-time .pill .text { max-width: 2.9rem; padding: 0 .26rem; overflow: hidden; text-overflow: ellipsis; font-size: .28rem; line-height: .4rem; font-weight: 700; }
 .one-at-a-time.in-apps .pill.on { background: rgba(255, 255, 255, .55); }

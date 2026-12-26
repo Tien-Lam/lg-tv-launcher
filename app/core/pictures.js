@@ -47,7 +47,12 @@
         document.body.removeChild(field);
         if (!file) return;
         var url = URL.createObjectURL(file), img = new Image();
-        img.onload = function () { var small = shrink(img); URL.revokeObjectURL(url); cb(null, small); };
+        img.onload = function () {
+          if (!img.naturalWidth || !img.naturalHeight) return img.onerror(); // A drawing that gives no size
+          var small = shrink(img);
+          URL.revokeObjectURL(url);
+          cb(null, small);
+        };
         img.onerror = function () { URL.revokeObjectURL(url); cb(new Error('That file is not a picture this browser can read')); };
         img.src = url;
       };
@@ -66,7 +71,11 @@
         status.textContent = 'The TV is not answering. If the Glasshouse dashboard asks for a token, this page works only on the TV itself.';
       }, 8000);
 
-      function saved(text) { return function (err) { status.textContent = err ? 'That could not be saved. ' + err.message : text; }; }
+      // Always in sight, as the list can be longer than the screen.
+      var result = el('div', 'result', null, root);
+      result.setAttribute('role', 'status');
+      function tell(text) { result.textContent = text; result.style.display = 'block'; }
+      function saved(text) { return function (err) { tell(err ? 'That could not be saved. ' + err.message : text); }; }
 
       tv.start(function (state) {
         clearTimeout(slow);
@@ -85,7 +94,7 @@
           choose.setAttribute('aria-label', 'Choose a picture for ' + input.name);
           choose.onclick = function () {
             Launcher.pictures.pick(function (err, picture) {
-              if (err) { status.textContent = err.message; return; }
+              if (err) return tell(err.message);
               tv.setPicture(input, picture, saved('Saved the picture for ' + input.name + '.'));
             });
           };

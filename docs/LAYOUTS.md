@@ -6,7 +6,7 @@ A layout is one way of drawing the launcher. It draws the inputs and apps it is 
 
 ## Steps
 
-1. Make `app/layouts/<id>/` with `layout.js` and `layout.css`. The ids are already in [`app/layouts/index.js`](../app/layouts/index.js): `shelf`, `one-at-a-time`, `four-doors`, `right-now`.
+1. Make `app/layouts/<id>/` with `layout.js` and `layout.css`. Add its id and name to [`app/layouts/index.js`](../app/layouts/index.js).
 2. Work on it with `npm start` and `?layout=<id>`, which shows it before it is ready.
 3. When it is done, set `ready: true` in `app/layouts/index.js` and add its option to `layout` in `app/launcher.json`. Settings and the Glasshouse dashboard then offer it, and `npm test` runs it on every stand-in TV.
 4. Add `preview.webp`, a 640x360 picture of it for Settings, made with drawings only, never photos.
@@ -27,6 +27,7 @@ Everything a layout needs, fonts included, lives in its own folder, so two peopl
     return {
       update: function (state) {},   // draw this. Called at the start and after any change
       key: function (name) {},       // left, right, up, down, ok, hold or back
+      wheel: function (by) {},       // the wheel, 1 on or -1 back, through everything. Without it, right and left
       home: function () {},          // Home was pressed: go back to the first screen
       covered: function (now) {},    // an app is over the launcher (true) or gone (false)
       moving: function (now) {},     // the owner starts (true) or stops moving an input
@@ -73,13 +74,14 @@ An input:
 | `port`, `portNumber` | "HDMI 2" and 2. `portNumber` is 0 for USB and AV |
 | `shared` | Whether something else is on the same port |
 | `empty` | Whether nothing is plugged in |
+| `ask` | Whether `api.open` will ask what it is first |
 | `recognised` | `chosen` by the owner, `matched` to a model, `likely`, `unknown` or `empty` |
 
 Treat the state as read-only.
 
 ## Calls
 
-`api`: `open(input)`, `showOptions(input)`, `chooseDevice(input)`, `openApp(app)`, `openLiveTv()`, `lgHome()`, `showApps()`, `showSettings()`, `say(text)` for a short message, and `clock(element)`, which keeps the time in an element.
+`api`: `open(input)`, `showOptions(input)`, `chooseDevice(input)`, `openApp(app)`, `openLiveTv()`, `lgHome()`, `showApps()`, `showSettings()`, `say(text)` for a short message, `sayLate(text, waiting)` for one that shows only if `waiting()` is still true a moment later, and `clock(element)`, which keeps the time in an element.
 
 `Launcher.ui`:
 
@@ -89,6 +91,8 @@ Treat the state as read-only.
 - `whenFontsLoad(cb)`: measure again then. The launcher itself calls `update` once more
 - `picture(picture, w, h)`: an `<img>` as large as fits
 - `logo(logo, w, h)`: the logo in the current text colour, or `null`
+- `slide(el, transform)`: scrolls a row or page, at once while a key is held
+- `inSight(first, at, fit, count)`: which of a row's things comes first so that `at` shows, moving no more than needed. Don't scroll for a pointer: what it is on would leave from under it
 - `icon(name, size)`: `tv`, `apps`, `home` or `settings`. `appIcon(app, size)`
 - `grid(box, height, on)` and `gridRows(list, options)`: a scrolling page of rows, which the shared screens use. See [`app/core/grid.js`](../app/core/grid.js)
 - `pointer(el, { focus, ok, hold })`: makes an element work with the Magic Remote, a mouse and touch

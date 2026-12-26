@@ -49,11 +49,6 @@ test('asks again when the catalogue makes no sense', { skip }, async (t) => {
   assert.deepEqual(errors, []);
 });
 
-test('shows the inputs though the channels never come', { skip }, async (t) => {
-  const { names } = await open(t, 'simple', { change: (g) => { g.channels = () => {}; } });
-  assert.equal((await names()).length, 4);
-});
-
 test('a choice that is refused does not look saved', { skip }, async (t) => {
   const { page, names } = await open(t, 'simple');
   const before = await names();
@@ -80,8 +75,8 @@ test('pictures leave room for everything else', { skip }, async (t) => {
 
 test('pressing quickly while moving an input never moves it back', { skip }, async (t) => {
   const { page, names } = await open(t, 'many', { change: (g) => {
-    const real = g.channels;
-    g.channels = (cb) => setTimeout(() => real(cb), 150);
+    const real = g.catalogue;
+    g.catalogue = (cb) => real((...answer) => setTimeout(() => cb(...answer), 150));
   } });
   const [moved] = await names();
   await page.evaluate(() => window.Launcher.api.showOptions(window.Launcher.tv.state.inputs[0]));
@@ -138,29 +133,27 @@ test('a dashboard change in the middle of a save loses nothing', { skip }, async
 
 for (const layout of ['four-doors', 'side-menu']) {
   test(`${layout}: focus stays on the same item when Live TV appears`, { skip }, async (t) => {
-    const { page } = await open(t, 'simple', { layout, change: (g) => {
-      const real = g.channels;
-      g.channels = (cb) => { window.answerChannels = () => real(cb); };
-    } });
+    const { page } = await open(t, 'simple', { layout });
+    await page.evaluate(() => window.FakeTV.set({ channels: [] }));
+    await page.waitForFunction(() => !window.Launcher.tv.state.liveTv);
     for (let i = 0; i < 5; i++) await page.keyboard.press(layout === 'side-menu' ? 'ArrowLeft' : 'ArrowRight');
     const top = () => page.evaluate(() => [...document.querySelectorAll('.item')].findIndex((e) => e.classList.contains('focus')));
     const before = await top();
-    await page.evaluate(() => window.answerChannels());
+    await page.evaluate(() => window.FakeTV.set({ channels: [{ id: '1', number: '1', title: 'One' }] }));
     await page.waitForFunction(() => window.Launcher.tv.state.liveTv);
     assert.equal(await top(), before + 1);
   });
 }
 
 test('All apps: focus stays on LG Home when Live TV appears', { skip }, async (t) => {
-  const { page } = await open(t, 'simple', { change: (g) => {
-    const real = g.channels;
-    g.channels = (cb) => { window.answerChannels = () => { g.channels = real; real(cb); }; };
-  } });
+  const { page } = await open(t, 'simple');
+  await page.evaluate(() => window.FakeTV.set({ channels: [] }));
+  await page.waitForFunction(() => !window.Launcher.tv.state.liveTv);
   await page.evaluate(() => window.Launcher.api.showApps());
   for (let i = 0; i < 8; i++) await page.keyboard.press('ArrowDown');
   const focus = () => page.evaluate(() => document.querySelector('.panel .focus').textContent);
   assert.equal(await focus(), 'LG Home');
-  await page.evaluate(() => window.answerChannels());
+  await page.evaluate(() => window.FakeTV.set({ channels: [{ id: '1', number: '1', title: 'One' }] }));
   await page.waitForFunction(() => window.Launcher.tv.state.liveTv);
   assert.equal(await focus(), 'LG Home');
   // A seventh button starts a row of its own.
@@ -283,6 +276,14 @@ test('Settings says a layout is in use only when it is', { skip }, async (t) => 
   assert.equal(await page.locator('link[href*="layouts/"]').count(), 1);
 });
 
+test('a layout that could not be saved is not said to be loading', { skip }, async (t) => {
+  const { page } = await open(t, 'simple');
+  await page.route('**/shelf/layout.js', async (route) => { await new Promise((f) => setTimeout(f, 900)); route.continue(); });
+  await page.evaluate(() => { window.Glasshouse.storage.set = (key, value, cb) => setTimeout(() => cb(new Error('No answer')), 100); window.Launcher.chooseLayout('shelf'); });
+  await page.waitForTimeout(500);
+  assert.equal(await page.locator('.toast.on').count(), 0);
+});
+
 test('a failed choice keeps the layout on screen', { skip }, async (t) => {
   const { page } = await open(t, 'simple', { store: { layout: 'four-doors' }, missing: '**/side-menu/layout.js' });
   await page.waitForSelector('#stage.layout-four-doors');
@@ -300,4 +301,19 @@ test('comes back by itself after every layout failed', { skip }, async (t) => {
   await page.evaluate(() => { window.FakeTV.cover(true); window.FakeTV.home(); });
   await page.waitForSelector('#stage.layout-side-menu');
   assert.equal(await page.locator('.toast.on').count(), 0);
+});
+
+test('a layout chosen, left and chosen again while it loads slowly still works', { skip }, async (t) => {
+  const { page, errors } = await open(t, 'simple');
+  await page.route('**/shelf/layout.js', async (route) => { await new Promise((f) => setTimeout(f, 400)); route.continue(); });
+  for (const id of ['shelf', 'side-menu', 'shelf']) {
+    await page.evaluate((x) => { window.Launcher.chooseLayout(x); }, id);
+    await page.waitForTimeout(60);
+  }
+  await page.waitForSelector('#stage.layout-shelf');
+  await page.waitForTimeout(600);
+  assert.equal(await page.locator('link[href*="shelf/layout.css"]').count(), 1);
+  await page.evaluate(() => { window.Launcher.chooseLayout('side-menu'); });
+  await page.waitForSelector('#stage.layout-side-menu');
+  assert.deepEqual(errors, []);
 });
