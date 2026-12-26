@@ -118,22 +118,20 @@
       ui.clear(about);
       var mark = ui.logo(logo, 230, 84);
       if (mark) about.appendChild(mark);
-      var e = el('div', 'title', title, about), sizes = [82, 70, 60, 50], i;
       // Two lines at the largest size, three at the smallest.
-      for (i = 0; i < sizes.length; i++) {
-        e.style.fontSize = ui.px(sizes[i]);
-        if (e.scrollHeight <= e.clientHeight + 2) break;
-      }
+      ui.fitName(ui.words(el('div', 'title', null, about), title), [82, 70, 60, 50], function (e) { return e.scrollHeight > e.clientHeight + 2; });
       if (where) el('div', 'where', where, about);
     }
 
     function show() {
-      var i, t = things[at], x = SPINE_X + spine * SPINE_STEP + SPINE / 2, y = SPINE_Y;
+      var i, name, t = things[at], x = SPINE_X + spine * SPINE_STEP + SPINE / 2, y = SPINE_Y;
       for (i = 0; i < things.length; i++) {
         var on = !inApps && i === at;
         ui.toggle(things[i].el, 'focus', on);
         ui.toggle(things[i].tag, 'focus', on);
         // A focused name may be as wide as it likes, short of the screen's edges.
+        name = on ? things[i].name : things[i].shortName;
+        if (things[i].tag.textContent !== name) things[i].tag.textContent = name;
         things[i].tag.style.maxWidth = ui.px(on ? 2 * Math.min(things[i].x - 24, 1896 - things[i].x) : things[i].room);
       }
       for (i = 0; i < spines.length; i++) ui.toggle(spines[i].el, 'focus', inApps && i === spine);
@@ -166,7 +164,9 @@
       el('div', 'shadow', null, t.el);
       t.el.appendChild(ui.picture(t.picture, t.w, t.h));
       t.tag = el('div', 'tag', t.name, thingsBox);
-      ui.place(t.tag, { left: t.x, top: t.y + 8 });
+      ui.place(t.tag, { left: t.x, top: t.y + 8, maxWidth: t.room });
+      ui.shorten(t.tag, t);
+      t.shortName = t.tag.textContent;
       var on = { focus: function () { toThing(indexOf(t.key)); }, ok: t.ok, hold: t.hold };
       ui.pointer(t.el, on);
       ui.pointer(t.tag, on);
@@ -186,7 +186,7 @@
       if (!state) key = next.last;
       state = next;
       things = state.inputs.map(function (input) {
-        return { key: input.key, name: input.name, label: input.label, logo: input.empty ? null : input.device.logo, empty: input.empty,
+        return { key: input.key, name: input.name, label: input.label, device: input.device, logo: input.empty ? null : input.device.logo, empty: input.empty,
           picture: input.picture, full: measure(input),
           ok: function () { api.open(input); }, hold: function () { api.showOptions(input); } };
       });
@@ -246,6 +246,21 @@
       key: function (name) {
         if (!state) return;
         if (inApps) spineKey(name); else thingKey(name);
+      },
+      // The owner's order runs over both shelves, so past the first one that gives it another place.
+      beside: function (input, by) {
+        var from = indexOf(input.key), i, order;
+        function place(list) {
+          var copies = list.map(function (t) { return { key: t.key, full: t.full, live: t.live }; });
+          var moved = copies[list.indexOf(things[from])], row = arrange(copies)[moved.row];
+          return moved.row + ':' + row.indexOf(moved);
+        }
+        for (i = from + by; from >= 0 && things[i] && !things[i].live; i += by) {
+          order = things.slice();
+          order.splice(i, 0, order.splice(from, 1)[0]);
+          if (place(order) !== place(things)) return things[i];
+        }
+        return input;
       },
       // Home goes back to the last input opened.
       home: function () { if (state) { spine = 0; toThing(Math.max(0, indexOf(state.last))); } }

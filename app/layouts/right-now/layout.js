@@ -118,7 +118,7 @@
 
     // items is what the row shows: the suggestion, the other inputs, then Live TV.
     var state = null, items = [], tiles = [], buttons = [], suggestion = null, heading = null;
-    var zone = 'inputs', key = null, at = 0, button = 0, touched = 0, timer = null, sky = null;
+    var zone = 'inputs', key = null, at = 0, button = 0, touched = 0, timer = null, sky = null, moving = false;
 
     function idle() { return Math.abs(new Date().getTime() - touched) > IDLE_MS; }
     function touch() { touched = new Date().getTime(); }
@@ -159,13 +159,8 @@
 
     // The largest size at which the name keeps to two lines.
     function fitName() {
-      var sizes = [128, 108, 90, 74], i;
-      if (!heading) return;
-      for (i = 0; i < sizes.length; i++) {
-        heading.style.fontSize = ui.px(sizes[i]);
-        var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-        if (heading.scrollHeight <= sizes[i] / 100 * rem * 2.3 && heading.scrollWidth <= heading.clientWidth + 1) return;
-      }
+      var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      if (heading) ui.fitName(heading, [128, 108, 90, 74], function (e, size) { return e.scrollHeight > size / 100 * rem * 2.3; });
     }
 
     function drawHero() {
@@ -194,17 +189,18 @@
       el('div', 'line', line, words);
       logo = item.liveTv || item.empty ? null : ui.logo(item.device.logo, 280, 110);
       if (logo) words.appendChild(logo);
-      heading = el('div', 'name', item.name, words);
+      heading = ui.words(el('div', 'name', null, words), item.name);
       el('div', 'why', why, words);
       fitName();
     }
 
     // ---- The row and the corner
+    function shortName(item) { return item.name.replace(/^Nintendo /, '').replace(/^PlayStation (\d)/, 'PS$1'); }
     function drawTile(item, i) {
       var tile = el('div', 'tile' + (item.empty ? ' empty' : ''), null, row);
       tile.style.left = ui.px(LEFT + i * STEP);
       el('div', 'shot', null, tile).appendChild(shot(item, 190, 112));
-      el('div', 'label', item.name.replace(/^Nintendo /, '').replace(/^PlayStation (\d)/, 'PS$1'), tile);
+      el('div', 'label', shortName(item), tile);
       ui.pointer(tile, { focus: function () { touch(); toInput(i); }, ok: open, hold: options });
       return tile;
     }
@@ -227,13 +223,15 @@
     // ---- What is where
     function arrange(again) {
       var now = new Date(), first, i;
+      again = again && !moving; // The one being moved stays in focus.
       first = suggestion ? Launcher.model.indexOf(state.inputs, suggestion.key) : -1;
       if (again || first < 0) {
         suggestion = suggest(state, now);
         first = suggestion ? Launcher.model.indexOf(state.inputs, suggestion.key) : -1;
       }
       items = state.inputs.slice();
-      if (first > 0) items.unshift(items.splice(first, 1)[0]);
+      // While one is being moved the row is in the owner's order, to show where it goes.
+      if (first > 0 && !moving) items.unshift(items.splice(first, 1)[0]);
       if (state.liveTv) items.push(LIVE_TV);
       ui.clear(row);
       tiles = items.map(drawTile);
@@ -244,8 +242,9 @@
       key = items.length ? items[at].key : null;
       if (again) zone = 'inputs';
       if (zone === 'inputs' && items.length) show(); else toCorner(button);
-      // Last, as it measures: a tile measured before it is in focus would fade in again.
+      // Last, as these measure: a tile measured before it is in focus would fade in again.
       drawHero();
+      tiles.forEach(function (tile, j) { ui.shorten(tile.lastChild, { name: shortName(items[j]), device: items[j].device }); });
     }
 
     function tick() {
@@ -297,6 +296,7 @@
         else if (name === 'ok') open();
         else if (name === 'hold') options();
       },
+      moving: function (now) { moving = now; if (state) arrange(false); },
       home: restart,
       covered: function (now) {
         if (now) return clearTimeout(timer);

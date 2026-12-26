@@ -210,10 +210,10 @@
   }
   tv.setHidden = function (kind, item, hidden, cb) { shared('setHidden', [kind, item.id, hidden], cb); };
 
-  // Moves an input past its neighbour on screen: by is -1 or 1.
-  tv.move = function (input, by, cb) {
-    var shown = tv.state.inputs, at = model.indexOf(shown, input.key), other = shown[at + by];
-    if (at < 0 || !other) return cb(null);
+  // Moves an input past the one beside it, or past another that the layout shows there.
+  tv.move = function (input, by, cb, past) {
+    var shown = tv.state.inputs, at = model.indexOf(shown, input.key), other = shown[past ? model.indexOf(shown, past.key) : at + by];
+    if (at < 0 || !other || other.key === input.key) return cb(null);
     var ids = catalogue.inputs.map(function (i) { return i.id; });
     var a = ids.indexOf(input.id), b = ids.indexOf(other.id);
     if (a < 0 || b < 0) return cb(null); // Its id has just changed: the next press has the new one.

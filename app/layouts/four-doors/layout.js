@@ -63,7 +63,7 @@
         stand.appendChild(ui.picture(view.picture, openWidth - 180, height - 30));
       }
       var words = ui.place(el('div', 'words', null, hero), { bottom: bottom });
-      el('div', 'name', nameOf(view), words);
+      door.name = ui.words(el('div', 'name', null, words), nameOf(view));
       if (!shared && helpFor(view)) el('div', 'help', helpFor(view), words);
     }
 
@@ -95,13 +95,20 @@
       else ui.toggle(door.open, 'in', true);
     }
 
+    // Long names get smaller type, and past that an ellipsis.
+    function fitName(door) {
+      // One line above a door's own devices, otherwise two.
+      var shared = door.inputs.length > 1;
+      ui.fitName(door.name, shared ? [64, 54, 46] : [76, 64, 54], function (e) { return !shared && e.scrollHeight > e.clientHeight + 2; });
+    }
+
     function shutDoor(door) {
       if (door.open) door.el.removeChild(door.open);
-      door.open = door.hero = door.rows = door.picks = door.shown = null;
+      door.open = door.hero = door.name = door.rows = door.picks = door.shown = door.fitted = null;
     }
 
     function show(fade) {
-      var at = doorOf(input), i, d, door, view;
+      var at = doorOf(input), i, d, door, view, fresh = false;
       // More doors than fit: keep the open one near the middle.
       var spare = openWidth + shutWidth * (doors.length - 1) - WIDTH;
       var scroll = Math.max(0, Math.min(spare, at * shutWidth - (WIDTH - openWidth) / 2));
@@ -111,7 +118,7 @@
         if (d !== at) { shutDoor(door); continue; }
         if (!door.open) openDoor(door, fade);
         view = order[input];
-        if (door.shown !== view) { drawHero(door, view); door.shown = view; }
+        if (door.shown !== view) { drawHero(door, view); door.shown = view; fresh = true; }
         if (!door.picks) continue;
         for (i = 0; i < door.picks.length; i++) {
           ui.toggle(door.picks[i], 'on', door.first + i === input);
@@ -123,6 +130,12 @@
       }
       for (i = 0; i < items.length; i++) ui.toggle(items[i].el, 'focus', railed && i === item);
       ui.toggle(root, 'railed', railed);
+      // Last, as it measures: a door measured before it is in place would slide there.
+      if (fresh) fitName(doors[at]);
+      if (fresh && doors[at].picks && !doors[at].fitted) {
+        doors[at].fitted = true;
+        doors[at].picks.forEach(function (pick, j) { ui.shorten(pick.lastChild, doors[at].inputs[j]); });
+      }
     }
 
     // ---- Moving focus
@@ -162,9 +175,10 @@
       ui.pointer(e, { focus: function () { toRail(i); }, ok: ok });
       items.push({ el: e, ok: ok });
     }
-    function addTool(icon, ok) {
+    function addTool(icon, name, ok) {
       var e = el('div', 'item small tool', null, appsBox);
       e.appendChild(ui.icon(icon, 46));
+      el('span', 'tip', name, e);
       addItem(e, ok);
     }
 
@@ -204,10 +218,11 @@
       state.apps.slice(0, APPS).forEach(function (app) {
         var e = el('div', 'item small', null, appsBox);
         e.appendChild(ui.appIcon(app, 90));
+        el('span', 'tip', app.title, e);
         addItem(e, function () { api.openApp(app); });
       });
-      addTool('apps', api.showApps);
-      addTool('settings', api.showSettings);
+      addTool('apps', 'All apps', api.showApps);
+      addTool('settings', 'Settings', api.showSettings);
 
       item = Math.min(items.length - 1, item);
       if (!n) railed = true;
@@ -239,6 +254,16 @@
       key: function (name) {
         if (!state) return;
         if (railed) railKey(name); else inputKey(name);
+      },
+      // What to move an input past: the next in its door, then the next door.
+      beside: function (input, by) {
+        var i = Launcher.model.indexOf(order, input.key), d = doorOf(i), door = doors[d];
+        if (i < 0) return null;
+        var next = door.inputs[i - door.first + by];
+        if (next) return next;
+        // A door stands where its first device is, so the last of several can't take it along.
+        if (by > 0 && door.inputs.length > 1) return input;
+        return doors[d + by] ? doors[d + by].inputs[0] : input;
       },
       // Home goes back to the last input opened.
       home: function () { item = 0; toInput(Math.max(0, Launcher.model.indexOf(order, state.last))); }

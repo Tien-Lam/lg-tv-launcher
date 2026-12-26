@@ -29,6 +29,43 @@
     return e;
   };
 
+  // Writes a name that breaks between words only, never inside one like DP-UB820.
+  ui.words = function (e, name) {
+    ui.clear(e);
+    name.split(' ').forEach(function (word, i) {
+      if (i) e.appendChild(document.createTextNode(' '));
+      ui.el('span', word.length > 14 ? '' : 'word', word, e);
+    });
+    return e;
+  };
+
+  // Gives a name written by words() the first of these sizes at which it is no wider than
+  // its place and tooTall(e, size) is false. Its words may break where even the last is too large.
+  ui.fitName = function (e, sizes, tooTall) {
+    ui.toggle(e, 'loose', false);
+    for (var i = 0; i < sizes.length; i++) {
+      e.style.fontSize = ui.px(sizes[i]);
+      if (e.scrollWidth <= e.clientWidth + 1 && !tooTall(e, sizes[i])) return;
+    }
+    ui.toggle(e, 'loose', true);
+  };
+
+  // Calls back once the typefaces are there, for a layout that measures its text.
+  ui.whenFontsLoad = function (cb) {
+    var fonts = document.fonts, ready = fonts && fonts.ready;
+    if (typeof ready === 'function') ready = fonts.ready(); // As in the oldest TVs' browser.
+    if (ready && ready.then) ready.then(cb);
+  };
+
+  // A name too long for its one line loses the maker, whose picture is beside it.
+  // Not Apple: "TV 4K" says less than "Apple TV...". Call it once e is on the page.
+  ui.shorten = function (e, input) {
+    var brand = input.device && input.device.brand, name = input.name;
+    e.textContent = name;
+    if (e.scrollWidth <= e.clientWidth || !brand || brand === 'Apple') return;
+    if (name.toLowerCase().indexOf(brand.toLowerCase() + ' ') === 0) e.textContent = name.slice(brand.length + 1);
+  };
+
   // The largest { w, h } with thing's shape inside a box.
   ui.fit = function (thing, w, h) {
     var r = Math.min(w / (thing.w || 1), h / (thing.h || 1));

@@ -38,9 +38,9 @@
 .four-doors .stand .picture { position: relative; }
 .four-doors .shadow { position: absolute; left: 3%; right: 3%; bottom: -.26rem; height: .6rem; background: radial-gradient(closest-side, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0)); }
 .four-doors .words { position: absolute; left: .64rem; right: .64rem; }
-.four-doors .words .name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: .76rem; line-height: .92rem; font-weight: 800; letter-spacing: -.02em; word-wrap: break-word; }
+.four-doors .words .name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: .76rem; line-height: 1.21; font-weight: 800; letter-spacing: -.02em; word-wrap: break-word; }
 .four-doors .words .help { margin-top: .08rem; font-size: .32rem; line-height: .42rem; font-weight: 400; }
-.four-doors .shared .words .name { display: block; white-space: nowrap; text-overflow: ellipsis; font-size: .64rem; line-height: .74rem; }
+.four-doors .shared .words .name { display: block; white-space: nowrap; text-overflow: ellipsis; font-size: .64rem; line-height: 1.16; }
 
 /* The devices sharing a port. The chosen one is light, not dark, so a black device still shows on it. */
 .four-doors .picks { position: absolute; left: .4rem; right: .4rem; bottom: .4rem; overflow: hidden; }
@@ -54,11 +54,14 @@
 /* Live TV, apps and settings */
 .four-doors .rail { position: absolute; left: 16.88rem; top: 0; width: 2.32rem; height: 100%; padding: .62rem 0 .52rem; background: #0c1225; box-shadow: 0 0 0 .03rem #0a1022; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
 .four-doors .time { font-size: .34rem; line-height: .42rem; font-weight: 600; white-space: nowrap; }
-.four-doors .item { flex: none; border-radius: .22rem; display: flex; align-items: center; justify-content: center; }
+.four-doors .item { position: relative; flex: none; border-radius: .22rem; display: flex; align-items: center; justify-content: center; }
 .four-doors .item.focus { box-shadow: 0 0 0 .07rem #ffcf7d; }
 .four-doors .live { width: 1.04rem; height: 1.04rem; padding: 0 .2rem; background: #dfe6f7; color: #0c1225; text-align: center; font-size: .27rem; line-height: .29rem; font-weight: 800; }
 .four-doors .small { width: .9rem; height: .9rem; margin-top: .17rem; }
 .four-doors .tool { background: #394056; }
+/* The name of the app in focus, beside it. */
+.four-doors .tip { position: absolute; right: 1.2rem; top: .16rem; max-width: 6rem; padding: 0 .24rem; border-radius: .29rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: #fff0d4; color: #1d1204; font-size: .32rem; line-height: .58rem; font-weight: 600; box-shadow: 0 .06rem .3rem rgba(0, 0, 0, .4); opacity: 0; pointer-events: none; }
+.four-doors .item.focus .tip { opacity: 1; }
 /* With the rail in use, the open door steps back. */
 .four-doors.railed .open { background: #c48c33; }
 

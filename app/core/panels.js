@@ -77,8 +77,9 @@
       ui.clear(body);
       body.style.height = 'auto';
       ui.toggle(root, 'moving', true);
+      panel.close = function () { Launcher.moving(false); };
+      Launcher.moving(true);
       el('div', 'text', 'Left or right moves it. Press OK when done.', body);
-      // Not every layout shows every step: Right now keeps its suggestion first.
       var place = el('div', 'text', null, body), busy = false;
       function update() {
         var all = tv.state.inputs, at = model.indexOf(all, input.key);
@@ -90,7 +91,8 @@
         var by = name === 'left' || name === 'up' ? -1 : name === 'right' || name === 'down' ? 1 : 0;
         if (!by || busy) return name !== 'back';
         busy = true;
-        tv.move(again(input) || input, by, function (err) { busy = false; if (err) told()(err); });
+        var now = again(input) || input;
+        tv.move(now, by, function (err) { busy = false; if (err) told()(err); }, Launcher.beside(now, by));
         return true;
       } };
     }
