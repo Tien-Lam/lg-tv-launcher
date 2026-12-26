@@ -24,7 +24,7 @@
     var state = null, doors = [], order = [], items = [];
     var shutWidth = 0, openWidth = WIDTH;
     // Where focus is: on an input, followed by its key, or in the rail.
-    var railed = false, key = null, input = 0, item = 0;
+    var railed = false, key = null, input = 0, item = 0, live = false;
 
     function doorOf(i) {
       for (var d = doors.length - 1; d > 0; d--) if (i >= doors[d].first) return d;
@@ -197,6 +197,9 @@
       ui.clear(liveBox);
       ui.clear(appsBox);
       items = [];
+      // Live TV coming or going moves the others: focus moves with them.
+      if (railed && !first && state.liveTv !== live) item = Math.max(0, item + (live ? -1 : 1));
+      live = state.liveTv;
       if (state.liveTv) addItem(el('div', 'item live', 'Live TV', liveBox), api.openLiveTv);
       state.apps.slice(0, APPS).forEach(function (app) {
         var e = el('div', 'item small', null, appsBox);

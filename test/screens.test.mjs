@@ -225,11 +225,16 @@ test('the wheel goes down the shared screens, whichever way it turns the layouts
 
 test('showing an empty port does not promise what Glasshouse may refuse', { skip }, async () => {
   const t = await open('?tv=simple');
-  await t.page.evaluate(() => window.Launcher.tv.setHidden('input', window.Launcher.tv.state.inputs[2], true, () => {}));
+  // As with "Hide inputs with nothing connected" on, on the dashboard.
+  await t.page.evaluate(() => {
+    const real = window.Glasshouse.catalogue;
+    window.Glasshouse.catalogue = (cb) => real((err, c) => { c.inputs.forEach((i) => { i.hidden = i.hidden || i.unused; }); cb(err, c); });
+    window.Launcher.tv.refresh();
+  });
   await t.settle();
   await t.page.evaluate(() => window.Launcher.api.showOptions(window.Launcher.tv.state.hiddenInputs[0]));
   await t.press('ArrowDown', 'Enter');
-  assert.match(await t.page.evaluate(() => document.querySelector('.toast.on').textContent), /unless Glasshouse is set to hide unused inputs/);
+  assert.match(await t.page.evaluate(() => document.querySelector('.toast.on').textContent), /stays hidden, because the Glasshouse dashboard hides it/);
   await t.close();
 });
 
