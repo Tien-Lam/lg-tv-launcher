@@ -152,20 +152,31 @@ test('a screen left on is darkened until the remote is used', { skip }, async ()
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   const page = await context.newPage();
   await page.clock.install();
-  await page.goto(site.url + '?tv=simple');
-  await page.waitForFunction(() => window.Launcher.tv.state.ready);
+  // The shelf stacks its focused name over the others, which must not lift it over the darkening.
+  await page.goto(site.url + '?tv=simple&layout=shelf');
+  await page.waitForFunction(() => window.Launcher.tv.state.ready && document.querySelector('.tag.focus'));
   const dimmed = () => page.evaluate(() => document.querySelector('.dim').classList.contains('on'));
   await page.clock.runFor(4 * 60000);
   await page.keyboard.press('ArrowRight');
   await page.clock.runFor(4 * 60000);
   assert.equal(await dimmed(), false);
-  await page.clock.runFor(2 * 60000);
+  await page.clock.runFor(3 * 60000);
   assert.equal(await dimmed(), true);
+  assert.equal(await page.evaluate(() => {
+    document.querySelector('.dim').style.pointerEvents = 'auto';
+    const r = document.querySelector('.tag.focus').getBoundingClientRect();
+    return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).className;
+  }), 'dim on');
   await page.keyboard.press('ArrowLeft');
   assert.equal(await dimmed(), false);
-  // Behind an app there is nothing to darken, and coming back shows it bright.
+  // Behind an app nothing is darkened, and coming back starts the wait again.
   await page.evaluate(() => window.FakeTV.cover(true));
-  await page.clock.runFor(10 * 60000);
+  await page.clock.runFor(12 * 60000);
   assert.equal(await dimmed(), false);
+  await page.evaluate(() => window.FakeTV.cover(false));
+  await page.clock.runFor(4 * 60000);
+  assert.equal(await dimmed(), false);
+  await page.clock.runFor(2 * 60000);
+  assert.equal(await dimmed(), true);
   await context.close();
 });

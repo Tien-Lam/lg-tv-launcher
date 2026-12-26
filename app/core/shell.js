@@ -38,11 +38,17 @@
 
   // ---- Darkens the screen when nobody has touched the remote for a while
   var DIM_MS = 5 * 60000;
-  var dim = ui.el('div', 'dim'), dimTimer = null;
-  function wake() {
-    ui.toggle(dim, 'on', false);
+  var dim = ui.el('div', 'dim'), dimTimer = null, dimmed = false, used = false;
+  function setDim(now) { dimmed = now; ui.toggle(dim, 'on', now); }
+  function watch() {
     clearTimeout(dimTimer);
-    if (!covered) dimTimer = setTimeout(function () { ui.toggle(dim, 'on', true); }, DIM_MS);
+    used = false;
+    if (!covered) dimTimer = setTimeout(function () { if (used) watch(); else setDim(true); }, DIM_MS);
+  }
+  // Runs on every move of the pointer, so it only notes that. It darkens 5 to 10 minutes after the last one.
+  function wake() {
+    used = true;
+    if (dimmed) { setDim(false); watch(); }
   }
 
   // ---- What layouts and panels can do
@@ -198,7 +204,8 @@
     ui.toggle(document.documentElement, 'covered', now);
     call('covered', now);
     Launcher.remote.reset();
-    wake();
+    setDim(false);
+    watch();
     if (now) { clearTimeout(clockTimer); say(''); } else { tick(); tv.refresh(); }
   }
 
@@ -209,7 +216,7 @@
   stage.appendChild(toast);
   stage.appendChild(dim);
   ['keydown', 'mousemove', 'mousedown', 'touchstart'].forEach(function (name) { document.addEventListener(name, wake, true); });
-  wake();
+  watch();
   if (!window.Glasshouse) {
     return say('Open this page through Glasshouse, or run the stand-in with: npm start', 0);
   }
