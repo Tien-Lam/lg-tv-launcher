@@ -87,6 +87,60 @@ test('move, hide, and show again from Settings', { skip }, async () => {
   await t.close();
 });
 
+test('moves pressed before Glasshouse has been read again all count', { skip }, async () => {
+  const t = await open('?tv=mixed');
+  const first = (await t.inputs())[0];
+  await t.hold();
+  await t.press('ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter');
+  // Reading everything again never finishes, as on a TV slower than the presses.
+  await t.page.evaluate(() => { window.Glasshouse.channels = () => {}; });
+  for (const place of [1, 2, 3]) {
+    await t.page.keyboard.press('ArrowRight');
+    await t.page.waitForFunction(([name, at]) => window.Launcher.tv.state.inputs[at].name === name, [first, place], { timeout: 2000 });
+  }
+  await t.reload();
+  assert.equal((await t.inputs())[3], first);
+  await t.close();
+});
+
+test('a device that appears during a move does not jump to the front', { skip }, async () => {
+  const t = await open('?tv=simple');
+  const [first, second] = await t.inputs();
+  const names = await t.page.evaluate(() => new Promise((done) => {
+    const { tv } = window.Launcher, { setOrder } = window.Glasshouse;
+    window.Glasshouse.setOrder = (kind, ids, cb) => setTimeout(() => setOrder(kind, ids, cb), 300);
+    tv.move(tv.state.inputs[0], 1, () => done(tv.state.inputs.map((i) => i.name)));
+    window.FakeTV.plug(3, 'Xbox');
+  }));
+  assert.deepEqual(names.slice(0, 2), [second, first]);
+  assert.equal(names.length, 4);
+  assert.ok(names.includes('Xbox'));
+  await t.close();
+});
+
+test('Settings says which layout is in use as soon as it changes', { skip }, async () => {
+  const t = await open('?tv=simple');
+  await t.page.evaluate(() => window.Launcher.api.showSettings());
+  await t.press('ArrowRight', 'Enter');
+  await t.page.waitForFunction(() => window.Launcher.layoutInUse() === 'shelf');
+  await t.settle();
+  assert.equal(await t.focus(), 'The shelf, in use');
+  await t.close();
+});
+
+test('a layout chosen while an app is open is told it is covered', { skip }, async () => {
+  const t = await open('?tv=simple');
+  await t.page.evaluate(() => {
+    window.told = [];
+    window.Launcher.addLayout('shelf', () => ({ update() {}, key() {}, covered(now) { window.told.push(now); } }));
+    window.FakeTV.cover(true);
+    window.FakeTV.dashboard('layout', 'shelf');
+  });
+  await t.page.waitForFunction(() => window.Launcher.layoutInUse() === 'shelf');
+  assert.deepEqual(await t.page.evaluate(() => window.told), [true]);
+  await t.close();
+});
+
 test('Back leaves each screen, and Home leaves them all', { skip }, async () => {
   const t = await open('?tv=mixed');
   for (const show of ['showApps', 'showSettings']) {
