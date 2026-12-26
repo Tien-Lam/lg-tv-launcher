@@ -17,15 +17,38 @@
     api.clock(el('div', 'time', null, menu));
     var itemsBox = el('div', '', null, menu);
 
-    var state = null, tiles = [], apps = [], items = [], cols = 3, rowStep = 0;
+    // names: how each tile's name is written, { e, full, short, long: too long for one line }.
+    var state = null, tiles = [], names = [], apps = [], items = [], cols = 3, rowStep = 0;
     // Where focus is: zone is 'inputs', 'apps' or 'menu'. An input is followed by its key.
     var zone = 'inputs', key = null, input = 0, app = 0, item = 0;
 
     function count() { return state.inputs.length; }
 
+    // One line, or the whole name over two in focus.
+    function writeName(name, focused) {
+      if (name.focused === focused) return;
+      name.focused = focused;
+      if (focused) ui.words(name.e, name.full); else name.e.textContent = name.short;
+    }
+    function fitName(tile, i) {
+      var e = tile.querySelector('.name'), view = state.inputs[i], name = { e: e, full: view.name };
+      // Measured on one line, also in focus.
+      e.style.display = 'block';
+      e.style.whiteSpace = 'nowrap';
+      name.long = e.scrollWidth > e.clientWidth;
+      ui.shorten(e, view);
+      name.short = e.textContent;
+      e.style.display = e.style.whiteSpace = '';
+      if (name.long) writeName(name, zone === 'inputs' && i === input);
+      return name;
+    }
+
     function show() {
       var i;
-      for (i = 0; i < tiles.length; i++) ui.toggle(tiles[i], 'focus', zone === 'inputs' && i === input);
+      for (i = 0; i < tiles.length; i++) {
+        ui.toggle(tiles[i], 'focus', zone === 'inputs' && i === input);
+        if (names[i] && names[i].long) writeName(names[i], zone === 'inputs' && i === input);
+      }
       for (i = 0; i < apps.length; i++) ui.toggle(apps[i], 'focus', zone === 'apps' && i === app);
       for (i = 0; i < items.length; i++) ui.toggle(items[i].el, 'focus', zone === 'menu' && i === item);
       ui.toggle(root, 'open', zone === 'menu');
@@ -100,6 +123,7 @@
       var h = lines === 1 ? HEIGHT : (HEIGHT - GAP) / 2, w = (WIDTH - GAP * (cols - 1)) / cols;
       rowStep = h + GAP;
       ui.clear(rows);
+      names = [];
       tiles = state.inputs.map(function (view, j) { return drawTile(view, j, w, h); });
       if (!n) el('div', 'none', 'No inputs to show. Hidden ones are in Settings.', rows);
 
@@ -115,7 +139,7 @@
 
       if (zone === 'inputs') toInput(input); else if (zone === 'apps' && apps.length) toApp(app); else toMenu(item);
       // Last, as it measures: a tile measured before it is in focus would fade in again.
-      tiles.forEach(function (tile, j) { ui.shorten(tile.querySelector('.name'), state.inputs[j]); });
+      names = tiles.map(fitName);
     }
 
     function inputsKey(name) {

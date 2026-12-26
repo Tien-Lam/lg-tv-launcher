@@ -97,11 +97,9 @@
 
     // Long names get smaller type, and past that an ellipsis.
     function fitName(door) {
-      var e = door.name, sizes = door.inputs.length > 1 ? [64, 54, 46] : [76, 64, 54];
-      for (var i = 0; i < sizes.length; i++) {
-        e.style.fontSize = ui.px(sizes[i]);
-        if (e.scrollHeight <= e.clientHeight + 2 && e.scrollWidth <= e.clientWidth + 1) return;
-      }
+      // One line above a door's own devices, otherwise two.
+      var shared = door.inputs.length > 1;
+      ui.fitName(door.name, shared ? [64, 54, 46] : [76, 64, 54], function (e) { return !shared && e.scrollHeight > e.clientHeight + 2; });
     }
 
     function shutDoor(door) {

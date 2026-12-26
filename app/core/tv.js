@@ -158,7 +158,6 @@
   }
   tv.setHidden = function (kind, item, hidden, cb) { shared('setHidden', [kind, item.id, hidden], cb); };
 
-  // Moves an input past its neighbour on screen: by is -1 or 1.
   // Moves an input past the one beside it, or past another that the layout shows there.
   tv.move = function (input, by, cb, past) {
     var shown = tv.state.inputs, at = model.indexOf(shown, input.key), other = shown[past ? model.indexOf(shown, past.key) : at + by];

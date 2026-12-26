@@ -159,13 +159,8 @@
 
     // The largest size at which the name keeps to two lines.
     function fitName() {
-      var sizes = [128, 108, 90, 74], i;
-      if (!heading) return;
-      for (i = 0; i < sizes.length; i++) {
-        heading.style.fontSize = ui.px(sizes[i]);
-        var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-        if (heading.scrollHeight <= sizes[i] / 100 * rem * 2.3 && heading.scrollWidth <= heading.clientWidth + 1) return;
-      }
+      var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      if (heading) ui.fitName(heading, [128, 108, 90, 74], function (e, size) { return e.scrollHeight > size / 100 * rem * 2.3; });
     }
 
     function drawHero() {
@@ -283,7 +278,7 @@
         state = next;
         drawCorner();
         // An input just opened is in the history already; moving it now would show as a jump.
-        arrange(idle());
+        arrange(idle() && !moving);
       },
       key: function (name) {
         if (!state) return;

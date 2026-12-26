@@ -260,9 +260,7 @@
     }
 
     // Names are measured, so again once the typeface is there.
-    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
-      document.fonts.ready.then(function () { if (state) { drawn = ''; show(); } });
-    }
+    ui.whenFontsLoad(function () { if (state) { drawn = ''; show(); } });
 
     return {
       update: update,

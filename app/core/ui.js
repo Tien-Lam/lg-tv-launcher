@@ -39,6 +39,24 @@
     return e;
   };
 
+  // Gives a name written by words() the first of these sizes at which it is no wider than
+  // its place and tooTall(e, size) is false. Its words may break where even the last is too large.
+  ui.fitName = function (e, sizes, tooTall) {
+    ui.toggle(e, 'loose', false);
+    for (var i = 0; i < sizes.length; i++) {
+      e.style.fontSize = ui.px(sizes[i]);
+      if (e.scrollWidth <= e.clientWidth + 1 && !tooTall(e, sizes[i])) return;
+    }
+    ui.toggle(e, 'loose', true);
+  };
+
+  // Calls back once the typefaces are there, for a layout that measures its text.
+  ui.whenFontsLoad = function (cb) {
+    var fonts = document.fonts, ready = fonts && fonts.ready;
+    if (typeof ready === 'function') ready = fonts.ready(); // As in the oldest TVs' browser.
+    if (ready && ready.then) ready.then(cb);
+  };
+
   // A name too long for its one line loses the maker, whose picture is beside it.
   // Not Apple: "TV 4K" says less than "Apple TV...". Call it once e is on the page.
   ui.shorten = function (e, input) {

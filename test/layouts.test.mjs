@@ -98,6 +98,20 @@ for (const id of layouts) {
   });
 }
 
+// Opens Move for the input with this name, from the layout.
+async function startMove(page, name) {
+  await page.evaluate((n) => { const { api, tv } = window.Launcher; api.showOptions(tv.state.inputs.find((i) => i.name === n)); }, name);
+  for (const k of ['ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter']) await page.keyboard.press(k);
+  await settle(page);
+}
+const order = (page) => page.evaluate(() => window.Launcher.tv.state.inputs.map((i) => i.name));
+// Two devices on one port, between others.
+async function five(page) {
+  await page.evaluate(() => window.FakeTV.set({ inputs: [[1, 'Apple TV'], [2, 'PlayStation 5'], [2, 'Xbox'], [3, 'Switch 2'], [4, 'Roku']]
+    .map(([port, title]) => ({ id: `hdmi${port}:${title}`, title, port })) }));
+  await page.waitForFunction(() => window.Launcher.tv.state.inputs.length === 5);
+}
+
 // Where each layout shows its inputs, from left to right and top to bottom.
 const SHOWN = {
   shelf: () => [...document.querySelectorAll('.tag')].map((e) => [e.offsetTop * 10000 + e.offsetLeft, e.textContent]).sort((a, b) => a[0] - b[0]).map((x) => x[1]),
@@ -109,13 +123,10 @@ const SHOWN = {
 for (const id of layouts) {
   test(`${id}: every press shows while an input is moved`, { skip }, async () => {
     const { page, errors, close } = await open(`?layout=${id}&tv=simple`);
-    // The first and last, with two devices on one port between them.
-    await page.evaluate(() => window.FakeTV.set({ inputs: [[1, 'Apple TV'], [2, 'PlayStation 5'], [2, 'Xbox'], [3, 'Switch 2'], [4, 'Roku']]
-      .map(([port, title]) => ({ id: `hdmi${port}:${title}`, title, port })) }));
-    await page.waitForFunction(() => window.Launcher.tv.state.inputs.length === 5);
-    await page.evaluate(() => { const { api, tv } = window.Launcher; api.showOptions(tv.state.inputs[0]); });
-    for (const k of ['ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter']) await page.keyboard.press(k);
-    await settle(page);
+    await five(page);
+    // Right now only suggests again, which also shows a new order, until a button is pressed.
+    await page.keyboard.press('Escape');
+    await startMove(page, 'Apple TV');
     let before = await page.evaluate(SHOWN[id]);
     for (const k of ['ArrowRight', 'ArrowRight']) {
       await page.keyboard.press(k);
@@ -147,6 +158,81 @@ test('a name too long for its place loses the maker, or gets smaller type', { sk
   assert.equal(text, inputs[1].title);
   assert.equal(cut, false);
   await doors.close();
+});
+
+test('shelf: a press either shows or leaves the order alone, for devices of all sizes', { skip }, async () => {
+  const { page, errors, close } = await open('?layout=shelf&tv=mixed');
+  const names = await order(page);
+  for (const name of names) {
+    await startMove(page, name);
+    for (const k of [...Array(names.length).fill('ArrowRight'), ...Array(names.length).fill('ArrowLeft')]) {
+      const before = [await order(page), await page.evaluate(SHOWN.shelf)];
+      await page.keyboard.press(k);
+      await page.waitForTimeout(60);
+      const after = [await order(page), await page.evaluate(SHOWN.shelf)];
+      assert.equal(String(before[0]) === String(after[0]), String(before[1]) === String(after[1]), `${name} ${k}`);
+    }
+    await page.keyboard.press('Enter');
+  }
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('an input moved from Settings goes one place at a time, whatever the layout', { skip }, async () => {
+  for (const id of ['shelf', 'four-doors']) {
+    const { page, close } = await open(`?layout=${id}&tv=simple`);
+    await five(page);
+    await page.evaluate(() => window.Launcher.api.showSettings());
+    await startMove(page, 'PlayStation 5');
+    for (const at of [2, 3, 4]) {
+      await page.keyboard.press('ArrowRight');
+      await settle(page);
+      assert.equal((await order(page)).indexOf('PlayStation 5'), at, id);
+    }
+    await close();
+  }
+});
+
+test('side-menu: a long name is whole in focus and without its maker elsewhere', { skip }, async () => {
+  const { page, close } = await open('?layout=side-menu&tv=simple');
+  await page.evaluate(() => window.FakeTV.set({ inputs: ['DP-UB9000', 'Xbox', 'Roku', 'Switch 2', 'PlayStation 5'].map((title, i) => ({ id: `hdmi${i}:x`, title, port: i % 4 + 1 })) }));
+  await page.waitForFunction(() => window.Launcher.tv.state.inputs.length === 5);
+  await settle(page);
+  const at = await page.evaluate(() => window.Launcher.tv.state.inputs.findIndex((i) => /UB9000/.test(i.name)));
+  const [name, other] = [page.locator('.tile .name').nth(at), page.locator('.tile').nth(at ? 0 : 1)];
+  await other.hover();
+  assert.equal(await name.textContent(), 'DP-UB9000');
+  await name.hover();
+  assert.equal(await name.textContent(), 'Panasonic DP-UB9000');
+  assert.equal(await name.locator('.word').count(), 2);
+  await close();
+});
+
+test('a name of one wide word stays inside its place', { skip }, async () => {
+  for (const [id, name] of [['shelf', '.title'], ['four-doors', '.words .name'], ['right-now', '.words .name'], ['one-at-a-time', '.name']]) {
+    const { page, close } = await open(`?layout=${id}&tv=one`);
+    await page.evaluate(() => window.FakeTV.set({ inputs: [{ id: 'hdmi1:x', title: 'WWWWWWWWWWWWWW', port: 1 }] }));
+    await page.waitForFunction(() => /WWW/.test(window.Launcher.tv.state.inputs[0].name));
+    await settle(page);
+    assert.ok(await page.evaluate((q) => { const e = document.querySelector(q); return e.scrollWidth <= e.clientWidth + 1; }, name), id);
+    await close();
+  }
+});
+
+test('runs where document.fonts.ready is a function, as in the oldest TVs', { skip }, async () => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.addInitScript(() => {
+    const real = document.fonts.ready;
+    Object.defineProperty(document.fonts, 'ready', { value: () => { window.asked = true; return real; } });
+  });
+  for (const id of layouts) {
+    await page.goto(`${site.url}?layout=${id}&tv=simple`);
+    await page.waitForFunction(() => window.asked && document.querySelector('.layout *'));
+    await settle(page);
+    assert.equal(await page.locator(`#stage.layout-${id}`).count(), 1, id);
+  }
+  await context.close();
 });
 
 test('waits for Glasshouse to start', { skip }, async () => {

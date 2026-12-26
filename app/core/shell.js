@@ -8,7 +8,7 @@
   var stage = document.getElementById('stage');
   var registered = {}, current = null, loading = null;
   var panels = [];
-  var covered = false;
+  var covered = false, moving = false;
 
   // ---- The stage: 1920x1080 design pixels, as large as fits.
   function resize() {
@@ -119,7 +119,15 @@
   function call(name, a, b) {
     if (current && current.layout[name]) return current.layout[name](a, b);
   }
-  Launcher.askLayout = call;
+
+  // While an input is moved on the layout itself, not from Settings, the layout says past what.
+  Launcher.moving = function (now) {
+    now = now && panels.length === 1;
+    if (now === moving) return;
+    moving = now;
+    call('moving', now);
+  };
+  Launcher.beside = function (input, by) { return moving ? call('beside', input, by) : null; };
 
   function drop() {
     if (!current) return;
@@ -158,10 +166,9 @@
         current.layout = registered[id](root, api);
         call('update', tv.state);
         if (covered) call('covered', true);
+        if (moving) call('moving', true);
         // Names are measured to fit, so again once the typeface is there.
-        if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(function () { if (current && current.root === root) call('update', tv.state); });
-        }
+        ui.whenFontsLoad(function () { if (current && current.root === root) call('update', tv.state); });
       } catch (e) {
         current.layout = {};
         return failed(id, e);

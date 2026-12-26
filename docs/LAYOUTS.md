@@ -42,7 +42,7 @@ Everything a layout needs, fonts included, lives in its own folder, so two peopl
 ## What it must do
 
 - **Inputs come first.** Focus starts on the input whose `key` is `state.last`, or the first. `home` goes back there.
-- **Every press shows while an input is moved.** It goes past the input before or after it in `state.inputs`. Where your layout shows another one beside it, answer that one from `beside`, or the input itself where it can go no further.
+- **Every press shows while an input is moved.** It goes past the input before or after it in `state.inputs`. Where your layout shows another one beside it, answer that one from `beside`, or the input itself where it can go no further. Neither `moving` nor `beside` is called for a move made in Settings.
 - **`ok` calls `api.open(input)`** for every input, also unknown and empty ones, which it handles. `hold` calls `api.showOptions(input)`.
 - **Keep focus by `key`, not position.** `update` can come at any moment with inputs added, gone or moved.
 - **Handle any list:** no inputs, one, more than four, several sharing a port, empty ports and unknown devices.
@@ -85,7 +85,8 @@ Treat the state as read-only.
 
 - `el(tag, class, text, parent)`, `clear(el)`, `toggle(el, class, on)`
 - `px(n)`: design pixels as a CSS length. `place(el, { left, top, width, height })` sets several
-- `words(el, name)` writes a name that never breaks inside a word. `shorten(el, input)` leaves out the maker where the name does not fit on its line
+- `words(el, name)` writes a name that never breaks inside a word. `shorten(el, input)` leaves out the maker where the name does not fit on its line. `fitName(el, sizes, tooTall)` gives a large name the first size that fits
+- `whenFontsLoad(cb)`: measure again then. The launcher itself calls `update` once more
 - `picture(picture, w, h)`: an `<img>` as large as fits
 - `logo(logo, w, h)`: the logo in the current text colour, or `null`
 - `icon(name, size)`: `tv`, `apps`, `home` or `settings`. `appIcon(app, size)`
