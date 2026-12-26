@@ -6,10 +6,10 @@
 
   function say(text, ms) { Launcher.api.say(text, ms); }
   // For what is saved or changed: says so when it did not work.
-  function told(text) {
+  function told(text, ms) {
     return function (err) {
       if (err) say('That could not be saved. ' + err.message, 5000);
-      else if (text) say(text);
+      else if (text) say(text, ms);
     };
   }
 
@@ -64,7 +64,8 @@
 
     function hide(hidden) {
       Launcher.closePanel(panel);
-      tv.setHidden('input', input, hidden, told(hidden ? input.name + ' is hidden. Settings can show it again.' : input.name + ' is shown again'));
+      tv.setHidden('input', input, hidden, told(hidden ? input.name + ' is hidden. Settings can show it again.'
+        : input.name + ' is shown again' + (input.empty ? ', unless Glasshouse is set to hide unused inputs' : ''), input.empty ? 5000 : null));
     }
 
     // The layout behind moves the input as the arrows are pressed.
@@ -73,8 +74,14 @@
       body.style.height = 'auto';
       ui.toggle(root, 'moving', true);
       el('div', 'text', 'Left or right moves it. Press OK when done.', body);
-      var busy = false;
-      mode = { key: function (name) {
+      // Not every layout shows every step: Right now keeps its suggestion first.
+      var place = el('div', 'text', null, body), busy = false;
+      function update() {
+        var all = tv.state.inputs, at = model.indexOf(all, input.key);
+        place.textContent = at < 0 ? '' : 'Place ' + (at + 1) + ' of ' + all.length;
+      }
+      update();
+      mode = { update: update, key: function (name) {
         if (name === 'ok') Launcher.closePanel(panel);
         var by = name === 'left' || name === 'up' ? -1 : name === 'right' || name === 'down' ? 1 : 0;
         if (!by || busy) return name !== 'back';
@@ -120,6 +127,7 @@
     panel.update = function () {
       var now = again(input);
       if (now) { input = now; title.textContent = now.name; }
+      if (mode.update) mode.update();
     };
     main();
     Launcher.openPanel(panel);
@@ -141,7 +149,7 @@
 
     function finish(change, text) {
       tv.setChoice(input, change, function (err) {
-        if (!err && change.device && tv.state.ready && input.picture && tv.hasPicture(input)) tv.setPicture(input, null);
+        if (!err && change.device && !input.portKey && tv.state.ready && input.picture && tv.hasPicture(input)) tv.setPicture(input, null);
         told(text)(err);
       });
       Launcher.closePanel(panel);

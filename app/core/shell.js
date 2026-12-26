@@ -85,6 +85,7 @@
     if (panel.update) panel.update(tv.state);
     return panel;
   };
+  Launcher.panelOpen = function () { return panels.length > 0; };
   Launcher.closePanel = function (panel) {
     var at = panel ? panels.indexOf(panel) : panels.length - 1;
     // Anything opened from it goes with it.

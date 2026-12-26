@@ -62,6 +62,7 @@ body { font-size: .3rem; -webkit-user-select: none; user-select: none; }
 .options.moving .veil { opacity: 0; }
 .options.moving .card { left: 50%; right: auto; top: .24rem; width: auto; padding: .2rem .2rem; -webkit-transform: translateX(-50%); transform: translateX(-50%); display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; background: #eaf2ff; color: #10223d; }
 .options.moving .title { max-width: 3.6rem; padding: 0 .3rem; font-size: .36rem; }
+.options.moving .body { display: -webkit-flex; display: flex; }
 .options.moving .text { padding: 0 .3rem 0 0; white-space: nowrap; }
 .options.moving ~ .toast { top: 1.3rem; }
 .options .field { display: block; width: 4.96rem; height: .92rem; margin: .16rem .44rem .1rem; padding: 0 .24rem; border: .05rem solid #6883b3; border-radius: .2rem; outline: none; background: #fff; color: #10223d; font: inherit; font-size: .34rem; font-weight: 600; }
