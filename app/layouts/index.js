@@ -6,7 +6,7 @@
   window.Launcher.LAYOUTS = [
     { id: 'shelf', name: 'The shelf', ready: false },
 
-    { id: 'one-at-a-time', name: 'One at a time', ready: false },
+    { id: 'one-at-a-time', name: 'One at a time', ready: true },
 
     { id: 'four-doors', name: 'Four doors', ready: false },
 

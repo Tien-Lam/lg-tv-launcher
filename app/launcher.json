@@ -4,6 +4,7 @@
       "key": "layout", "type": "select", "label": "Layout",
       "help": "How the launcher looks. Your inputs, names and hidden devices stay the same in all of them.",
       "options": [
+        { "value": "one-at-a-time", "label": "One at a time" },
         { "value": "side-menu", "label": "Side menu" }
       ],
       "default": "side-menu"
