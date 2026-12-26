@@ -40,7 +40,7 @@
   }
 
   function identify(view, raw, saved, devices) {
-    var own = saved.inputs[view.key] || {};
+    var own = saved.inputs[view.key] || {}, picture = saved.pictures[view.key];
     var chosen = own.device ? devices.get(own.device) : null;
     var match = null, before;
     if (raw.unused) {
@@ -65,13 +65,14 @@
       }
     }
     // A device that has gone quiet leaves only its port's label: show what was there.
-    if (!view.device && portName(raw.title) && !own.name && !own.picture && saved.ports[raw.port]) {
+    if (!view.device && portName(raw.title) && !own.name && !picture && saved.ports[raw.port]) {
       before = saved.ports[raw.port];
       view.device = devices.get(before.device);
       if (view.device) { view.recognised = 'remembered'; view.name = before.name; }
     }
     if (!view.device) {
-      view.recognised = own.name || own.picture ? 'chosen' : 'unknown';
+      // A USB drive has a name of its own, and no model worth asking for.
+      view.recognised = own.name || picture ? 'chosen' : /^usb/.test(raw.id) ? 'matched' : 'unknown';
       view.device = devices.generic(raw);
       view.name = portName(raw.title) ? 'New device' : clean(raw.title);
     }
@@ -85,7 +86,7 @@
   }
 
   /*
-   * saved: { inputs: { key: { device, name, picture, asked } },
+   * saved: { inputs: { key: { device, name, asked } },
    *          ports: { port: { device, name } }, pictures: { key: { src, w, h } } }
    */
   model.inputs = function (list, saved, devices) {

@@ -113,6 +113,10 @@
     g.open(kind === 'app' ? 'app' : 'input', item.id, done);
   };
 
+  // What is saved for one input: { device, name, asked }, any of them missing.
+  tv.choice = function (input) { return saved && saved.inputs[input.key] || {}; };
+  tv.hasPicture = function (input) { return !!(saved && saved.pictures[input.key]); };
+
   // Changes what is saved for one input: any of { device, name, asked }, with null to clear one.
   tv.setChoice = function (input, change, cb) {
     var all = {}, one = {}, k;
@@ -133,7 +137,6 @@
     keep('picture:' + input.key, picture, function (err) {
       // Refused, most likely for room: forget it here too.
       if (err && picture && saved) delete saved.pictures[input.key];
-      if (!err) tv.setChoice(input, { picture: picture ? true : null });
       build();
       if (cb) cb(err);
     });

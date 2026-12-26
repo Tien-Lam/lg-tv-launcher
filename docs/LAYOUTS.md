@@ -85,9 +85,12 @@ Treat the state as read-only.
 - `picture(picture, w, h)`: an `<img>` as large as fits
 - `logo(logo, w, h)`: the logo in the current text colour, or `null`
 - `icon(name, size)`: `tv`, `apps`, `home` or `settings`. `appIcon(app, size)`
+- `grid(box, height, on)` and `gridRows(list, options)`: a scrolling page of rows, which the shared screens use. See [`app/core/grid.js`](../app/core/grid.js)
 - `pointer(el, { focus, ok, hold })`: makes an element work with the Magic Remote, a mouse and touch
 
 `Launcher.model.indexOf(inputs, key)` finds an input by its key.
+
+The options menu can be coloured to match: style `.layout-<id> .options .card` and `.options .row.focus`, as Side menu does. The full screens look the same in every layout.
 
 ## Drawing
 

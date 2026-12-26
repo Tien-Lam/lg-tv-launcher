@@ -72,7 +72,7 @@ test('a port remembers its device when the TV forgets the name', () => {
 
 test('hidden inputs, the tuner and extras are kept apart', () => {
   const r = read([{ id: 'tv', title: 'TV', port: 0, tuner: true }, hdmi(1, 'PS5', { hidden: true }), { id: 'airplay', title: 'AirPlay', port: 0 }, { id: 'usb:x', title: 'Stick', port: 0 }]);
-  assert.deepEqual([r.tuner.id, r.hidden.length, r.extras[0].name, r.inputs[0].label], ['tv', 1, 'AirPlay', 'USB, choose the device']);
+  assert.deepEqual([r.tuner.id, r.hidden.length, r.extras[0].name, r.inputs[0].label], ['tv', 1, 'AirPlay', 'USB']);
 });
 
 test('the clock', () => {

@@ -43,6 +43,8 @@ for (const id of layouts) {
       for (const k of ['ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowRight', 'ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowUp', 'ArrowUp', 'ArrowUp', 'Escape', 'Enter']) await page.keyboard.press(k);
       await settle(page);
       assert.deepEqual(errors, [], tv);
+      // One that fails is replaced by the default without an error on the page.
+      assert.equal(await page.locator(`#stage.layout-${id}`).count(), 1, `${tv}: the layout failed`);
       await close();
     }
   });
