@@ -1,0 +1,63 @@
+@font-face { font-family: 'Schibsted Grotesk'; font-weight: 400; src: url(fonts/schibsted-grotesk-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Schibsted Grotesk'; font-weight: 600; src: url(fonts/schibsted-grotesk-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Schibsted Grotesk'; font-weight: 800; src: url(fonts/schibsted-grotesk-latin-800-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Schibsted Grotesk Ext'; font-weight: 400; src: url(fonts/schibsted-grotesk-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+100-2BA, U+300-36F, U+1E00-1EFF; }
+@font-face { font-family: 'Schibsted Grotesk Ext'; font-weight: 600; src: url(fonts/schibsted-grotesk-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+100-2BA, U+300-36F, U+1E00-1EFF; }
+@font-face { font-family: 'Schibsted Grotesk Ext'; font-weight: 800; src: url(fonts/schibsted-grotesk-latin-ext-800-normal.woff2) format('woff2'); unicode-range: U+100-2BA, U+300-36F, U+1E00-1EFF; }
+
+.four-doors { background: #0c1225; font-family: 'Schibsted Grotesk', 'Schibsted Grotesk Ext', sans-serif; }
+.layout-four-doors .toast { background: #fff0d4; color: #1d1204; box-shadow: 0 .06rem .3rem rgba(0, 0, 0, .4); font-family: 'Schibsted Grotesk', 'Schibsted Grotesk Ext', sans-serif; }
+
+/* Every door is as wide as an open one, and the next door covers what is too much. So a door opens by sliding the others. */
+.four-doors .doors, .four-doors .door, .four-doors .open { position: absolute; left: 0; top: 0; height: 100%; }
+.four-doors .doors { width: 16.88rem; overflow: hidden; }
+.four-doors .door { box-shadow: 0 0 0 .03rem #0a1022; transition: transform .28s cubic-bezier(.2, .8, .2, 1); }
+.four-doors .tone0 { background: #26396b; }
+.four-doors .tone1 { background: #22335f; }
+.four-doors .tone2 { background: #1e2d55; }
+.four-doors .tone3 { background: #1a274b; }
+.four-doors .none { position: absolute; left: 0; top: 4.9rem; width: 100%; text-align: center; font-size: .4rem; font-weight: 600; }
+
+/* Shut. The light plate keeps black devices visible on the blue. */
+.four-doors .shut { position: absolute; left: 0; top: 0; height: 100%; color: #e6ecfa; }
+.four-doors .shut .port { position: absolute; left: .28rem; right: .12rem; top: .62rem; font-size: .34rem; line-height: .42rem; font-weight: 600; white-space: nowrap; }
+.four-doors .plate { position: absolute; left: .14rem; right: .14rem; top: 2.3rem; height: 4.6rem; border-radius: .26rem; background: #5d6f9d; display: flex; flex-direction: column; align-items: center; justify-content: space-around; padding: .2rem 0; }
+.four-doors .plate.bare { background: none; color: #56689a; }
+.four-doors .shut .name { position: absolute; left: .28rem; right: .1rem; bottom: .6rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; font-size: .32rem; line-height: .4rem; font-weight: 600; word-wrap: break-word; }
+.four-doors .slim .port, .four-doors .slim .name { left: .2rem; right: .1rem; font-size: .28rem; line-height: .34rem; }
+
+/* Open */
+.four-doors .open { color: #1d1204; background: #dc9c36; overflow: hidden; opacity: 0; transition: opacity .2s; }
+.four-doors .open.in { opacity: 1; }
+.four-doors .glow { position: absolute; left: 50%; width: 12.4rem; height: 10.4rem; margin: -5.2rem 0 0 -6.2rem; background: radial-gradient(closest-side, #ffd894, rgba(255, 216, 148, 0)); }
+.four-doors .hero { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.four-doors .hero > .logo { position: absolute; left: .64rem; top: .6rem; }
+.four-doors .hero .port { position: absolute; right: .64rem; top: .6rem; font-size: .38rem; line-height: .46rem; font-weight: 600; }
+.four-doors .shot { position: absolute; left: .6rem; right: .6rem; display: flex; align-items: center; justify-content: center; }
+.four-doors .stand { position: relative; }
+.four-doors .stand .picture { position: relative; }
+.four-doors .shadow { position: absolute; left: 3%; right: 3%; bottom: -.26rem; height: .6rem; background: radial-gradient(closest-side, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0)); }
+.four-doors .words { position: absolute; left: .64rem; right: .64rem; }
+.four-doors .words .name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: .76rem; line-height: .92rem; font-weight: 800; letter-spacing: -.02em; word-wrap: break-word; }
+.four-doors .words .help { margin-top: .08rem; font-size: .32rem; line-height: .42rem; font-weight: 400; }
+.four-doors .shared .words .name { display: block; white-space: nowrap; text-overflow: ellipsis; font-size: .64rem; line-height: .74rem; }
+
+/* The devices sharing a port. The chosen one is light, not dark, so a black device still shows on it. */
+.four-doors .picks { position: absolute; left: .4rem; right: .4rem; bottom: .4rem; overflow: hidden; }
+.four-doors .rows { position: absolute; left: .12rem; top: .12rem; transition: transform .2s; }
+.four-doors .pick { position: absolute; padding: .16rem .12rem; border-radius: .22rem; background: #ecc67f; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.four-doors .pick .shot { position: static; flex: 1; }
+.four-doors .pick .name { flex: none; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; font-size: .27rem; line-height: .34rem; font-weight: 600; }
+.four-doors .pick.on { background: #fff0d4; }
+.four-doors .pick.on.focus { box-shadow: 0 0 0 .07rem #1d1204; }
+
+/* Live TV, apps and settings */
+.four-doors .rail { position: absolute; left: 16.88rem; top: 0; width: 2.32rem; height: 100%; padding: .62rem 0 .52rem; background: #0c1225; box-shadow: 0 0 0 .03rem #0a1022; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.four-doors .time { font-size: .34rem; line-height: .42rem; font-weight: 600; white-space: nowrap; }
+.four-doors .item { flex: none; border-radius: .22rem; display: flex; align-items: center; justify-content: center; }
+.four-doors .item.focus { box-shadow: 0 0 0 .07rem #ffcf7d; }
+.four-doors .live { width: 1.04rem; height: 1.04rem; padding: 0 .2rem; background: #dfe6f7; color: #0c1225; text-align: center; font-size: .27rem; line-height: .29rem; font-weight: 800; }
+.four-doors .small { width: .9rem; height: .9rem; margin-top: .17rem; }
+.four-doors .tool { background: #394056; }
+/* With the rail in use, the open door steps back. */
+.four-doors.railed .open { background: #c48c33; }
