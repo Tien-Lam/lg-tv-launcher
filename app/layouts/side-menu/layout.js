@@ -21,7 +21,7 @@
     // names: how each tile's name is written, { e, full, short, long: too long for one line }.
     var state = null, tiles = [], names = [], apps = [], items = [], cols = 3, rowStep = 0;
     // Where focus is: zone is 'inputs', 'apps' or 'menu'. An input is followed by its key.
-    var zone = 'inputs', key = null, input = 0, app = 0, item = 0, live = false;
+    var zone = 'inputs', key = null, input = 0, app = 0, item = 0, live = false, top = 0;
 
     function count() { return state.inputs.length; }
 
@@ -57,10 +57,10 @@
       for (i = 0; i < items.length; i++) ui.toggle(items[i].el, 'focus', zone === 'menu' && i === item);
       ui.toggle(root, 'open', zone === 'menu');
       // Two rows fit: keep the focused one among them.
-      var row = Math.floor(input / cols), last = Math.ceil(count() / cols) - 1;
-      var top = Math.max(0, Math.min(row, last - 1));
+      var lines = Math.ceil(count() / cols);
+      top = ui.inSight(top, Math.floor(input / cols), 2, lines);
       ui.toggle(above, 'on', top > 0);
-      ui.toggle(below, 'on', top < last - 1);
+      ui.toggle(below, 'on', top < lines - 2);
       ui.slide(rows, 'translateY(' + ui.px(-top * rowStep) + ')');
     }
 
@@ -78,6 +78,9 @@
       show();
     }
     function toMenu(i) { zone = 'menu'; item = Math.max(0, Math.min(items.length - 1, i)); show(); }
+
+    ui.pointer(above, { ok: function () { toInput((top - 1) * cols); } });
+    ui.pointer(below, { ok: function () { toInput((top + 2) * cols); } });
 
     function drawTile(view, i, w, h) {
       var tile = el('div', 'tile' + (view.empty ? ' empty' : ''), null, rows);

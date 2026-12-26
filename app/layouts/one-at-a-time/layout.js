@@ -154,7 +154,7 @@
     }
 
     // ---- Focus
-    function show(way) {
+    function show(way, pointed) {
       var i, item = items[at];
       showScene(way);
       for (i = 0; i < pills.length; i++) {
@@ -167,7 +167,7 @@
         caption.textContent = apps[app].name;
         caption.style.right = ui.px(EDGE + (apps.length - 1 - app) * APP_STEP + APP / 2 - 150);
       }
-      keepInView();
+      if (!pointed) keepInView(); // The logos stay put under a pointer.
     }
 
     // Slides the logos just enough to show the one in focus and a little beyond it.
@@ -184,13 +184,13 @@
       ui.toggle(strip, 'more-right', shift < most - 1);
     }
 
-    function toInput(i, way) {
+    function toInput(i, way, pointed) {
       if (!items.length) return toApp(app);
       zone = 'inputs';
       if (i !== at && !way) way = i > at ? 1 : -1;
       at = i;
       key = items[at].key;
-      show(way);
+      show(way, pointed);
       preload();
     }
     function step(way) {
@@ -208,7 +208,7 @@
       var logo = item.empty ? null : ui.logo(item.device.logo, 66, 46);
       if (logo) pill.appendChild(logo);
       else el('div', 'text', item.live ? 'TV' : (item.empty || item.recognised === 'unknown') && item.port || item.name, pill);
-      ui.pointer(pill, { focus: function () { toInput(i); }, ok: open, hold: options });
+      ui.pointer(pill, { focus: function () { toInput(i, 0, true); }, ok: open, hold: options });
       return pill;
     }
 

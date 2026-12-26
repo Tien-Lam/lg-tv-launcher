@@ -76,6 +76,12 @@
     e.slid = { to: transform, at: now };
   };
 
+  // The first of `fit` things in sight, moved from `first` only as far as shows `at`. What
+  // is in sight already stays put, so that it does not slide away under the pointer.
+  ui.inSight = function (first, at, fit, count) {
+    return Math.max(0, Math.min(Math.max(at - fit + 1, Math.min(first, at)), count - fit));
+  };
+
   // The largest { w, h } with thing's shape inside a box.
   ui.fit = function (thing, w, h) {
     var r = Math.min(w / (thing.w || 1), h / (thing.h || 1));

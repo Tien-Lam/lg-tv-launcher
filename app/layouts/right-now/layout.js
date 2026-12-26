@@ -118,28 +118,29 @@
 
     // items is what the row shows: the suggestion, the other inputs, then Live TV.
     var state = null, items = [], tiles = [], buttons = [], suggestion = null, heading = null;
-    var zone = 'inputs', key = null, at = 0, button = 0, touched = 0, timer = null, sky = null, moving = false, from = 0;
+    var zone = 'inputs', key = null, at = 0, button = 0, touched = 0, timer = null, sky = null, moving = false, from = 0, first = 0;
 
     function idle() { return Math.abs(new Date().getTime() - touched) > IDLE_MS; }
     function touch() { touched = new Date().getTime(); }
 
     // ---- Focus
-    function show() {
+    function show(pointed) {
       var i;
       for (i = 0; i < tiles.length; i++) ui.toggle(tiles[i], 'focus', i === at);
       for (i = 0; i < buttons.length; i++) ui.toggle(buttons[i].el, 'focus', zone === 'corner' && i === button);
       ui.toggle(root, 'in-corner', zone === 'corner');
-      var first = Math.max(0, Math.min(at - Math.floor(FIT / 2), items.length - FIT));
+      // The tile cut off by the edge would leave from under a pointer on it.
+      if (!pointed) first = ui.inSight(first, at, FIT, items.length);
       ui.slide(row, 'translateX(' + ui.px(-first * STEP) + ')');
     }
-    function toInput(i) {
+    function toInput(i, pointed) {
       if (!items.length) return toCorner(button);
       var before = key;
       zone = 'inputs';
       at = i;
       key = items[at].key;
       if (key !== before) drawHero();
-      show();
+      show(pointed);
     }
     function toCorner(i) {
       zone = 'corner';
@@ -211,7 +212,7 @@
       tile.style.left = ui.px(LEFT + i * STEP);
       el('div', 'shot', null, tile).appendChild(shot(item, 190, 112));
       el('div', 'label', shortName(item), tile);
-      ui.pointer(tile, { focus: function () { touch(); toInput(i); }, ok: open, hold: options });
+      ui.pointer(tile, { focus: function () { touch(); toInput(i, true); }, ok: open, hold: options });
       return tile;
     }
 

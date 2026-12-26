@@ -24,7 +24,7 @@
     var state = null, doors = [], order = [], items = [];
     var shutWidth = 0, openWidth = WIDTH;
     // Where focus is: on an input, followed by its key, or in the rail.
-    var railed = false, key = null, input = 0, item = 0, live = false;
+    var railed = false, key = null, input = 0, item = 0, live = false, pickTop = 0;
 
     function doorOf(i) {
       for (var d = doors.length - 1; d > 0; d--) if (i >= doors[d].first) return d;
@@ -125,8 +125,8 @@
           ui.toggle(door.picks[i], 'focus', door.first + i === input && !railed);
         }
         // Two rows fit: keep the chosen one among them.
-        var row = Math.floor((input - door.first) / COLS), last = Math.ceil(door.picks.length / COLS) - 1;
-        ui.slide(door.rows, 'translateY(' + ui.px(-Math.max(0, Math.min(row, last - 1)) * (pickHeight(door) + GAP)) + ')');
+        pickTop = ui.inSight(pickTop, Math.floor((input - door.first) / COLS), 2, Math.ceil(door.picks.length / COLS));
+        ui.slide(door.rows, 'translateY(' + ui.px(-pickTop * (pickHeight(door) + GAP)) + ')');
       }
       for (i = 0; i < items.length; i++) ui.toggle(items[i].el, 'focus', railed && i === item);
       ui.toggle(root, 'railed', railed);

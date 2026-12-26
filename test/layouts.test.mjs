@@ -191,6 +191,32 @@ for (const id of layouts) {
   });
 }
 
+test('what is pointed at stays under the pointer, however many inputs there are', { skip }, async () => {
+  for (const [id, tile] of [['side-menu', '.tile'], ['right-now', '.tile'], ['four-doors', '.pick'], ['shelf', '.thing'], ['one-at-a-time', '.pill']]) {
+    const { page, close } = await open(`?layout=${id}&tv=many`);
+    // Eight on one port, so that Four doors has a third row too.
+    if (id === 'four-doors') {
+      await page.evaluate(() => window.FakeTV.set({ inputs: Array.from({ length: 8 }, (_, i) => ({ id: `d${i}`, title: `Device ${i}`, port: 2 })) }));
+      await page.waitForFunction(() => window.Launcher.tv.state.inputs.length === 8);
+    }
+    await settle(page);
+    const wrong = [];
+    for (let i = 0; i < 10; i++) {
+      const box = await page.locator(tile).nth(i).boundingBox({ timeout: 500 }).catch(() => null);
+      if (!box) break;
+      const x = Math.min(box.x + box.width / 2, 1275), y = box.y + box.height / 2;
+      const seen = await page.evaluate(([q, n, px, py]) => document.querySelectorAll(q)[n].contains(document.elementFromPoint(px, py)), [tile, i, x, y]);
+      if (!seen) continue;
+      await page.mouse.move(x, y);
+      await page.waitForTimeout(350);
+      const pointed = await page.evaluate(([q, n, px, py]) => document.querySelectorAll(q)[n].contains(document.elementFromPoint(px, py)), [tile, i, x, y]);
+      if (!pointed) wrong.push(i);
+    }
+    assert.deepEqual(wrong, [], id);
+    await close();
+  }
+});
+
 // Opens Move for the input with this name, from the layout.
 async function startMove(page, name) {
   await page.evaluate((n) => { const { api, tv } = window.Launcher; api.showOptions(tv.state.inputs.find((i) => i.name === n)); }, name);

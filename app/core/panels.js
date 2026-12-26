@@ -137,7 +137,7 @@
       }
       update();
       mode = { update: update, key: function (name) {
-        if (name === 'ok') Launcher.closePanel(panel);
+        if (name === 'ok' || name === 'hold') Launcher.closePanel(panel);
         var by = name === 'left' || name === 'up' ? -1 : name === 'right' || name === 'down' ? 1 : 0;
         if (!by) return name !== 'back';
         tv.move(input, by, function (err) { if (err) told()(err); }, Launcher.beside(input, by));
