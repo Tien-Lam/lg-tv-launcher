@@ -241,7 +241,7 @@
         suggestion = suggest(state, now);
         first = suggestion ? Launcher.model.indexOf(state.inputs, suggestion.key) : -1;
       }
-      var had = items.length;
+      var had = items.length, was = at;
       items = state.inputs.slice();
       // While one is being moved the row is in the owner's order, to show where it goes.
       if (first > 0 && !moving) items.unshift(items.splice(first, 1)[0]);
@@ -254,7 +254,7 @@
       at = i >= 0 ? i : Math.max(0, Math.min(items.length - 1, at));
       key = items.length ? items[at].key : null;
       if (again) zone = 'inputs';
-      if (zone === 'inputs' && items.length) show(byPointer && !again && items.length === had); else toCorner(button);
+      if (zone === 'inputs' && items.length) show(byPointer && !again && at === was && items.length === had); else toCorner(button);
       // Last, as these measure: a tile measured before it is in focus would fade in again.
       drawHero();
       tiles.forEach(function (tile, j) { ui.shorten(tile.lastChild, { name: shortName(items[j]), device: items[j].device }); });

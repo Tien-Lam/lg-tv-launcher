@@ -221,6 +221,24 @@ test('what is pointed at stays under the pointer, however many inputs there are'
   }
 });
 
+test('an input that was pointed at stays in sight while it is moved', { skip }, async () => {
+  for (const [id, tile, focused] of [['right-now', '.tile', '.tile.focus'], ['one-at-a-time', '.pill', '.pill.on']]) {
+    const { page, close } = await open(`?layout=${id}&tv=many`);
+    await page.locator(tile).nth(4).hover();
+    const name = await page.evaluate(() => window.Launcher.tv.state.inputs[4].name);
+    await startMove(page, name);
+    for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(400);
+    assert.equal((await order(page)).at(-1), name);
+    const [box, place] = [await page.locator(focused).boundingBox(), await page.evaluate((q) => {
+      const r = (document.querySelector('.strip') || document.body).getBoundingClientRect();
+      return document.querySelector(q) && [r.left, r.right];
+    }, focused)];
+    assert.ok(box.x >= place[0] - 1 && box.x + box.width <= place[1] + 1, `${id}: ${box.x} in ${place}`);
+    await close();
+  }
+});
+
 // Opens Move for the input with this name, from the layout.
 async function startMove(page, name) {
   await page.evaluate((n) => { const { api, tv } = window.Launcher; api.showOptions(tv.state.inputs.find((i) => i.name === n)); }, name);

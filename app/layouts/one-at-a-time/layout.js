@@ -221,7 +221,7 @@
     }
 
     function update(next) {
-      var first = !state, had = items.length, i;
+      var first = !state, had = items.length, was = at, i;
       state = next;
       if (first) key = state.last;
       items = state.inputs.concat(state.liveTv ? [LIVE] : []);
@@ -242,7 +242,7 @@
       ui.clear(pillsBox);
       pills = items.map(drawPill);
 
-      if (zone === 'inputs' || !had) toInput(at, 0, byPointer && had === items.length); else toApp(app);
+      if (zone === 'inputs' || !had) toInput(at, 0, byPointer && at === was && items.length === had); else toApp(app);
     }
 
     function inputsKey(name) {
