@@ -47,3 +47,5 @@
 .layout-side-menu .options .row.focus { background: #ff9470; color: #2a1610; }
 .layout-side-menu .options .field { border-color: #7b6056; }
 .layout-side-menu .options .field:focus { border-color: #ff9470; }
+/* The first inputs are at the top, so the bar for moving one goes over the apps. */
+.layout-side-menu .options.moving .card { top: auto; bottom: .56rem; background: #ff9470; color: #2a1610; }

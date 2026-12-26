@@ -7,7 +7,8 @@
 
 .one-at-a-time { background: #38424f; font-family: 'Archivo', 'Archivo Ext', sans-serif; }
 .layout-one-at-a-time .toast { background: #fff; color: #111; font-family: 'Archivo', 'Archivo Ext', sans-serif; }
-.layout-one-at-a-time .options .card { background: #10161f; color: #fff; }
+.layout-one-at-a-time .options .card { background: #10161f; color: #fff; font-family: 'Archivo', 'Archivo Ext', sans-serif; }
+.layout-one-at-a-time .options.moving .card { background: #fff; color: #111; }
 .layout-one-at-a-time .options .row.focus { background: #fff; color: #111; }
 
 /* The scene. A new one fades in over the last, and its device slides into place. */

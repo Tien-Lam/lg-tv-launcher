@@ -72,7 +72,8 @@
     function move() {
       ui.clear(body);
       body.style.height = 'auto';
-      el('div', 'text', 'Press left or right to move it. Press OK when it is in place.', body);
+      ui.toggle(root, 'moving', true);
+      el('div', 'text', 'Left or right moves it. Press OK when done.', body);
       // Not every layout shows every step: Right now keeps its suggestion first.
       var place = el('div', 'text', null, body), busy = false;
       function update() {
@@ -115,6 +116,8 @@
         done(name);
       }
       field.addEventListener('keydown', function (e) { if (e.keyCode === 13) { e.preventDefault(); e.stopPropagation(); field.blur(); save(); } });
+      field.addEventListener('focus', function () { grid.active(false); });
+      field.addEventListener('blur', function () { grid.active(true); });
       mode = { key: grid.key };
       field.focus();
       field.select();
