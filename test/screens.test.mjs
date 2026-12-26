@@ -196,3 +196,22 @@ test('an input whose device goes quiet can be opened, renamed and given its own 
   assert.deepEqual(await state(), [1, 'Den', true]);
   await t.close();
 });
+
+test('choosing another device for a quiet port leaves the old one as it was', { skip }, async () => {
+  const t = await open('?tv=simple');
+  const state = () => t.page.evaluate(() => { const i = window.Launcher.tv.state.inputs[1]; return [i.name, window.Launcher.tv.hasPicture(i)]; });
+  await t.page.evaluate(() => window.Launcher.tv.setPicture(window.Launcher.tv.state.inputs[1], { src: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', w: 1, h: 1 }));
+  await t.page.evaluate(() => window.FakeTV.plug(2, null));
+  await t.settle();
+  await t.press('ArrowRight', 'Enter');
+  await t.page.evaluate(() => window.Launcher.api.chooseDevice(window.Launcher.tv.state.inputs[1]));
+  await t.press('ArrowRight', 'ArrowRight');
+  const chosen = await t.page.evaluate(() => document.querySelector('.device.focus .name').textContent);
+  await t.press('Enter');
+  assert.deepEqual(await state(), [chosen, false]);
+  assert.ok(await t.page.evaluate(() => { const s = window.Launcher.tv.state; return s.last === s.inputs[1].key; }));
+  await t.page.evaluate(() => window.FakeTV.plug(2, 'PlayStation 5'));
+  await t.settle();
+  assert.deepEqual(await state(), ['PlayStation 5', true]);
+  await t.close();
+});

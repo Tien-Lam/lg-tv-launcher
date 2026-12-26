@@ -146,7 +146,7 @@
 
     function finish(change, text) {
       tv.setChoice(input, change, function (err) {
-        if (!err && change.device && tv.state.ready && input.picture && tv.hasPicture(input)) tv.setPicture(input, null);
+        if (!err && change.device && !input.portKey && tv.state.ready && input.picture && tv.hasPicture(input)) tv.setPicture(input, null);
         told(text)(err);
       });
       Launcher.closePanel(panel);

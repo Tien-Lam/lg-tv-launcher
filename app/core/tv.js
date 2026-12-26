@@ -119,15 +119,21 @@
 
   // Changes what is saved for one input: any of { device, name, asked }, with null to clear one.
   tv.setChoice = function (input, change, cb) {
-    var all = {}, one = {}, k;
+    var all = {}, one = {}, key = input.key, k;
     if (!saved) return keep('inputs', null, cb);
     for (k in saved.inputs) if (saved.inputs.hasOwnProperty(k)) all[k] = saved.inputs[k];
-    for (k in all[input.key]) if (all[input.key].hasOwnProperty(k)) one[k] = all[input.key][k];
+    // Another device chosen for a quiet port took the place of the one last named
+    // there, which gets its own choices back when it returns.
+    if (change.device && input.portKey) {
+      key = input.portKey;
+      if (saved.last === input.key) keep('last', key);
+    }
+    for (k in all[key]) if (all[key].hasOwnProperty(k)) one[k] = all[key][k];
     for (k in change) {
       if (!change.hasOwnProperty(k)) continue;
       if (change[k] === null) delete one[k]; else one[k] = change[k];
     }
-    all[input.key] = one;
+    all[key] = one;
     keep('inputs', all, cb);
     build();
   };

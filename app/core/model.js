@@ -46,7 +46,7 @@
   function withName(raw, saved) {
     var before = saved.ports[raw.port], key = keyFor(raw, {}), own = saved.inputs[key] || {};
     if (raw.unused || !portName(raw.title) || !before || !before.title || own.device || own.name || saved.pictures[key]) return raw;
-    return { id: raw.id, title: before.title, port: raw.port, hidden: raw.hidden };
+    return { id: raw.id, title: before.title, port: raw.port, hidden: raw.hidden, portKey: key };
   }
 
   function identify(view, raw, saved, devices) {
@@ -95,17 +95,18 @@
    */
   model.inputs = function (list, saved, devices) {
     var inputs = [], extras = [], tuner = null, hidden = [], perPort = {}, used = {}, i;
+    for (i = 0; i < list.length; i++) if (list[i].port && !list[i].unused) perPort[list[i].port] = (perPort[list[i].port] || 0) + 1;
     for (i = 0; i < list.length; i++) {
       var raw = list[i];
       if (raw.tuner) { if (!raw.hidden) tuner = { id: raw.id, name: raw.title }; continue; }
       if (isExtra(raw)) { if (!raw.hidden) extras.push({ id: raw.id, name: raw.title }); continue; }
-      raw = withName(raw, saved);
+      if (perPort[raw.port] === 1) raw = withName(raw, saved);
       var view = { id: raw.id, key: keyFor(raw, used), title: clean(raw.title), port: portLabel(raw), portNumber: raw.port || 0,
         empty: raw.unused === true, hidden: raw.hidden === true, shared: false };
+      if (raw.portKey) view.portKey = raw.portKey;
       identify(view, raw, saved, devices);
       view.picture = !view.empty && saved.pictures[view.key] || view.device.picture;
       view.ask = view.recognised === 'unknown' && !(saved.inputs[view.key] || {}).asked;
-      if (raw.port && !raw.unused) perPort[raw.port] = (perPort[raw.port] || 0) + 1;
       if (view.hidden) hidden.push(view); else inputs.push(view);
     }
     var all = inputs.concat(hidden);
