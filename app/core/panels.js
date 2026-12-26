@@ -19,18 +19,19 @@
   }
   /*
    * The same input after the state has changed, or null when it is gone. A device
-   * may name itself while a screen about it is open: then it is the one on its port.
+   * may name itself while a screen about it is open: then it is the one on its port,
+   * unless others were there too.
    */
   function again(input) {
     var s = tv.state, all = s.inputs.concat(s.hiddenInputs), at = model.indexOf(all, input.key);
     if (at >= 0) return all[at];
-    var there = all.filter(function (i) { return input.portNumber && i.portNumber === input.portNumber && !i.empty; });
+    var there = all.filter(function (i) { return !input.shared && input.portNumber && i.portNumber === input.portNumber && !i.empty; });
     return there.length === 1 ? there[0] : null;
   }
   // For a screen about one input, which closes when that is gone: gives it as it is now.
   function follow(panel, input) {
     var now = again(input);
-    if (now) return now;
+    if (now && (input.empty || !now.empty)) return now;
     Launcher.closePanel(panel);
     say(input.name + ' is no longer there');
     return input;
@@ -79,8 +80,8 @@
     return two;
   }
 
-  // ---- Options for one input, over the layout
-  function options(input) {
+  // ---- Options for one input, over the layout. still leaves out Move, for where its place does not show.
+  function options(input, still) {
     var root = el('div', 'panel options'), panel = { el: root };
     el('div', 'veil', null, root).addEventListener('click', function () { Launcher.closePanel(panel); });
     var card = el('div', 'card', null, root);
@@ -103,7 +104,7 @@
       if (!input.empty) list.push(row('Switch to it', function () { Launcher.closePanel(panel); Launcher.api.switchTo(input); }));
       if (!input.empty) list.push(row('Change device or picture', function () { Launcher.closePanel(panel); Launcher.api.chooseDevice(input); }));
       list.push(row('Rename', rename));
-      if (!input.hidden) list.push(row('Move', move));
+      if (!input.hidden && !still) list.push(row('Move', move));
       list.push(input.hidden ? row('Show', function () { hide(false); }) : row('Hide', function () { hide(true); }));
       rows(list);
     }
@@ -168,7 +169,14 @@
         if (name === input.name) { Launcher.closePanel(panel); return; }
         done(name);
       }
-      field.addEventListener('keydown', function (e) { if (e.keyCode === 13) { e.preventDefault(); e.stopPropagation(); field.blur(); save(); } });
+      field.addEventListener('keydown', function (e) {
+        if (e.keyCode !== 13) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.repeat) return; // Still held from opening this.
+        field.blur();
+        save();
+      });
       field.addEventListener('focus', function () { grid.active(false); });
       field.addEventListener('blur', function () { grid.active(true); });
       mode = { key: grid.key };
@@ -207,7 +215,7 @@
       tv.setChoice(input, change, told(text));
       Launcher.closePanel(panel);
     }
-    function choose(d) { finish({ device: d.id }, (input.port || input.name) + ' is now ' + model.shortName(d) + (tv.hasPicture(input) ? ', with your own picture' : '')); }
+    function choose(d) { finish({ device: d.id }, (input.port || input.name) + ' is now ' + model.shortName(d) + (tv.hasPicture(input) && !input.portKey ? ', with your own picture' : '')); }
 
     var two = panes(root, side, SIDE, main, LIST), mainGrid = two.main, focusMain = two.focusMain;
 
@@ -260,8 +268,7 @@
         list.push(row('Forget my choice', function () { finish({ device: null, asked: null }, 'Your choice is forgotten'); }));
       }
       note(unknown ? 'It keeps the plain picture, and OK switches straight to it from now on. Hold OK on it to choose a device or give it a name later.'
-        
-        : chosen ? 'It goes back to what the launcher makes of the name the TV gives it.'
+        : chosen ? 'The launcher works out by itself again what it is.'
         : 'Choose the closest one, or add a picture of your own. Hold OK on the input to give it another name.', list);
     }
 
@@ -281,7 +288,7 @@
     var grid = ui.grid(box(root, 96, 56, 1728, 1080 - 56 - EDGE * 2), 1080 - 56);
 
     function inputCell(input) {
-      return { cls: 'input' + (input.empty ? ' empty' : ''), id: input.key, ok: function () { Launcher.api.open(input); }, hold: function () { Launcher.api.showOptions(input); }, draw: function (e) {
+      return { cls: 'input' + (input.empty ? ' empty' : ''), id: input.key, ok: function () { Launcher.api.open(input); }, hold: function () { options(input, true); }, draw: function (e) {
         el('div', 'shot', null, e).appendChild(ui.picture(input.picture, 180, 92));
         el('div', 'name', input.name, e);
       } };
@@ -363,6 +370,19 @@
       }), keepPlace);
     }
 
+    // Pressed again before Glasshouse has answered, it goes back to how it was.
+    var asked = {};
+    function flip(a, hidden) {
+      var mine = asked[a.id] = { hidden: !(asked[a.id] ? asked[a.id].hidden : hidden) }, now = mine.hidden;
+      function waiting() { return asked[a.id] === mine; }
+      Launcher.api.sayLate((now ? 'Hiding ' : 'Showing ') + a.title + '…', waiting);
+      tv.setHidden('app', a, now, function (err) {
+        if (!waiting()) return;
+        delete asked[a.id];
+        told(a.title + (now ? ' is hidden' : ' is shown again'))(err);
+      });
+    }
+
     var appOrder = [];
     function appList(s, keepPlace) {
       intro.textContent = 'Press OK on one to show or hide it. The Glasshouse dashboard can change their order.';
@@ -371,7 +391,7 @@
       function entry(hidden) {
         return function (a) {
           place(a);
-          return row(a.title, function () { tv.setHidden('app', a, !hidden, told(a.title + (hidden ? ' is shown again' : ' is hidden'))); }, hidden ? 'Hidden' : 'Shown', a.id);
+          return row(a.title, function () { flip(a, hidden); }, hidden ? 'Hidden' : 'Shown', a.id);
         };
       }
       var rows = s.apps.map(entry(false)).concat(s.moreApps.map(entry(false)), s.hiddenApps.map(entry(true)));

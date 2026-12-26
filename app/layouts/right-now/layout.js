@@ -201,10 +201,10 @@
     }
 
     // ---- The row and the corner
-    // Two of the same say where each is.
+    // Two of the same say where they are instead: their pictures and the large name say what.
     function shortName(item) {
       var twins = items.filter(function (x) { return x.name === item.name; }).length > 1;
-      return (twins && item.port ? item.port + ', ' : '') + item.name.replace(/^Nintendo /, '').replace(/^PlayStation (\d)/, 'PS$1');
+      return twins && item.port ? item.port : item.name.replace(/^Nintendo /, '').replace(/^PlayStation (\d)/, 'PS$1');
     }
     function drawTile(item, i) {
       var tile = el('div', 'tile' + (item.empty ? ' empty' : ''), null, row);
@@ -310,7 +310,7 @@
         var place = Launcher.model.indexOf(state.inputs, key);
         if (now) from = place;
         // It goes back to the front, which would look as if the move had failed.
-        else if (suggestion && key === suggestion.key && place !== from) api.say('Moved to place ' + (place + 1) + '. The suggestion still comes first here.', 4000);
+        else if (suggestion && key === suggestion.key && place !== from) api.say('Moved to place ' + (place + 1) + '. The suggestion still comes first.', 4000);
         moving = now;
         arrange(false);
       },

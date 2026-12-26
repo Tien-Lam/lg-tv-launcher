@@ -112,7 +112,7 @@
         view.device = devices.get(match.id);
         view.name = clean(raw.title);
         if (view.name.length <= CEC_NAME && (match.confidence === 'model' || match.confidence === 'family')) {
-          view.name = match.name || model.shortName(view.device);
+          view.name = match.confidence === 'model' ? model.shortName({ name: match.name || view.device.name }) : match.name || model.shortName(view.device);
         }
       }
     }

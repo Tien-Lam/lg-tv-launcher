@@ -219,7 +219,10 @@
     tried = null;
     broken = {};
     announced = id;
-    tv.setSetting('layout', id, cb);
+    tv.setSetting('layout', id, function (err) {
+      if (err && announced === id) announced = null;
+      if (cb) cb(err);
+    });
     announce();
     if (announced) api.sayLate('Loading ' + find(id).name + '…', function () { return announced === id; });
   };
@@ -242,6 +245,7 @@
 
   function home() {
     pressed = new Date().getTime();
+    saver = false;
     onCovered(false);
     wake();
     Launcher.closePanel(panels[0]);

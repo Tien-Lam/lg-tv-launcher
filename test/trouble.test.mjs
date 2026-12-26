@@ -276,6 +276,14 @@ test('Settings says a layout is in use only when it is', { skip }, async (t) => 
   assert.equal(await page.locator('link[href*="layouts/"]').count(), 1);
 });
 
+test('a layout that could not be saved is not said to be loading', { skip }, async (t) => {
+  const { page } = await open(t, 'simple');
+  await page.route('**/shelf/layout.js', async (route) => { await new Promise((f) => setTimeout(f, 900)); route.continue(); });
+  await page.evaluate(() => { window.Glasshouse.storage.set = (key, value, cb) => setTimeout(() => cb(new Error('No answer')), 100); window.Launcher.chooseLayout('shelf'); });
+  await page.waitForTimeout(500);
+  assert.equal(await page.locator('.toast.on').count(), 0);
+});
+
 test('a failed choice keeps the layout on screen', { skip }, async (t) => {
   const { page } = await open(t, 'simple', { store: { layout: 'four-doors' }, missing: '**/side-menu/layout.js' });
   await page.waitForSelector('#stage.layout-four-doors');

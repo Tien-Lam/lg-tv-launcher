@@ -27,6 +27,7 @@ Everything a layout needs, fonts included, lives in its own folder, so two peopl
     return {
       update: function (state) {},   // draw this. Called at the start and after any change
       key: function (name) {},       // left, right, up, down, ok, hold or back
+      wheel: function (by) {},       // the wheel, 1 on or -1 back, through everything. Without it, right and left
       home: function () {},          // Home was pressed: go back to the first screen
       covered: function (now) {},    // an app is over the launcher (true) or gone (false)
       moving: function (now) {},     // the owner starts (true) or stops moving an input
@@ -80,7 +81,7 @@ Treat the state as read-only.
 
 ## Calls
 
-`api`: `open(input)`, `showOptions(input)`, `chooseDevice(input)`, `openApp(app)`, `openLiveTv()`, `lgHome()`, `showApps()`, `showSettings()`, `say(text)` for a short message, and `clock(element)`, which keeps the time in an element.
+`api`: `open(input)`, `showOptions(input)`, `chooseDevice(input)`, `openApp(app)`, `openLiveTv()`, `lgHome()`, `showApps()`, `showSettings()`, `say(text)` for a short message, `sayLate(text, waiting)` for one that shows only if `waiting()` is still true a moment later, and `clock(element)`, which keeps the time in an element.
 
 `Launcher.ui`:
 
@@ -90,6 +91,7 @@ Treat the state as read-only.
 - `whenFontsLoad(cb)`: measure again then. The launcher itself calls `update` once more
 - `picture(picture, w, h)`: an `<img>` as large as fits
 - `logo(logo, w, h)`: the logo in the current text colour, or `null`
+- `slide(el, transform)`: scrolls a row or page, at once while a key is held
 - `icon(name, size)`: `tv`, `apps`, `home` or `settings`. `appIcon(app, size)`
 - `grid(box, height, on)` and `gridRows(list, options)`: a scrolling page of rows, which the shared screens use. See [`app/core/grid.js`](../app/core/grid.js)
 - `pointer(el, { focus, ok, hold })`: makes an element work with the Magic Remote, a mouse and touch

@@ -11,6 +11,7 @@
     root.className += ' side-menu';
     var inputsBox = el('div', 'inputs', null, root);
     var rows = el('div', 'rows', null, inputsBox);
+    var above = el('div', 'more above', null, root), below = el('div', 'more below', null, root);
     var appsBox = el('div', 'apps', null, root);
     el('div', 'shade', null, root);
     var menu = el('div', 'menu', null, root);
@@ -58,6 +59,8 @@
       // Two rows fit: keep the focused one among them.
       var row = Math.floor(input / cols), last = Math.ceil(count() / cols) - 1;
       var top = Math.max(0, Math.min(row, last - 1));
+      ui.toggle(above, 'on', top > 0);
+      ui.toggle(below, 'on', top < last - 1);
       ui.slide(rows, 'translateY(' + ui.px(-top * rowStep) + ')');
     }
 

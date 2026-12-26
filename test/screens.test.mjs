@@ -330,6 +330,8 @@ test('the key that ends the screen saver only wakes the screen', { skip }, async
   const t = await open('?tv=simple');
   const opened = () => t.page.evaluate(() => window.FakeTV.opened.length);
   const covered = () => t.page.evaluate(() => document.documentElement.classList.contains('covered'));
+  // For four seconds after a press, or the pointer the browser reports as it starts, a heartbeat is not believed.
+  await t.page.waitForTimeout(4200);
   await t.page.evaluate(() => window.FakeTV.saver(true));
   assert.equal(await covered(), true);
   await t.press('Enter');
@@ -452,4 +454,91 @@ test('All apps has every app, Live TV, LG Home and what else Glasshouse lists', 
   }
   assert.deepEqual(await t.page.evaluate(() => window.FakeTV.opened), [{ kind: 'input', id: 'tv' }, { kind: 'lg', id: null }, { kind: 'input', id: 'airplay' }]);
   await t.close();
+});
+
+test('Home ends the screen saver, and the next key counts', { skip }, async () => {
+  const t = await open('?tv=simple');
+  await t.page.waitForTimeout(4200);
+  await t.page.evaluate(() => { window.FakeTV.saver(true); window.FakeTV.home(); });
+  assert.equal(await t.page.evaluate(() => document.documentElement.classList.contains('covered')), false);
+  await t.press('Enter');
+  assert.equal(await t.page.evaluate(() => window.FakeTV.opened.length), 1);
+  await t.close();
+});
+
+test('a screen about a device that leaves a shared port closes, and never changes another', { skip }, async () => {
+  const t = await open('?tv=simple');
+  const set = (...titles) => t.page.evaluate((list) => window.FakeTV.set({ inputs: list.map((title) => ({ id: title, title, port: 2 })) }), titles);
+  await set('Xbox', 'Apple TV');
+  await t.settle();
+  await t.page.evaluate(() => window.Launcher.api.chooseDevice(window.Launcher.tv.state.inputs[0]));
+  await set('Apple TV');
+  await t.settle();
+  assert.equal(await t.panels(), 0);
+  // The same for one without a name, whose port is only empty now.
+  await t.page.evaluate(() => window.FakeTV.plug(4));
+  await t.settle();
+  await t.page.evaluate(() => { const { api, tv } = window.Launcher; api.showOptions(tv.state.inputs.find((i) => i.portNumber === 4)); window.FakeTV.unplug(4); });
+  await t.settle();
+  assert.equal(await t.panels(), 0);
+  await t.close();
+});
+
+test('Rename opened by a long OK stays open while OK is held', { skip }, async () => {
+  const t = await open('?tv=simple');
+  await t.hold();
+  await t.press('ArrowDown', 'ArrowDown');
+  await t.page.keyboard.down('Enter');
+  await t.page.waitForTimeout(700);
+  await t.page.keyboard.down('Enter'); // a repeat
+  await t.page.keyboard.up('Enter');
+  assert.equal(await t.page.locator('.field').count(), 1);
+  await t.close();
+});
+
+test('an app hidden and shown again before Glasshouse answers stays shown', { skip }, async () => {
+  const t = await open('?tv=simple');
+  await t.page.evaluate(() => {
+    const real = window.Glasshouse.setHidden;
+    window.Glasshouse.setHidden = (...args) => { const cb = args.pop(); real(...args, (err) => setTimeout(() => cb(err), 500)); };
+    window.Launcher.api.showSettings();
+  });
+  await t.press('ArrowDown', 'ArrowDown', 'ArrowRight', 'Enter');
+  await t.page.waitForFunction(() => /^Hiding Netflix/.test(document.querySelector('.toast.on')?.textContent));
+  await t.press('Enter');
+  await t.page.waitForFunction(() => /^Netflix is shown again/.test(document.querySelector('.toast.on')?.textContent));
+  assert.deepEqual(await t.page.evaluate(() => window.FakeTV.saved().hidden.app), ['com.webos.app.lgchannels']);
+  await t.close();
+});
+
+test('a move that is refused goes back', { skip }, async () => {
+  const t = await open('?tv=simple');
+  const before = await t.inputs();
+  await t.page.evaluate(() => { window.Glasshouse.setOrder = (kind, ids, cb) => setTimeout(() => cb(new Error('No answer')), 50); });
+  await t.hold();
+  await t.press('ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter', 'ArrowRight');
+  await t.page.waitForFunction(() => /could not be saved/.test(document.querySelector('.toast.on')?.textContent));
+  assert.deepEqual(await t.inputs(), before);
+  await t.close();
+});
+
+test('a choice of device can be forgotten', { skip }, async () => {
+  const t = await open('?tv=unknown');
+  await t.press('Enter', 'Enter');
+  await t.hold();
+  await t.press('ArrowDown', 'Enter', 'ArrowLeft', 'ArrowDown', 'ArrowDown');
+  assert.equal(await t.focus(), 'Forget my choice');
+  await t.press('Enter', 'Enter');
+  assert.equal((await t.inputs())[0], 'New device');
+  await t.close();
+});
+
+test('two of the same say where they are in Right now, and Four doors goes round', { skip }, async () => {
+  const t = await open('?tv=unknown&layout=right-now');
+  assert.deepEqual(await t.page.evaluate(() => [...document.querySelectorAll('.label')].slice(0, 3).map((e) => e.textContent)), ['HDMI 1', 'MIBOX-X9', 'HDMI 3']);
+  await t.close();
+  const d = await open('?tv=simple&layout=four-doors');
+  await d.press('ArrowLeft', 'ArrowUp');
+  assert.match(await d.focus(), /Settings/);
+  await d.close();
 });
