@@ -10,7 +10,7 @@
 
     { id: 'four-doors', name: 'Four doors', ready: false },
 
-    { id: 'right-now', name: 'Right now', ready: false },
+    { id: 'right-now', name: 'Right now', ready: true },
 
     { id: 'side-menu', name: 'Side menu', ready: true }
   ];
