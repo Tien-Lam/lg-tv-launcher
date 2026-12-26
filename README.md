@@ -19,6 +19,12 @@ Open <http://localhost:8090>. A stand-in plays the TV. The arrow keys are the re
 - `?slow` starts as a TV that is still booting.
 - `FakeTV` in the browser's console plugs things in, covers the launcher and more: see [dev/glasshouse.js](dev/glasshouse.js).
 
+## Your own pictures
+
+On a phone or computer, open the launcher's address with `#pictures` at the end: `http://<TV's address>:<port>/home/launcher/#pictures`. Each picture is made small, and there is room for about eight. On the TV, hold OK on the input, then choose **Change device or picture**, **My own picture** and **Show the picture I picked**.
+
+If the Glasshouse dashboard asks for a token, that page answers only on the TV itself.
+
 ## Where things are
 
 | Folder | What it holds |
