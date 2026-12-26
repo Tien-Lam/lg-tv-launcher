@@ -184,6 +184,8 @@ test('every photo is credited', () => {
   for (const [id, { author, licence, source }] of Object.entries(photos)) {
     assert.ok(author && licence && /^https?:/.test(source), id);
     assert.ok(credits.includes(`\n${id}.webp: `), id);
-    assert.ok(credits.includes(`By ${author}. ${licence}\n  ${source}\n`), id);
+    assert.ok(credits.includes(`${author}. ${licence}\n  ${source}\n`), id);
   }
+  const credited = [...credits.matchAll(/^(\S+)\.webp: /gm)].map((match) => match[1]);
+  assert.deepEqual(credited, Object.keys(photos));
 });

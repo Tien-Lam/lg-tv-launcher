@@ -1,7 +1,17 @@
-The photos in this folder belong to the makers and photographers named below.
-They are not covered by any licence of this project. Where a line says there is
-no reuse licence, ask the owner before using the photo elsewhere. Each photo was
-cut out, resized and compressed for this launcher.
+The photos in this folder come from the makers, photographers and sites named
+below. They are not covered by any licence of this project. Where a line says
+there is no reuse licence, ask the owner before using the photo elsewhere.
+
+Each photo was cut out, resized and compressed for this launcher. Those under a
+Creative Commons BY-SA or BY-NC-SA licence stay under that licence as changed:
+
+  CC0: https://creativecommons.org/publicdomain/zero/1.0/
+  CC BY 2.0: https://creativecommons.org/licenses/by/2.0/
+  CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+  CC BY-SA 2.0: https://creativecommons.org/licenses/by-sa/2.0/
+  CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/
+  CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+  CC BY-NC-SA 3.0: https://creativecommons.org/licenses/by-nc-sa/3.0/
 
 playstation-5-original-disc.webp: PlayStation 5 (original, disc)
   By Osh33m, retouched by Soberian. CC BY-SA 4.0
@@ -286,7 +296,7 @@ shield-tv-pro-p2571-500-gb.webp: SHIELD TV Pro (P2571, 500 GB)
   By iFixit contributors. CC BY-NC-SA 3.0
   https://www.ifixit.com/Device/Nvidia_Shield_Pro_Android_TV
 shield-tv-p2897-slimmer-box.webp: SHIELD TV (P2897, slimmer box)
-  By 之乎. CC BY-SA 4.0 
+  By 之乎. CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:NVIDIA_SHIELD_TV_2017ver_console.jpg
 shield-tv-p3430-tube.webp: SHIELD TV (P3430, tube)
   By NVIDIA. Copyright NVIDIA, no reuse licence
@@ -682,10 +692,10 @@ panasonic-dp-ub150-ub154.webp: Panasonic DP-UB150 / UB154
   By Panasonic. Copyright Panasonic, no reuse licence
   https://shop.panasonic.com/products/4k-blu-ray-player-hdr10-hi-res-audio
 panasonic-dmp-bdt180.webp: Panasonic DMP-BDT180
-  By Not stated, probably Panasonic. No licence stated, probably copyright Panasonic, no reuse licence
+  Owner not stated, probably Panasonic. No licence stated, probably copyright Panasonic, no reuse licence
   https://www.av.com/Home-Cinema/Panasonic-DMP-BDT180EB-Smart-Network-3D-Blu-ray-Player/50SS
 panasonic-dmp-ub900.webp: Panasonic DMP-UB900
-  By Not stated, probably Panasonic. No licence stated, probably copyright Panasonic, no reuse licence
+  Owner not stated, probably Panasonic. No licence stated, probably copyright Panasonic, no reuse licence
   https://en.homecinesolutions.fr/p/15198-panasonic-dmp-ub900
 sony-ubp-x700.webp: Sony UBP-X700
   By Sony. Copyright Sony, no reuse licence
@@ -694,22 +704,22 @@ sony-ubp-x800m2.webp: Sony UBP-X800M2
   By Sony. Copyright Sony, no reuse licence
   https://www.whathifi.com/reviews/sony-ubp-x800m2
 sony-bdp-s6700.webp: Sony BDP-S6700
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://www.listenup.com/products/bdp-s6700-blu-ray-player-with-4k-upscaling-and-wi-fi-for-streaming-video
 sony-bdp-s3700.webp: Sony BDP-S3700
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://www.multitronic.fi/sv/products/1412016
 sony-bdp-s1700.webp: Sony BDP-S1700
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://www.listenup.com/products/sony-bdp-s1700-blu-ray-player
 lg-ubk90.webp: LG UBK90
-  By Not stated, probably LG. No licence stated, probably copyright LG, no reuse licence
+  Owner not stated, probably LG. No licence stated, probably copyright LG, no reuse licence
   https://www.xatakahome.com/reproductores/lg-estrenara-nuevos-reproductores-blu-ray-uhd-esta-primavera
 lg-ubk80.webp: LG UBK80
-  By Not stated, probably LG. No licence stated, probably copyright LG, no reuse licence
+  Owner not stated, probably LG. No licence stated, probably copyright LG, no reuse licence
   https://www.coolblue.nl/en/product/809754/lg-ubk80.html
 lg-bp350.webp: LG BP350
-  By Not stated, probably LG. No licence stated, probably copyright LG, no reuse licence
+  Owner not stated, probably LG. No licence stated, probably copyright LG, no reuse licence
   https://www.cityfurniturecanada.com/products/lg-blu-ray-player-with-built-in-wi-fi-bp350
 samsung-ubd-k8500.webp: Samsung UBD-K8500
   By Samsung. Copyright Samsung, no reuse licence
@@ -718,13 +728,13 @@ samsung-ubd-m9500.webp: Samsung UBD-M9500
   By Samsung. Copyright Samsung, no reuse licence
   https://www.samsung.com/dk/video-players/uhd-blu-ray-player/ultra-hd-blu-ray-player-black-ubd-m9500-xe/
 samsung-bd-j5700.webp: Samsung BD-J5700
-  By Not stated, probably Samsung. No licence stated, probably copyright Samsung, no reuse licence
+  Owner not stated, probably Samsung. No licence stated, probably copyright Samsung, no reuse licence
   https://icecat.biz/us/p/samsung/bd-j5700-za/dvd-blu-ray+players-bd-j5700-26234989.html
 oppo-udp-203.webp: OPPO UDP-203
-  By Not stated, probably OPPO. No licence stated, probably copyright OPPO, no reuse licence
+  Owner not stated, probably OPPO. No licence stated, probably copyright OPPO, no reuse licence
   https://www.ecoustics.com/products/oppo-udp-203-4k-player/
 oppo-udp-205.webp: OPPO UDP-205
-  By Not stated, probably OPPO. No licence stated, probably copyright OPPO, no reuse licence
+  Owner not stated, probably OPPO. No licence stated, probably copyright OPPO, no reuse licence
   https://www.cameralabs.com/oppo-udp-205-review
 magnetar-udp800.webp: Magnetar UDP800
   By Magnetar. Copyright Magnetar, no reuse licence
@@ -733,19 +743,19 @@ magnetar-udp900.webp: Magnetar UDP900
   By Magnetar. Copyright Magnetar, no reuse licence
   https://magnetar-audio.com/bluray-player-udp900/
 reavon-ubr-x100.webp: Reavon UBR-X100
-  By Not stated, probably Reavon. No licence stated, probably copyright Reavon, no reuse licence
+  Owner not stated, probably Reavon. No licence stated, probably copyright Reavon, no reuse licence
   https://www.soundandvision.com/content/reavon-ubr-x100-and-ubr-x200-ultra-hd-blu-ray-players-review
 reavon-ubr-x200.webp: Reavon UBR-X200
-  By Not stated, probably Reavon. No licence stated, probably copyright Reavon, no reuse licence
+  Owner not stated, probably Reavon. No licence stated, probably copyright Reavon, no reuse licence
   https://www.soundandvision.com/content/reavon-ubr-x100-and-ubr-x200-ultra-hd-blu-ray-players-review
 zidoo-z9x-pro.webp: Zidoo Z9X Pro
-  By Not stated, probably Zidoo. No licence stated, probably copyright Zidoo, no reuse licence
+  Owner not stated, probably Zidoo. No licence stated, probably copyright Zidoo, no reuse licence
   https://selby.com.au/zidoo-z9x-pro-media-player.html
 dune-hd-media-player.webp: Dune HD media player (shows a similar model)
   By Dune HD. Copyright Dune HD, no reuse licence
   https://dune-hd.com/products/dune-hd-duo-cinema-8k
 kaleidescape-strato.webp: Kaleidescape Strato (shows a similar model)
-  By Not stated, probably Kaleidescape. No licence stated, probably copyright Kaleidescape, no reuse licence
+  Owner not stated, probably Kaleidescape. No licence stated, probably copyright Kaleidescape, no reuse licence
   https://www.worldwidestereo.com/products/kaleidescape-strato-v-4k-movie-player-with-dolby-vision-960gb
 samsung-hw-q990h.webp: Samsung HW-Q990H
   By Samsung. Copyright Samsung, no reuse licence
@@ -760,10 +770,10 @@ samsung-hw-q800h.webp: Samsung HW-Q800H
   By Samsung. Copyright Samsung, no reuse licence
   https://www.samsung.com/us/audio-devices/soundbar/q-series-5-1-2-ch-soundbar-subwoofer-sku-hw-q800h-za/
 samsung-hw-qs90h.webp: Samsung HW-QS90H
-  By Not stated, probably Samsung. No licence stated, probably copyright Samsung, no reuse licence
+  Owner not stated, probably Samsung. No licence stated, probably copyright Samsung, no reuse licence
   https://www.listenup.com/products/samsung-hw-qs90h-q-series-7-1-2-channel-all-in-one-soundbar
 samsung-hw-q900h.webp: Samsung HW-Q900H
-  By Not stated, probably Samsung. No licence stated, probably copyright Samsung, no reuse licence
+  Owner not stated, probably Samsung. No licence stated, probably copyright Samsung, no reuse licence
   https://www.listenup.com/products/samsung-q-series-hw-q900h-7-1-2-channel-soundbar-with-subwoofer
 samsung-hw-s800d.webp: Samsung HW-S800D
   By Samsung. Copyright Samsung, no reuse licence
@@ -781,7 +791,7 @@ lg-s70ty.webp: LG S70TY
   By LG. Copyright LG, no reuse licence
   https://www.lg.com/uk/speakers/soundbars/us70ty/
 lg-sound-suite-h7.webp: LG Sound Suite H7
-  By Not stated, probably LG. No licence stated, probably copyright LG, no reuse licence
+  Owner not stated, probably LG. No licence stated, probably copyright LG, no reuse licence
   https://www.jbhifi.com.au/products/lg-sound-suite-h7-soundbar-with-9-1-6ch-spatial-sound-dolby-atmos-flexconnect
 lg-sound-suite-h5.webp: LG Sound Suite H5
   By LG. Copyright LG, no reuse licence
@@ -796,16 +806,16 @@ sonos-arc.webp: Sonos Arc
   By Sonos. Copyright Sonos, no reuse licence
   https://www.whathifi.com/reviews/sonos-arc
 sonos-beam-gen-2.webp: Sonos Beam (Gen 2)
-  By Not stated, probably Sonos. No licence stated, probably copyright Sonos, no reuse licence
+  Owner not stated, probably Sonos. No licence stated, probably copyright Sonos, no reuse licence
   https://www.audioadvice.com/products/sonos-beam-gen-2-black
 sonos-beam-ultra.webp: Sonos Beam Ultra
   By Sonos. Copyright Sonos, no reuse licence
   https://www.worldwidestereo.com/products/sonos-beam-ultra-7-1-2-dolby-atmos-soundbar-black
 sonos-amp.webp: Sonos Amp
-  By Not stated, probably Sonos. No licence stated, probably copyright Sonos, no reuse licence
+  Owner not stated, probably Sonos. No licence stated, probably copyright Sonos, no reuse licence
   https://www.worldwidestereo.com/products/sonos-amp-wireless-hi-fi-player-black
 bose-smart-ultra-soundbar.webp: Bose Smart Ultra Soundbar
-  By Not stated, probably Bose. No licence stated, probably copyright Bose, no reuse licence
+  Owner not stated, probably Bose. No licence stated, probably copyright Bose, no reuse licence
   https://www.jbhifi.com.au/products/bose-smart-ultra-soundbar-with-dolby-atmos-black
 bose-lifestyle-ultra-soundbar.webp: Bose Lifestyle Ultra Soundbar
   By Bose. Copyright Bose, no reuse licence
@@ -820,52 +830,52 @@ bose-tv-speaker.webp: Bose TV Speaker
   By Bose. Copyright Bose, no reuse licence
   https://www.bose.com/p/home-theater/bose-tv-speaker/TVSPKR-SOUNDBAR.html
 sony-bravia-theatre-bar-9.webp: Sony BRAVIA Theatre Bar 9
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://www.jbhifi.com.au/products/sony-bravia-hta9000-theatre-bar-9-soundbar
 sony-bravia-theatre-bar-8.webp: Sony BRAVIA Theatre Bar 8
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://www.audioadvice.com/products/sony-ht-a8000-bravia-theater-bar-8-soundbar
 sony-bravia-theatre-bar-7.webp: Sony BRAVIA Theatre Bar 7
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://www.jbhifi.com.au/products/sony-bravia-theatre-bar-7-soundbar
 sony-bravia-theatre-bar-6.webp: Sony BRAVIA Theatre Bar 6
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://www.jbhifi.com.au/products/sony-bravia-theatre-bar-6-soundbar-with-wireless-subwoofer
 sony-ht-s2000.webp: Sony HT-S2000
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://www.coolblue.de/produkt/928767/sony-ht-s2000-schwarz.html
 sony-ht-a7000.webp: Sony HT-A7000
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://www.whathifi.com/reviews/sony-ht-a7000
 sony-ht-a5000.webp: Sony HT-A5000
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://www.whathifi.com/reviews/sony-ht-a5000
 sony-ht-a3000.webp: Sony HT-A3000
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://www.coolblue.nl/en/product/915298/sony-ht-a3000.html
 sony-bravia-theatre-quad.webp: Sony BRAVIA Theatre Quad
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://www.worldwidestereo.com/products/sony-ht-a9m2-bravia-theater-quad-surround-speakers-with-dolby-atmos
 sony-bravia-theatre-trio.webp: Sony BRAVIA Theatre Trio
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://www.worldwidestereo.com/products/sony-ht-a8-bravia-theater-trio-speaker-system-with-dolby-atmos
 sony-bravia-theatre-system-6.webp: Sony BRAVIA Theatre System 6
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://www.jbhifi.com.au/products/sony-bravia-theatre-system-6
 sony-ht-a9.webp: Sony HT-A9
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://livingetc.com/reviews/sony-ht-a9-home-theater-system-review-high-end-audio-without-the-hassle
 jbl-bar-1300x.webp: JBL Bar 1300X
   By JBL. Copyright JBL, no reuse licence
   https://av.watch.impress.co.jp/docs/news/1468156.html
 jbl-bar-1000.webp: JBL Bar 1000
-  By Not stated, probably JBL. No licence stated, probably copyright JBL, no reuse licence
+  Owner not stated, probably JBL. No licence stated, probably copyright JBL, no reuse licence
   https://www.safeandsoundhq.com/products/jbl-bar-1000-powered-7-1-4-channel-sound-bar-system-with-bluetooth-wi-fi-dts-x-apple-airplay-2-and-dolby-atmos
 jbl-bar-500.webp: JBL Bar 500
-  By Not stated, probably JBL. No licence stated, probably copyright JBL, no reuse licence
+  Owner not stated, probably JBL. No licence stated, probably copyright JBL, no reuse licence
   https://www.safeandsoundhq.com/products/jbl-bar-500-powered-5-1-sound-bar-system-with-bluetooth-wi-fi-apple-airplay-2-and-dolby-atmos
 jbl-bar-300mk2.webp: JBL Bar 300MK2
-  By Not stated, probably JBL. No licence stated, probably copyright JBL, no reuse licence
+  Owner not stated, probably JBL. No licence stated, probably copyright JBL, no reuse licence
   https://www.audioadvice.com/products/jbl-bar-300mk2-5-0-soundbar-with-dolby-atmos
 yamaha-sr-b20a.webp: Yamaha SR-B20A
   By Yamaha. Copyright Yamaha, no reuse licence
@@ -877,13 +887,13 @@ yamaha-b200a.webp: Yamaha B200A
   By Yamaha. Copyright Yamaha, no reuse licence
   https://usa.yamaha.com/audio/home-audio/products/sound-bar/b200a/
 vizio-elevate.webp: Vizio Elevate
-  By Not stated, probably Vizio. No licence stated, probably copyright Vizio, no reuse licence
+  Owner not stated, probably Vizio. No licence stated, probably copyright Vizio, no reuse licence
   https://www.t3.com/reviews/vizio-elevate-review-a-big-brash-514-soundbar-plus-system
 vizio-5-1-soundbar-se.webp: Vizio 5.1 Soundbar SE
-  By Not stated, Vizio or Consumer Reports. No licence stated, copyright Vizio or Consumer Reports, no reuse licence
+  Owner not stated, Vizio or Consumer Reports. No licence stated, copyright Vizio or Consumer Reports, no reuse licence
   https://www.consumerreports.org/electronics-computers/sound-bars/vizio-5-1-soundbar-se-sv510x-0806/m415576/
 hisense-ax5125h.webp: Hisense AX5125H
-  By Not stated, probably Hisense. No licence stated, probably copyright Hisense, no reuse licence
+  Owner not stated, probably Hisense. No licence stated, probably copyright Hisense, no reuse licence
   https://www.ldlc.com/en/product/PB00648790.html
 tcl-a65k.webp: TCL A65K
   By TCL. Copyright TCL, no reuse licence
@@ -892,16 +902,16 @@ roku-streambar-se-9104x.webp: Roku Streambar SE (9104X)
   By Roku. Copyright Roku, no reuse licence
   https://www.roku.com/products/players/roku-streambar-se
 roku-streambar-9102x.webp: Roku Streambar (9102X)
-  By Not stated, probably Roku. No licence stated, probably copyright Roku, no reuse licence
+  Owner not stated, probably Roku. No licence stated, probably copyright Roku, no reuse licence
   https://www.techradar.com/reviews/roku-streambar
 roku-smart-soundbar-9100x.webp: Roku Smart Soundbar (9100X)
-  By Not stated, probably Roku. No licence stated, probably copyright Roku, no reuse licence
+  Owner not stated, probably Roku. No licence stated, probably copyright Roku, no reuse licence
   https://www.androidpolice.com/2019/09/04/rokus-new-smart-soundbar-is-also-a-4k-streaming-box/
 denon-home-sound-bar-550.webp: Denon Home Sound Bar 550
   By Denon. Copyright Denon, no reuse licence
   https://www.denon.com/en-us/product/sound-bars/denon-home-sound-bar-550/300052.html
 sennheiser-ambeo-soundbar-max.webp: Sennheiser AMBEO Soundbar Max
-  By Not stated, probably Sennheiser. No licence stated, probably copyright Sennheiser, no reuse licence
+  Owner not stated, probably Sennheiser. No licence stated, probably copyright Sennheiser, no reuse licence
   https://www.jbhifi.com.au/products/sennheiser-ambeo-soundbar-max
 sennheiser-ambeo-soundbar-plus.webp: Sennheiser AMBEO Soundbar Plus
   By Sennheiser. Copyright Sennheiser, no reuse licence
@@ -922,7 +932,7 @@ bang-olufsen-beosound-theatre.webp: Bang & Olufsen Beosound Theatre
   By Bang & Olufsen. Copyright Bang & Olufsen, no reuse licence
   https://www.bang-olufsen.com/en/us/soundbars/beosound-theatre
 devialet-dione.webp: Devialet Dione
-  By Not stated, probably Devialet. No licence stated, probably copyright Devialet, no reuse licence
+  Owner not stated, probably Devialet. No licence stated, probably copyright Devialet, no reuse licence
   https://www.audioadvice.com/products/devialet-dione-dolby-atmos-soundbar
 kef-xio.webp: KEF XIO
   By KEF. Copyright KEF, no reuse licence
@@ -934,10 +944,10 @@ kef-lsx-ii.webp: KEF LSX II
   By KEF. Copyright KEF, no reuse licence
   https://us.kef.com/products/lsx-2
 focal-mu-so-hekla.webp: Focal Mu-so Hekla
-  By Not stated, probably Focal. No licence stated, probably copyright Focal, no reuse licence
+  Owner not stated, probably Focal. No licence stated, probably copyright Focal, no reuse licence
   https://www.audioadvice.com/products/focal-mu-so-hekla-all-in-one-speaker-system
 wiim-bar.webp: WiiM Bar
-  By Not stated, probably WiiM. No licence stated, probably copyright WiiM, no reuse licence
+  Owner not stated, probably WiiM. No licence stated, probably copyright WiiM, no reuse licence
   https://www.audioadvice.com/products/wiim-bar-3-0-2-soundbar-with-dolby-atmos
 wiim-amp.webp: WiiM Amp
   By WiiM. Copyright WiiM, no reuse licence
@@ -982,7 +992,7 @@ marantz-stereo-70s.webp: Marantz Stereo 70s
   By Marantz. Copyright Marantz, no reuse licence
   https://www.marantz.com/en-us/product/amplifiers/stereo-70s/300789.html
 marantz-sr6015.webp: Marantz SR6015
-  By Not stated, probably Marantz. No licence stated, probably copyright Marantz, no reuse licence
+  Owner not stated, probably Marantz. No licence stated, probably copyright Marantz, no reuse licence
   https://hometheaterhifi.com/reviews/receiver-processor/receivers/marantz-sr6015-av-receiver-review/
 yamaha-rx-v4a.webp: Yamaha RX-V4A
   By Yamaha. Copyright Yamaha, no reuse licence
@@ -1009,19 +1019,19 @@ onkyo-tx-rz50.webp: Onkyo TX-RZ50
   By Onkyo. Copyright Onkyo, no reuse licence
   https://onkyo.com/receivers/tx-rz50
 sony-str-an1000.webp: Sony STR-AN1000
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://www.audioadvice.com/products/sony-stran1000-home-theater-receiver
 sony-str-dh790.webp: Sony STR-DH790
   By Sony. Copyright Sony, no reuse licence
   https://www.whathifi.com/reviews/sony-str-dh790
 sony-str-az1000es.webp: Sony STR-AZ1000ES
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://www.worldwidestereo.com/products/sony-str-az1000es-7-2-channel-8k-home-theater-av-receiver-with-dolby-atmos-dts-x-imax-enhanced-google-assistant-works-with-sonos
 pioneer-vsx-lx305.webp: Pioneer VSX-LX305
-  By Not stated, probably Pioneer. No licence stated, probably copyright Pioneer, no reuse licence
+  Owner not stated, probably Pioneer. No licence stated, probably copyright Pioneer, no reuse licence
   https://www.audioadvice.com/products/pioneer-vsx-lx305-receiver
 pioneer-vsx-835.webp: Pioneer VSX-835
-  By Not stated, probably Pioneer. No licence stated, probably copyright Pioneer, no reuse licence
+  Owner not stated, probably Pioneer. No licence stated, probably copyright Pioneer, no reuse licence
   https://www.ecoustics.com/products/pioneer-vsx-535-and-vsx-835/
 integra-anthem-arcam-and-nad-receivers.webp: Integra, Anthem, Arcam and NAD receivers (shows a similar model)
   By NAD. Copyright NAD, no reuse licence
@@ -1066,52 +1076,52 @@ apple-ipad-with-usb-c.webp: Apple iPad with USB-C (shows a similar model)
   By Apple. Copyright Apple, no reuse licence
   https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-ipad-air-powered-by-m4/
 samsung-galaxy-s-and-z-fold-phones-dex.webp: Samsung Galaxy S and Z Fold phones (DeX) (shows a similar model)
-  By Not stated, probably Samsung. No licence stated, probably copyright Samsung, no reuse licence
+  Owner not stated, probably Samsung. No licence stated, probably copyright Samsung, no reuse licence
   https://www.jbhifi.com.au/products/samsung-galaxy-s26-ultra-5g-512gb-black
 samsung-galaxy-tab-s.webp: Samsung Galaxy Tab S (shows a similar model)
-  By Not stated, probably Samsung. No licence stated, probably copyright Samsung, no reuse licence
+  Owner not stated, probably Samsung. No licence stated, probably copyright Samsung, no reuse licence
   https://www.jbhifi.com.au/products/samsung-galaxy-tab-s11-11-0-wi-fi-128gb-grey
 google-pixel-8-and-later.webp: Google Pixel 8 and later (shows a similar model)
-  By Not stated, probably Google. No licence stated, probably copyright Google, no reuse licence
+  Owner not stated, probably Google. No licence stated, probably copyright Google, no reuse licence
   https://www.jbhifi.com.au/products/google-pixel-10-pro-5g-128gb-moonstone
 sony-alpha-cameras.webp: Sony Alpha cameras (shows a similar model)
-  By Not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
   https://www.jbhifi.com.au/products/sony-alpha-a7-iv-full-frame-mirrorless-camera-28-70mm-lens-kit
 canon-eos-cameras.webp: Canon EOS cameras (shows a similar model)
-  By Not stated, probably Canon. No licence stated, probably copyright Canon, no reuse licence
+  Owner not stated, probably Canon. No licence stated, probably copyright Canon, no reuse licence
   https://www.jbhifi.com.au/products/canon-eos-r6-mark-iii-mirrorless-camera-with-rf-24-105-f-4l-is-usm
 nikon-z-cameras.webp: Nikon Z cameras (shows a similar model)
   By Nikon. Copyright Nikon, no reuse licence
   https://www.nikonusa.com/p/z-8/1695/overview
 fujifilm-x-and-gfx-cameras.webp: Fujifilm X and GFX cameras (shows a similar model)
-  By Not stated, probably Fujifilm. No licence stated, probably copyright Fujifilm, no reuse licence
+  Owner not stated, probably Fujifilm. No licence stated, probably copyright Fujifilm, no reuse licence
   https://www.jbhifi.com.au/products/fujifilm-x-t5-xf16-50mm-lens-kit-black
 panasonic-lumix-cameras.webp: Panasonic Lumix cameras (shows a similar model)
-  By Not stated, probably Panasonic. No licence stated, probably copyright Panasonic, no reuse licence
+  Owner not stated, probably Panasonic. No licence stated, probably copyright Panasonic, no reuse licence
   https://www.jbhifi.com.au/products/panasonic-lumix-s5ii-full-frame-mirrorless-camera-with-20-60mm-lens-6k-video
 gopro-hero-recent-models-need-the-media-mod.webp: GoPro HERO (recent models need the Media Mod) (shows a similar model)
-  By Not stated, probably GoPro. No licence stated, probably copyright GoPro, no reuse licence
+  Owner not stated, probably GoPro. No licence stated, probably copyright GoPro, no reuse licence
   https://www.jbhifi.com.au/products/gopro-hero13-black-5-3k-hypersmooth-6-0-action-cam
 hue-play-hdmi-sync-box.webp: Hue Play HDMI Sync Box
-  By Not stated, probably Philips Hue. No licence stated, probably copyright Philips Hue, no reuse licence
+  Owner not stated, probably Philips Hue. No licence stated, probably copyright Philips Hue, no reuse licence
   https://www.coolblue.nl/en/product/864369/philips-hue-play-hdmi-sync-box.html
 hue-play-hdmi-sync-box-8k.webp: Hue Play HDMI Sync Box 8K
   By Philips Hue. Copyright Philips Hue, no reuse licence
   https://www.philips-hue.com/en-gb/p/hue-philips-hue-play-hdmi-sync-box-8k/8719514458666
 govee-and-other-light-sync-boxes.webp: Govee and other light sync boxes (shows a similar model)
-  By Not stated, probably WiZ. No licence stated, probably copyright WiZ, no reuse licence
+  Owner not stated, probably WiZ. No licence stated, probably copyright WiZ, no reuse licence
   https://www.jbhifi.com.au/products/wiz-hdmi-sync-box-with-tv-backlight-for-55-65-tvs
 elgato-and-avermedia-capture-cards.webp: Elgato and AVerMedia capture cards (shows a similar model)
-  By Not stated, probably Elgato. No licence stated, probably copyright Elgato, no reuse licence
+  Owner not stated, probably Elgato. No licence stated, probably copyright Elgato, no reuse licence
   https://www.jbhifi.com.au/products/elgato-game-capture-4k-x
 hdfury-vrroom-arcana-and-similar.webp: HDFury Vrroom, Arcana and similar (shows a similar model)
-  By Not stated, probably HDFury. No licence stated, probably copyright HDFury, no reuse licence
+  Owner not stated, probably HDFury. No licence stated, probably copyright HDFury, no reuse licence
   https://www.ldlc.com/en/product/PB00577978.html
 retrotink-ossc-and-other-retro-scalers.webp: RetroTINK, OSSC and other retro scalers (shows a similar model)
   By RetroTINK. Copyright RetroTINK, no reuse licence
   https://www.retrotink.com
 microsoft-wireless-display-adapter.webp: Microsoft Wireless Display Adapter
-  By Not stated, probably Microsoft. No licence stated, probably copyright Microsoft, no reuse licence
+  Owner not stated, probably Microsoft. No licence stated, probably copyright Microsoft, no reuse licence
   https://windowscentral.com/microsofts-new-wireless-display-adapter-projects-your-pc-4k-70
 airtame-barco-clickshare-and-screenbeam.webp: Airtame, Barco ClickShare and ScreenBeam (shows a similar model)
   By ScreenBeam. Copyright ScreenBeam, no reuse licence

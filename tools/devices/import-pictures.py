@@ -10,6 +10,7 @@ needed when pictures change. Needs Pillow (pip install pillow).
 """
 import json
 import pathlib
+import re
 import shutil
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -27,12 +28,23 @@ SOLID = 230   # alpha from which a pixel is the device and not its shadow
 SOFT = 12     # alpha below which a pixel can't be seen
 WORTH = 0.02  # the share of the height a shadow must take up to be cut off
 
-CREDITS = """The photos in this folder belong to the makers and photographers named below.
-They are not covered by any licence of this project. Where a line says there is
-no reuse licence, ask the owner before using the photo elsewhere. Each photo was
-cut out, resized and compressed for this launcher.
+CREDITS = """The photos in this folder come from the makers, photographers and sites named
+below. They are not covered by any licence of this project. Where a line says
+there is no reuse licence, ask the owner before using the photo elsewhere.
+
+Each photo was cut out, resized and compressed for this launcher. Those under a
+Creative Commons BY-SA or BY-NC-SA licence stay under that licence as changed:
+
+{licences}
 
 """
+
+CC = 'https://creativecommons.org/'
+LICENCES = {
+    'CC0': CC + 'publicdomain/zero/1.0/',
+    **{f'CC {kind} {version}': f'{CC}licenses/{kind.lower()}/{version}/'
+       for kind in ('BY', 'BY-SA', 'BY-NC-SA') for version in ('2.0', '3.0', '4.0')},
+}
 
 
 def bottom(alpha, level):
@@ -67,6 +79,8 @@ def write(name, parts):
 
 
 def main():
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
     source = pathlib.Path(sys.argv[1])
     pictures = json.loads((source / 'pictures.json').read_text(encoding='utf-8'))
     drawn = json.loads((source / 'drawings' / 'drawings.json').read_text(encoding='utf-8'))
@@ -78,6 +92,19 @@ def main():
     unknown, empty = (pathlib.Path(drawn['special'][k]).name for k in ('unknown', 'emptyPort'))
     generic = {unknown, empty} | {pathlib.Path(d['file']).name for d in devices.values() if d['match'] == 'type'}
     files = dict.fromkeys([unknown, empty, *(pathlib.Path(d['file']).name for d in devices.values())])
+
+    # Before anything is replaced
+    problems = [f'{id_}: no {key}' for id_, p in photos.items() for key in ('author', 'licence', 'source', 'exactModel')
+                if p.get(key) in (None, '')]
+    problems += [f'{id_}: no address for {p["licence"]}' for id_, p in photos.items()
+                 if str(p.get('licence')).startswith('CC') and p['licence'].split(' / ')[0].strip() not in LICENCES]
+    problems += [f'no file {path}' for path in [*(source / p['file'] for p in photos.values()),
+                                              *(source / 'drawings' / 'images' / name for name in files)] if not path.is_file()]
+    if problems or not photos:
+        sys.exit('\n'.join(problems) or 'No photos')
+    for p in photos.values():
+        p['author'] = ' '.join(re.sub('^Not stated,', 'Owner not stated,', p['author']).split())
+        p['licence'] = ' '.join(p['licence'].split())
 
     for folder in ('photos', 'drawings'):
         shutil.rmtree(OUT / folder, ignore_errors=True)
@@ -101,9 +128,11 @@ def main():
         'sizes': {id_: {'w': size['w'], 'h': size['h']} for id_, d in drawn['devices'].items()
                   if id_ in names and (size := drawn['drawings'][d['drawing']].get('size'))},
     })
-    (OUT / 'photos' / 'credits.txt').write_text(CREDITS + '\n'.join(
+    (OUT / 'photos' / 'credits.txt').write_text(CREDITS.format(licences='\n'.join(
+        f'  {name}: {address}' for name, address in LICENCES.items()
+        if any(p['licence'].split(' / ')[0] == name for p in photos.values()))) + '\n'.join(
         f"{id_}.webp: {names[id_]}{'' if p['exactModel'] else ' (shows a similar model)'}\n"
-        f"  By {p['author']}. {p['licence']}\n  {p['source']}" for id_, p in photos.items()) + '\n', encoding='utf-8')
+        f"  {'' if p['author'].startswith('Owner') else 'By '}{p['author']}. {p['licence']}\n  {p['source']}" for id_, p in photos.items()) + '\n', encoding='utf-8')
     print(f'{len(photos)} photos, {len(files)} drawings for {len(devices)} other devices')
 
 

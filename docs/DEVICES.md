@@ -44,13 +44,13 @@ For all but `model`, show `name` rather than the device's own name. The owner ca
 
 A device shows its photo if there is one, then its drawing, then a generic picture. Only devices without a photo have a drawing here.
 
-Most of the photos belong to the makers and have no reuse licence, and some belong to other sites. They are not covered by any licence of this project. `app/devices/photos/credits.txt` names the owner, licence and source of each, and goes into the package with them.
+Most of the photos belong to the makers and have no reuse licence, and some come from other sites. They are not covered by any licence of this project. `app/devices/photos/credits.txt` names the owner, licence and source of each, and goes into the package with them.
 
-The pictures are WebP, up to 800 pixels on the long side, which the largest layouts already enlarge a little. They are saved at quality 80, which looks the same as the originals on a TV.
+The pictures are WebP, up to 800 pixels on the long side, which the largest layouts already enlarge. Nothing is enlarged more than twice. They are saved at quality 80, which looks the same as the originals on a TV.
 
 `tools/devices/import-pictures.py <folder>` puts a whole set of pictures in place. It cuts off shadows under a device, compresses each picture, and writes the credits, `photos.json` and `drawings.json`.
 
-To take out one photo, delete it, its line in `photos.json` and its entry in `credits.txt`. Then give the device a drawing in `drawings.json`: under `devices`, one that is listed under `files`. For a drawing of its own, add the file to `app/devices/drawings/` and list its size. Drawings of devices that now have photos are in the repository's history, up to commit `e989194`.
+To take out one photo, delete it, its entry in `photos.json` and its entry in `credits.txt`. Then give the device a drawing in `drawings.json`: under `devices`, one that is listed under `files`. For a drawing of its own, add the file to `app/devices/drawings/` and list its size. Drawings of devices that now have photos are in the repository's history, up to commit `e989194`.
 
 ## Changing it
 

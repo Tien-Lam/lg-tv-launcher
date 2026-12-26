@@ -48,4 +48,4 @@ If the Glasshouse dashboard asks for a token, that page answers only on the TV i
 
 ## Credits
 
-The fonts are [Onest](https://github.com/simpals/onest) and [Instrument Sans](https://github.com/Instrument/instrument-sans), under the SIL Open Font License; each folder of fonts has its licence. Brand names and logos belong to their owners. So do the device photos, which no licence of this project covers: [credits.txt](app/devices/photos/credits.txt) names the owner and source of each.
+The fonts are [Onest](https://github.com/simpals/onest) and [Instrument Sans](https://github.com/Instrument/instrument-sans), under the SIL Open Font License; each folder of fonts has its licence. Brand names and logos belong to their owners. No licence of this project covers the device photos: [credits.txt](app/devices/photos/credits.txt) names the owner, licence and source of each.

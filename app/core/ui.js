@@ -88,24 +88,32 @@
     return { w: thing.w * r, h: thing.h * r };
   };
 
+  // The most a picture is enlarged: a small one looks blurred beyond this.
+  ui.ZOOM = 2;
+
+  // Shows a picture in an img. A file that doesn't load gives way to the generic
+  // picture, standing in the same place, and the img is hidden if that fails too.
+  ui.show = function (img, picture) {
+    var spare = picture.kind !== 'generic' && window.LauncherDevices.generic().picture.src;
+    img.onerror = function () {
+      if (!spare) { img.style.visibility = 'hidden'; return; }
+      img.style.objectFit = 'contain';
+      img.style.objectPosition = '50% 100%';
+      img.src = spare;
+      spare = null;
+    };
+    img.src = picture.src;
+  };
+
   // An input's or device's picture, as large as fits in w by h.
   ui.picture = function (picture, w, h) {
     var img = ui.el('img', 'picture');
-    var size = ui.fit(picture, w, h);
+    var size = ui.fit(picture, Math.min(w, picture.w * ui.ZOOM), Math.min(h, picture.h * ui.ZOOM));
     img.alt = '';
     img.draggable = false;
     img.style.width = ui.px(size.w);
     img.style.height = ui.px(size.h);
-    // A file that doesn't load gives way to the generic picture, in the same box.
-    img.onerror = function () {
-      var generic = window.LauncherDevices && window.LauncherDevices.generic({}).picture;
-      if (!generic || img.getAttribute('src') === generic.src) { img.style.visibility = 'hidden'; return; }
-      size = ui.fit(generic, w, h);
-      img.style.width = ui.px(size.w);
-      img.style.height = ui.px(size.h);
-      img.src = generic.src;
-    };
-    img.src = picture.src;
+    ui.show(img, picture);
     return img;
   };
 
