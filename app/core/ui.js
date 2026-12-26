@@ -94,7 +94,8 @@
     box.style.width = box.style.height = ui.px(size);
     box.style.lineHeight = ui.px(size);
     box.style.fontSize = ui.px(size * 0.5);
-    function letter() { ui.clear(box).textContent = (app.title || '?').charAt(0).toUpperCase(); }
+    // An emoji is two characters long.
+    function letter() { ui.clear(box).textContent = /^(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[^])/.exec(app.title || '?')[0].toUpperCase(); }
     if (!app.icon) { letter(); return box; }
     var img = ui.el('img', '', null, box);
     img.alt = '';

@@ -328,7 +328,7 @@
       intro.textContent = 'Your inputs, names and hidden devices stay the same in all of them.';
       var ready = Launcher.LAYOUTS.filter(function (l) { return l.ready; });
       mainGrid.set(ui.gridRows(ready, { cols: 3, left: EDGE, top: EDGE, width: 386, height: 296, gap: 30, gapX: 32, cell: function (l) {
-        return { cls: 'layout-choice', ok: function () { Launcher.chooseLayout(l.id, told(l.name + ' is in use')); }, draw: function (e) {
+        return { cls: 'layout-choice', ok: function () { Launcher.chooseLayout(l.id, told()); }, draw: function (e) {
           var img = el('img', '', null, el('div', 'shot', null, e));
           img.alt = '';
           img.onerror = function () { img.style.visibility = 'hidden'; };
