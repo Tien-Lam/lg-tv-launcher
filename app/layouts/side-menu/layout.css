@@ -42,3 +42,8 @@
 .side-menu.open .time { padding-left: .24rem; font-size: .64rem; }
 .side-menu.open .item { width: 3.52rem; }
 .side-menu.open .item span { opacity: 1; }
+
+.layout-side-menu .options .card { background: #1c1512; font-family: 'Onest', 'Onest Ext', sans-serif; }
+.layout-side-menu .options .row.focus { background: #ff9470; color: #2a1610; }
+.layout-side-menu .options .field { border-color: #7b6056; }
+.layout-side-menu .options .field:focus { border-color: #ff9470; }
