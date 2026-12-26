@@ -103,6 +103,21 @@ test('moves pressed before Glasshouse has been read again all count', { skip }, 
   await t.close();
 });
 
+test('a device that appears during a move does not jump to the front', { skip }, async () => {
+  const t = await open('?tv=simple');
+  const [first, second] = await t.inputs();
+  const names = await t.page.evaluate(() => new Promise((done) => {
+    const { tv } = window.Launcher, { setOrder } = window.Glasshouse;
+    window.Glasshouse.setOrder = (kind, ids, cb) => setTimeout(() => setOrder(kind, ids, cb), 300);
+    tv.move(tv.state.inputs[0], 1, () => done(tv.state.inputs.map((i) => i.name)));
+    window.FakeTV.plug(3, 'Xbox');
+  }));
+  assert.deepEqual(names.slice(0, 2), [second, first]);
+  assert.equal(names.length, 4);
+  assert.ok(names.includes('Xbox'));
+  await t.close();
+});
+
 test('Settings says which layout is in use as soon as it changes', { skip }, async () => {
   const t = await open('?tv=simple');
   await t.page.evaluate(() => window.Launcher.api.showSettings());

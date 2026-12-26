@@ -64,19 +64,25 @@ for (const id of layouts) {
   });
 
   test(`${id}: focus stays on an input when others come, go and move`, { skip }, async () => {
-    const { page, errors, close } = await open(`?layout=${id}&tv=simple`);
-    await page.evaluate(() => window.Launcher.api.open(window.Launcher.tv.state.inputs[1]));
-    await settle(page);
-    await page.evaluate(() => window.FakeTV.home());
+    const { page, errors, close } = await open(`?layout=${id}&tv=mixed`);
+    // The last input opened is another one, so that going back to that one fails.
+    await page.evaluate(() => window.Launcher.api.open(window.Launcher.tv.state.inputs[0]));
     await settle(page);
     await page.evaluate(() => {
-      const of = (id, title, port) => ({ id, title, port });
-      window.FakeTV.set({ inputs: [of('hdmi4:xbox', 'Xbox', 4), of('hdmi3:shield', 'SHIELD', 3), of('hdmi2:playstation-5', 'PlayStation 5', 2)] });
+      window.tried = [];
+      window.Glasshouse.open = (kind, id, cb) => { window.tried.push(id); cb(new Error('Not now')); };
     });
-    await page.waitForFunction(() => window.Launcher.tv.state.inputs[2]?.name === 'PlayStation 5');
+    await page.keyboard.press('ArrowRight');
     await page.keyboard.press('Enter');
+    await page.evaluate(() => window.Glasshouse.catalogue((err, { inputs }) => {
+      window.FakeTV.set({ inputs: [{ id: 'usb:new', title: 'New drive', port: 0 }, ...inputs.reverse()] });
+    }));
+    await page.waitForFunction(() => window.Launcher.tv.state.inputs[0].name === 'New drive');
     await settle(page);
-    assert.deepEqual((await opened(page)).map((o) => o.id), ['hdmi2:playstation-5', 'hdmi2:playstation-5']);
+    await page.keyboard.press('Enter');
+    const [before, after] = await page.evaluate(() => window.tried);
+    assert.ok(before && before !== 'hdmi1:playstation-5', before);
+    assert.equal(after, before);
     assert.deepEqual(errors, []);
     await close();
   });

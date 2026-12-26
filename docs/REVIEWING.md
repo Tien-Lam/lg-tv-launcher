@@ -12,7 +12,7 @@ npm test
 npm start                                                             # http://localhost:8090
 ```
 
-`?layout=<id>` picks a layout and `?tv=<name>` a stand-in TV. The [README](../README.md#try-it-on-a-computer) lists them.
+`?layout=<id>` picks a layout, by its folder's name in `app/layouts/`, and `?tv=<name>` a [stand-in TV](../README.md#try-it-on-a-computer). To compare with `main`, run it beside this one from a `git worktree` with `node dev/server.mjs --port 8091`.
 
 ### In Glasshouse's emulator
 
@@ -20,7 +20,7 @@ This runs the packaged launcher on the real Glasshouse server. It needs a copy o
 
 ```
 cd ../glasshouse
-# Its stand-in file system puts an uploaded launcher's scripts in the wrong folder. This corrects your copy.
+# Its stand-in file system puts an uploaded launcher's scripts in the wrong folder. This corrects your copy, once.
 perl -pi -e "s/if \(rel.indexOf\('assets'\) !== 0/if (rel.indexOf('home-launcher') === 0 || rel.indexOf('assets') !== 0/" test/mocks/boot-server.js
 node scripts/emulate-tv.js --model c2
 ```
@@ -33,7 +33,7 @@ curl --data-binary @dist/lg-input-launcher.zip -H 'Content-Type: application/oct
 curl -d '{"choose":"own"}' -H 'Content-Type: application/json' http://localhost:8080/api/home/launcher
 ```
 
-Then open <http://localhost:8080/home/launcher/>. Upload again after each change.
+Then open <http://localhost:8080/home/launcher/>. Package and upload again after each change. `FakeTV` isn't there, so try covering the launcher in the browser only.
 
 ## The four reviews
 
@@ -46,11 +46,12 @@ Then open <http://localhost:8080/home/launcher/>. Upload again after each change
 - Take screenshots at 1920x1080 and 1280x720 and compare them with the chosen design, or with `main` if there is none.
 - From the sofa: the focus is obvious, text is readable, nothing is cut off or overlaps.
 - Move with the arrows. Focus goes where the eye expects, and everything can be reached.
+- Watch things change, not only the screen once it has settled: a flicker doesn't show in a screenshot.
 - Try long names, one input and many.
 
 **Adversarial: can it be broken?**
 - Odd input: every `?tv=`, empty and very long names, several devices on one port, damaged saved values.
-- Failures: `?slow`, `FakeTV.fail('No answer')`, `FakeTV.stop()`, no room to save, a missing file.
+- Failures: `?slow`, `FakeTV.fail('No answer')` for opening things, `FakeTV.stop()` for everything, no room to save, a missing file.
 - Timing: hold a key down, press during a change, unplug the input in focus, cover it halfway.
 
 **Code: is it right and simple?**
