@@ -201,11 +201,15 @@ test('answers out of order leave what is saved on screen', { skip }, async (t) =
   assert.equal((await names())[0], 'Den');
 });
 
-test('a chosen device is remembered for its port as soon as it is saved', { skip }, async (t) => {
-  const { page } = await open(t, 'unknown');
-  await page.evaluate(() => new Promise((done) => {
-    const { tv } = window.Launcher;
-    tv.setChoice(tv.state.inputs.find((i) => i.portNumber === 2), { device: 'playstation-5-slim-disc' }, done);
-  }));
-  await page.waitForFunction(() => window.FakeTV.saved().store.ports?.[2]?.device === 'playstation-5-slim-disc');
+test('a quiet device is still known after a restart', { skip }, async (t) => {
+  const { page, names } = await open(t, 'simple');
+  const before = (await names())[0];
+  await page.waitForFunction(() => window.FakeTV.saved().store.ports?.[1]);
+  await page.addInitScript(() => {
+    let kit;
+    Object.defineProperty(window, 'FakeTV', { get: () => kit, set: (v) => { kit = v; v.plug(1); } });
+  });
+  await page.reload();
+  await page.waitForFunction(() => window.Launcher.tv.state.ready);
+  assert.equal((await names())[0], before);
 });

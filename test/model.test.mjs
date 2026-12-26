@@ -62,12 +62,30 @@ test('a rename and an own picture win over everything', () => {
   assert.deepEqual([i.name, i.picture.src], ['Den', 'data:,']);
 });
 
-test('a port remembers its device when the TV forgets the name', () => {
+test('a device that goes quiet is still itself, known or not', () => {
+  for (const title of ['PS5', 'Zorbtron']) {
+    const saved = none(), key = `hdmi1|${title.toLowerCase()}`;
+    saved.pictures[key] = { src: 'own', w: 1, h: 1 };
+    saved.ports = structuredClone(model.ports(read([hdmi(1, title)]).inputs, saved));
+    const [named] = read([hdmi(1, title)], saved).inputs, [quiet] = read([hdmi(1, 'HDMI 1')], saved).inputs;
+    assert.equal(model.ports([named], saved), null);
+    assert.equal(quiet.portKey, 'hdmi1|hdmi 1');
+    assert.deepEqual({ ...quiet, id: named.id }, { ...named, portKey: quiet.portKey });
+    assert.equal(read([hdmi(1, 'HDMI 1', { unused: true })], saved).inputs[0].empty, true);
+  }
+});
+
+test('what the owner chose for the port itself wins over the name it last had', () => {
   const saved = none();
-  saved.ports = structuredClone(model.ports(read([hdmi(1, 'PS5')]).inputs, saved));
-  assert.equal(model.ports(read([hdmi(1, 'PS5')]).inputs, saved), null);
-  const [i] = read([hdmi(1, 'HDMI 1')], saved).inputs;
-  assert.deepEqual([i.name, i.recognised], ['PlayStation 5', 'remembered']);
+  saved.ports = { 1: { title: 'PS5' } };
+  saved.inputs['hdmi1|hdmi 1'] = { device: 'atv' };
+  assert.equal(read([hdmi(1, 'HDMI 1')], saved).inputs[0].name, 'Apple TV 4K');
+});
+
+test('a nameless input beside a named one does not take its name', () => {
+  const saved = none();
+  saved.ports = { 1: { title: 'PS5' } };
+  assert.deepEqual(read([hdmi(1, 'HDMI 1'), hdmi(1, 'PS5')], saved).inputs.map((i) => i.key), ['hdmi1|hdmi 1', 'hdmi1|ps5']);
 });
 
 test('hidden inputs, the tuner and extras are kept apart', () => {
@@ -97,12 +115,12 @@ test('saved values that make no sense are left out', () => {
   const src = 'data:image/webp;base64,AA';
   const s = read({
     inputs: { a: null, b: { name: 5, device: {}, asked: true }, c: { name: 'Den', device: 'ps5' } },
-    ports: { 1: null, 2: { device: 'ps5' }, 3: { device: 'ps5', name: 'PS5' } },
+    ports: { 1: null, 2: { device: 'ps5', name: 'PS5' }, 3: { title: 'PS5' } },
     history: [null, 5, ['input'], ['input', 'a', 'soon'], ['input', 'a', 9]], last: 'a', layout: 'shelf', clock24: false,
     'picture:a': true, 'picture:b': { src, w: 0, h: 5 }, 'picture:c': { src: 'http://example.com/x.png', w: 1, h: 1 }, 'picture:d': { src, w: 4, h: 3 },
   });
   assert.deepEqual(s, {
-    inputs: { a: {}, b: { asked: true }, c: { name: 'Den', device: 'ps5' } }, ports: { 3: { device: 'ps5', name: 'PS5' } },
+    inputs: { a: {}, b: { asked: true }, c: { name: 'Den', device: 'ps5' } }, ports: { 3: { title: 'PS5' } },
     history: [['input', 'a', 9]], last: 'a', layout: 'shelf', clock24: false, pictures: { d: { src, w: 4, h: 3 } },
   });
 });

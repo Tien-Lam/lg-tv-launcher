@@ -202,6 +202,79 @@ test('a mouse or Magic Remote works too', { skip }, async () => {
   await t.close();
 });
 
+test('moving says the place, also where the layout does not show it', { skip }, async () => {
+  const t = await open('?tv=simple&layout=right-now');
+  const place = () => t.page.evaluate(() => document.querySelector('.options .body').textContent);
+  await t.hold();
+  await t.press('ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter');
+  assert.match(await place(), /Place 1 of 4/);
+  await t.press('ArrowRight');
+  assert.match(await place(), /Place 2 of 4/);
+  await t.close();
+});
+
+test('the wheel goes down the shared screens, whichever way it turns the layouts', { skip }, async () => {
+  const t = await open('?tv=simple');
+  await t.page.evaluate(() => window.Launcher.api.showSettings());
+  await t.page.mouse.move(1270, 710);
+  await t.page.mouse.wheel(0, 100);
+  await t.settle();
+  assert.equal(await t.focus(), 'Inputs');
+  await t.close();
+});
+
+test('showing an empty port does not promise what Glasshouse may refuse', { skip }, async () => {
+  const t = await open('?tv=simple');
+  // As with "Hide inputs with nothing connected" on, on the dashboard.
+  await t.page.evaluate(() => {
+    const real = window.Glasshouse.catalogue;
+    window.Glasshouse.catalogue = (cb) => real((err, c) => { c.inputs.forEach((i) => { i.hidden = i.hidden || i.unused; }); cb(err, c); });
+    window.Launcher.tv.refresh();
+  });
+  await t.settle();
+  await t.page.evaluate(() => window.Launcher.api.showOptions(window.Launcher.tv.state.hiddenInputs[0]));
+  await t.press('ArrowDown', 'Enter');
+  assert.match(await t.page.evaluate(() => document.querySelector('.toast.on').textContent), /stays hidden, because the Glasshouse dashboard hides it/);
+  await t.close();
+});
+
+test('an input whose device goes quiet can be opened, renamed and given its own picture back', { skip }, async () => {
+  const t = await open('?tv=simple');
+  const state = () => t.page.evaluate(() => { const s = window.Launcher.tv.state; return [s.inputs.findIndex((i) => i.key === s.last), s.inputs[1].name, window.Launcher.tv.hasPicture(s.inputs[1])]; });
+  await t.page.evaluate(() => window.Launcher.tv.setPicture(window.Launcher.tv.state.inputs[1], { src: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', w: 1, h: 1 }));
+  await t.page.evaluate(() => window.FakeTV.plug(2, null));
+  await t.settle();
+  await t.press('ArrowRight', 'Enter');
+  await t.hold();
+  await t.press('ArrowDown', 'ArrowDown', 'Enter');
+  await t.page.keyboard.type('Den');
+  await t.press('Enter');
+  assert.deepEqual(await state(), [1, 'Den', true]);
+  await t.page.evaluate(() => window.FakeTV.plug(2, 'PlayStation 5'));
+  await t.settle();
+  assert.deepEqual(await state(), [1, 'Den', true]);
+  await t.close();
+});
+
+test('choosing another device for a quiet port leaves the old one as it was', { skip }, async () => {
+  const t = await open('?tv=simple');
+  const state = () => t.page.evaluate(() => { const i = window.Launcher.tv.state.inputs[1]; return [i.name, window.Launcher.tv.hasPicture(i)]; });
+  await t.page.evaluate(() => window.Launcher.tv.setPicture(window.Launcher.tv.state.inputs[1], { src: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', w: 1, h: 1 }));
+  await t.page.evaluate(() => window.FakeTV.plug(2, null));
+  await t.settle();
+  await t.press('ArrowRight', 'Enter');
+  await t.page.evaluate(() => window.Launcher.api.chooseDevice(window.Launcher.tv.state.inputs[1]));
+  await t.press('ArrowRight', 'ArrowRight');
+  const chosen = await t.page.evaluate(() => document.querySelector('.device.focus .name').textContent);
+  await t.press('Enter');
+  assert.deepEqual(await state(), [chosen, false]);
+  assert.ok(await t.page.evaluate(() => { const s = window.Launcher.tv.state; return s.last === s.inputs[1].key; }));
+  await t.page.evaluate(() => window.FakeTV.plug(2, 'PlayStation 5'));
+  await t.settle();
+  assert.deepEqual(await state(), ['PlayStation 5', true]);
+  await t.close();
+});
+
 test('a screen left on is darkened until the remote is used', { skip }, async () => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   const page = await context.newPage();

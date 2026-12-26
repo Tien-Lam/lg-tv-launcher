@@ -78,8 +78,14 @@
       body.style.height = 'auto';
       ui.toggle(root, 'moving', true);
       el('div', 'text', 'Left or right moves it. Press OK when done.', body);
-      var busy = false;
-      mode = { key: function (name) {
+      // Not every layout shows every step: Right now keeps its suggestion first.
+      var place = el('div', 'text', null, body), busy = false;
+      function update() {
+        var all = tv.state.inputs, at = model.indexOf(all, input.key);
+        place.textContent = at < 0 ? '' : 'Place ' + (at + 1) + ' of ' + all.length;
+      }
+      update();
+      mode = { update: update, key: function (name) {
         if (name === 'ok') Launcher.closePanel(panel);
         var by = name === 'left' || name === 'up' ? -1 : name === 'right' || name === 'down' ? 1 : 0;
         if (!by || busy) return name !== 'back';
@@ -125,6 +131,7 @@
     panel.update = function () {
       var now = again(input);
       if (now) { input = now; title.textContent = now.name; }
+      if (mode.update) mode.update();
     };
     main();
     Launcher.openPanel(panel);
@@ -146,7 +153,7 @@
 
     function finish(change, text) {
       tv.setChoice(input, change, function (err) {
-        if (!err && change.device && tv.state.ready && input.picture && tv.hasPicture(input)) tv.setPicture(input, null);
+        if (!err && change.device && !input.portKey && tv.state.ready && input.picture && tv.hasPicture(input)) tv.setPicture(input, null);
         told(text)(err);
       });
       Launcher.closePanel(panel);
@@ -255,7 +262,7 @@
         el('div', 'name', app.title, e);
       } };
     }
-    function pill(text, ok) { return { cls: 'pill', id: text, ok: ok, draw: function (e) { el('span', '', text, e); } }; }
+    function pill(text, ok, id) { return { cls: 'pill', id: id || text, ok: ok, draw: function (e) { el('span', '', text, e); } }; }
 
     panel.update = function (s) {
       var rows = [], heads = [], y = EDGE, api = Launcher.api;
@@ -278,7 +285,7 @@
       var pills = [];
       if (s.liveTv) pills.push(pill('Live TV', api.openLiveTv));
       pills.push(pill('LG Home', api.lgHome), pill('Settings', api.showSettings));
-      s.extras.forEach(function (x) { pills.push(pill(x.name, function () { api.openExtra(x); })); });
+      s.extras.forEach(function (x) { pills.push(pill(x.name, function () { api.openExtra(x); }, x.id)); });
       add(pills, { cols: 6, width: 268, height: 88, gap: 20, gapX: 24, cell: function (p) { return p; } });
       rows[rows.length - 1].height += 40;
       grid.set(rows, function (page) {
