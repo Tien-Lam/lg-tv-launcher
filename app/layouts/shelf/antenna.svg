@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="596" height="560" viewBox="0 0 298 280">
+<defs>
+<linearGradient id="rod" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f6f5"/><stop offset="1" stop-color="#9aa3a3"/></linearGradient>
+<radialGradient id="dome" cx=".4" cy=".28" r=".75"><stop offset="0" stop-color="#7d8792"/><stop offset=".45" stop-color="#3d454f"/><stop offset="1" stop-color="#20252c"/></radialGradient>
+<linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b545f"/><stop offset="1" stop-color="#23282f"/></linearGradient>
+</defs>
+<g stroke-linecap="round" fill="none">
+<path d="M136 226L10 10M162 226L288 10" stroke="#6f7878" stroke-width="6"/>
+<path d="M136 226L10 10M162 226L288 10" stroke="#e9eded" stroke-width="3.6"/>
+<path d="M136 226L74 120M162 226L224 120" stroke="#6f7878" stroke-width="9"/>
+<path d="M136 226L74 120M162 226L224 120" stroke="#d3d9d9" stroke-width="6"/>
+</g>
+<circle cx="10" cy="10" r="8" fill="url(#rod)"/><circle cx="288" cy="10" r="8" fill="url(#rod)"/>
+<path d="M104 250a45 41 0 0 1 90 0Z" fill="url(#dome)"/>
+<path d="M92 246H206Q213 246 215 252L222 274Q223 280 217 280H81Q75 280 76 274L83 252Q85 246 92 246Z" fill="url(#base)"/>
+<path d="M92 247.5H206" stroke="#8c97a3" stroke-width="2" stroke-linecap="round"/>
+</svg>
