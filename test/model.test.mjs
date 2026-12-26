@@ -62,12 +62,23 @@ test('a rename and an own picture win over everything', () => {
   assert.deepEqual([i.name, i.picture.src], ['Den', 'data:,']);
 });
 
-test('a port remembers its device when the TV forgets the name', () => {
+test('a device that goes quiet is still itself, known or not', () => {
+  for (const title of ['PS5', 'Zorbtron']) {
+    const saved = none(), key = `hdmi1|${title.toLowerCase()}`;
+    saved.pictures[key] = { src: 'own', w: 1, h: 1 };
+    saved.ports = structuredClone(model.ports(read([hdmi(1, title)]).inputs, saved));
+    const [named] = read([hdmi(1, title)], saved).inputs, [quiet] = read([hdmi(1, 'HDMI 1')], saved).inputs;
+    assert.equal(model.ports([named], saved), null);
+    assert.deepEqual({ ...quiet, id: named.id }, named);
+    assert.equal(read([hdmi(1, 'HDMI 1', { unused: true })], saved).inputs[0].empty, true);
+  }
+});
+
+test('what the owner chose for the port itself wins over the name it last had', () => {
   const saved = none();
-  saved.ports = structuredClone(model.ports(read([hdmi(1, 'PS5')]).inputs, saved));
-  assert.equal(model.ports(read([hdmi(1, 'PS5')]).inputs, saved), null);
-  const [i] = read([hdmi(1, 'HDMI 1')], saved).inputs;
-  assert.deepEqual([i.name, i.recognised], ['PlayStation 5', 'remembered']);
+  saved.ports = { 1: { title: 'PS5' } };
+  saved.inputs['hdmi1|hdmi 1'] = { device: 'atv' };
+  assert.equal(read([hdmi(1, 'HDMI 1')], saved).inputs[0].name, 'Apple TV 4K');
 });
 
 test('hidden inputs, the tuner and extras are kept apart', () => {
@@ -86,12 +97,4 @@ test('the dashboard offers exactly the layouts that are ready', () => {
   const ready = Array.from(LAYOUTS).filter((l) => l.ready);
   assert.deepEqual(layout.options.map((o) => o.value).sort(), ready.map((l) => l.id).sort());
   assert.equal(layout.default, DEFAULT_LAYOUT);
-});
-
-test('a quiet device keeps the picture and the key it had', () => {
-  const saved = none();
-  saved.pictures['hdmi1|ps5'] = { src: 'own', w: 1, h: 1 };
-  saved.ports = structuredClone(model.ports(read([hdmi(1, 'PS5')]).inputs, saved));
-  const [i] = read([hdmi(1, 'HDMI 1')], saved).inputs;
-  assert.deepEqual([i.picture.src, i.key, i.was], ['own', 'hdmi1|hdmi 1', 'hdmi1|ps5']);
 });

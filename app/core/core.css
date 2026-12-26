@@ -52,6 +52,7 @@ body { font-size: .3rem; -webkit-user-select: none; user-select: none; }
 .options .row { font-size: .34rem; font-weight: 500; }
 .options .row.focus { background: #eaf2ff; color: #10223d; }
 .options .text { padding: .12rem .44rem .4rem; font-size: .32rem; line-height: .44rem; }
+.options .text + .text { margin-top: -.28rem; }
 .options .field { display: block; width: 4.96rem; height: .92rem; margin: .16rem .44rem .1rem; padding: 0 .24rem; border: .05rem solid #6883b3; border-radius: .2rem; outline: none; background: #fff; color: #10223d; font: inherit; font-size: .34rem; font-weight: 600; }
 .options .field:focus { border-color: #ff9470; }
 

@@ -39,10 +39,20 @@
     return '';
   }
 
+  /*
+   * A device that has gone quiet leaves only its port's label. It is still the
+   * one last named there, unless the owner has said what the port itself is.
+   */
+  function withName(raw, saved) {
+    var before = saved.ports[raw.port], key = keyFor(raw, {}), own = saved.inputs[key] || {};
+    if (raw.unused || !portName(raw.title) || !before || !before.title || own.device || own.name || saved.pictures[key]) return raw;
+    return { id: raw.id, title: before.title, port: raw.port, hidden: raw.hidden };
+  }
+
   function identify(view, raw, saved, devices) {
     var own = saved.inputs[view.key] || {}, picture = saved.pictures[view.key];
     var chosen = own.device ? devices.get(own.device) : null;
-    var match = null, before;
+    var match = null;
     if (raw.unused) {
       view.device = devices.emptyPort();
       view.name = own.name || view.port || clean(raw.title);
@@ -64,12 +74,6 @@
         }
       }
     }
-    // A device that has gone quiet leaves only its port's label: show what was there.
-    if (!view.device && portName(raw.title) && !own.name && !picture && saved.ports[raw.port]) {
-      before = saved.ports[raw.port];
-      view.device = devices.get(before.device);
-      if (view.device) { view.recognised = 'remembered'; view.name = before.name; view.was = before.key; }
-    }
     if (!view.device) {
       // A USB drive has a name of its own, and no model worth asking for.
       view.recognised = own.name || picture ? 'chosen' : /^usb/.test(raw.id) ? 'matched' : 'unknown';
@@ -87,7 +91,7 @@
 
   /*
    * saved: { inputs: { key: { device, name, asked } },
-   *          ports: { port: { device, name, key } }, pictures: { key: { src, w, h } } }
+   *          ports: { port: { title } }, pictures: { key: { src, w, h } } }
    */
   model.inputs = function (list, saved, devices) {
     var inputs = [], extras = [], tuner = null, hidden = [], perPort = {}, used = {}, i;
@@ -95,10 +99,11 @@
       var raw = list[i];
       if (raw.tuner) { if (!raw.hidden) tuner = { id: raw.id, name: raw.title }; continue; }
       if (isExtra(raw)) { if (!raw.hidden) extras.push({ id: raw.id, name: raw.title }); continue; }
+      raw = withName(raw, saved);
       var view = { id: raw.id, key: keyFor(raw, used), title: clean(raw.title), port: portLabel(raw), portNumber: raw.port || 0,
         empty: raw.unused === true, hidden: raw.hidden === true, shared: false };
       identify(view, raw, saved, devices);
-      view.picture = !view.empty && (saved.pictures[view.key] || saved.pictures[view.was]) || view.device.picture;
+      view.picture = !view.empty && saved.pictures[view.key] || view.device.picture;
       view.ask = view.recognised === 'unknown' && !(saved.inputs[view.key] || {}).asked;
       if (raw.port && !raw.unused) perPort[raw.port] = (perPort[raw.port] || 0) + 1;
       if (view.hidden) hidden.push(view); else inputs.push(view);
@@ -112,18 +117,17 @@
   };
 
   /*
-   * What to remember for each port, or null when that is already saved: the one
-   * device recognised on it, for when the TV forgets its name.
+   * What to remember for each port, or null when that is already saved: the
+   * name of the one device on it, for when the TV forgets it.
    */
   model.ports = function (all, saved) {
     var next = {}, changed = false, k, i, v;
     for (k in saved.ports) if (saved.ports.hasOwnProperty(k)) next[k] = saved.ports[k];
     for (i = 0; i < all.length; i++) {
       v = all[i];
-      if (!v.portNumber || v.shared || !v.device.id || portName(v.title) || v.recognised === 'remembered') continue;
-      k = next[v.portNumber];
-      if (k && k.device === v.device.id && k.name === v.name && k.key === v.key) continue;
-      next[v.portNumber] = { device: v.device.id, name: v.name, key: v.key };
+      if (!v.portNumber || v.shared || portName(v.title)) continue;
+      if (next[v.portNumber] && next[v.portNumber].title === v.title) continue;
+      next[v.portNumber] = { title: v.title };
       changed = true;
     }
     return changed ? next : null;

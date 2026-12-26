@@ -37,11 +37,8 @@
     s.apps = apps.apps;
     s.moreApps = apps.moreApps;
     s.hiddenApps = apps.hiddenApps;
-    // An input whose device has gone quiet is still the one opened under its name.
-    var now = {};
-    s.inputs.concat(s.hiddenInputs).forEach(function (i) { if (i.was) now[i.was] = i.key; });
-    s.last = now[known.last] || known.last;
-    s.history = known.history.map(function (h) { return { kind: h[0], key: now[h[1]] || h[1], at: h[2] }; });
+    s.last = known.last;
+    s.history = known.history.map(function (h) { return { kind: h[0], key: h[1], at: h[2] }; });
     s.settings = { layout: known.layout, clock24: known.clock24 };
     s.ready = true;
     var ports = saved && model.ports(list.inputs.concat(list.hidden), saved);
@@ -108,7 +105,7 @@
   tv.open = function (kind, item, cb) {
     var g = window.Glasshouse;
     function done(err) {
-      if (!err && (kind === 'input' || kind === 'app')) log(kind, kind === 'input' ? item.was || item.key : item.id);
+      if (!err && (kind === 'input' || kind === 'app')) log(kind, kind === 'input' ? item.key : item.id);
       cb(err || null);
     }
     if (kind === 'lghome') return g.lgHome(done);

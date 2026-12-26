@@ -6,10 +6,10 @@
 
   function say(text, ms) { Launcher.api.say(text, ms); }
   // For what is saved or changed: says so when it did not work.
-  function told(text) {
+  function told(text, ms) {
     return function (err) {
       if (err) say('That could not be saved. ' + err.message, 5000);
-      else if (text) say(text);
+      else if (text) say(text, ms);
     };
   }
 
@@ -65,7 +65,7 @@
     function hide(hidden) {
       Launcher.closePanel(panel);
       tv.setHidden('input', input, hidden, told(hidden ? input.name + ' is hidden. Settings can show it again.'
-        : input.name + ' is shown again' + (input.empty ? ', unless Glasshouse is set to hide unused inputs' : '')));
+        : input.name + ' is shown again' + (input.empty ? ', unless Glasshouse is set to hide unused inputs' : ''), input.empty ? 5000 : null));
     }
 
     // The layout behind moves the input as the arrows are pressed.

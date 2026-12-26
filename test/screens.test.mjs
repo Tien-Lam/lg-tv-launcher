@@ -179,18 +179,20 @@ test('showing an empty port does not promise what Glasshouse may refuse', { skip
   await t.close();
 });
 
-test('an input is still the last one opened after its device goes quiet', { skip }, async () => {
+test('an input whose device goes quiet can be opened, renamed and given its own picture back', { skip }, async () => {
   const t = await open('?tv=simple');
-  const last = () => t.page.evaluate(() => { const s = window.Launcher.tv.state; return s.inputs.findIndex((i) => i.key === s.last); });
-  await t.page.evaluate(() => window.Launcher.api.open(window.Launcher.tv.state.inputs[1]));
-  await t.settle();
+  const state = () => t.page.evaluate(() => { const s = window.Launcher.tv.state; return [s.inputs.findIndex((i) => i.key === s.last), s.inputs[1].name, window.Launcher.tv.hasPicture(s.inputs[1])]; });
+  await t.page.evaluate(() => window.Launcher.tv.setPicture(window.Launcher.tv.state.inputs[1], { src: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', w: 1, h: 1 }));
   await t.page.evaluate(() => window.FakeTV.plug(2, null));
   await t.settle();
-  assert.equal(await last(), 1);
-  await t.page.evaluate(() => window.Launcher.api.open(window.Launcher.tv.state.inputs[1]));
-  await t.settle();
+  await t.press('ArrowRight', 'Enter');
+  await t.hold();
+  await t.press('ArrowDown', 'ArrowDown', 'Enter');
+  await t.page.keyboard.type('Den');
+  await t.press('Enter');
+  assert.deepEqual(await state(), [1, 'Den', true]);
   await t.page.evaluate(() => window.FakeTV.plug(2, 'PlayStation 5'));
   await t.settle();
-  assert.equal(await last(), 1);
+  assert.deepEqual(await state(), [1, 'Den', true]);
   await t.close();
 });
