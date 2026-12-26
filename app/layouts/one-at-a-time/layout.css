@@ -1,0 +1,56 @@
+@font-face { font-family: 'Archivo'; font-weight: 500; src: url(fonts/archivo-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Archivo'; font-weight: 700; src: url(fonts/archivo-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Archivo Condensed'; font-weight: 800; src: url(fonts/archivo-condensed-latin-800-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Archivo Ext'; font-weight: 500; src: url(fonts/archivo-latin-ext-500-normal.woff2) format('woff2'); unicode-range: U+100-2BA, U+300-36F, U+1E00-1EFF; }
+@font-face { font-family: 'Archivo Ext'; font-weight: 700; src: url(fonts/archivo-latin-ext-700-normal.woff2) format('woff2'); unicode-range: U+100-2BA, U+300-36F, U+1E00-1EFF; }
+@font-face { font-family: 'Archivo Condensed Ext'; font-weight: 800; src: url(fonts/archivo-condensed-latin-ext-800-normal.woff2) format('woff2'); unicode-range: U+100-2BA, U+300-36F, U+1E00-1EFF; }
+
+.one-at-a-time { background: #38424f; font-family: 'Archivo', 'Archivo Ext', sans-serif; }
+.layout-one-at-a-time .toast { background: #fff; color: #111; font-family: 'Archivo', 'Archivo Ext', sans-serif; }
+.layout-one-at-a-time .options .card { background: #10161f; color: #fff; }
+.layout-one-at-a-time .options .row.focus { background: #fff; color: #111; }
+
+/* The scene. A new one fades in over the last, and its device slides into place. */
+.one-at-a-time .scenes, .one-at-a-time .scene { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; }
+.one-at-a-time .scene.moving { transition: opacity .26s ease-out; }
+.one-at-a-time .scene.moving .shot { transition: transform .26s ease-out; }
+.one-at-a-time .from-right, .one-at-a-time .from-left { opacity: 0; }
+.one-at-a-time .from-right .shot { transform: translateX(1.2rem); }
+.one-at-a-time .from-left .shot { transform: translateX(-1.2rem); }
+.one-at-a-time .mark { position: absolute; right: -.9rem; top: 0; height: 9.94rem; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; opacity: .28; }
+.one-at-a-time .shot { position: absolute; right: 1.2rem; top: 1.4rem; width: 9.4rem; height: 6.8rem; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+.one-at-a-time .stand { position: relative; }
+.one-at-a-time .shadow { position: absolute; left: 3%; right: 3%; bottom: -.34rem; height: .76rem; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)); }
+.one-at-a-time .picture { position: relative; }
+.one-at-a-time .picture.own { border-radius: .24rem; }
+.one-at-a-time .port { position: absolute; left: .96rem; top: .6rem; width: 13rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .36rem; line-height: .44rem; font-weight: 700; }
+.one-at-a-time .time { position: absolute; right: .96rem; top: .6rem; font-size: .38rem; line-height: .44rem; font-weight: 500; }
+.one-at-a-time .words { position: absolute; left: .92rem; top: 2.7rem; width: 8rem; }
+.one-at-a-time .name { font-family: 'Archivo Condensed', 'Archivo Condensed Ext', sans-serif; font-size: 1.24rem; line-height: 1; font-weight: 800; letter-spacing: -.01em; }
+.one-at-a-time .name span { white-space: nowrap; }
+.one-at-a-time .name.cut span { white-space: normal; }
+.one-at-a-time .name.cut { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; word-wrap: break-word; }
+.one-at-a-time .say { width: 6.6rem; margin: .28rem 0 0 .04rem; font-size: .34rem; line-height: .46rem; font-weight: 500; }
+.one-at-a-time .choose { display: inline-block; margin: .32rem 0 0 .04rem; padding: 0 .48rem; border-radius: .46rem; background: #fff; font-size: .36rem; line-height: .92rem; font-weight: 700; }
+.one-at-a-time.in-apps .choose { background: rgba(255, 255, 255, .55); }
+.one-at-a-time .none .say { width: 100%; margin: 4.4rem 0 0; font-size: .44rem; text-align: center; }
+
+/* The bottom row: inputs on the left, which slide when there are many, and apps on the right. */
+.one-at-a-time .strip { position: absolute; left: .96rem; bottom: .56rem; height: .92rem; overflow: hidden; }
+.one-at-a-time .more-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 .8rem); }
+.one-at-a-time .more-right { -webkit-mask-image: linear-gradient(to left, transparent, #000 .8rem); }
+.one-at-a-time .more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 .8rem, #000 calc(100% - .8rem), transparent); }
+.one-at-a-time .pills { position: absolute; left: 0; top: 0; white-space: nowrap; display: -webkit-flex; display: flex; transition: transform .2s; }
+.one-at-a-time .pill { -webkit-flex: none; flex: none; min-width: 1.04rem; height: .92rem; margin-right: .14rem; border-radius: .46rem; background: rgba(0, 0, 0, .34); display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+.one-at-a-time .pill:last-child { margin-right: 0; }
+.one-at-a-time .pill.on { min-width: 1.84rem; background: #fff; }
+.one-at-a-time .pill.on .logo { transform: scale(1.2); }
+.one-at-a-time .pill .text { max-width: 2.9rem; padding: 0 .26rem; overflow: hidden; text-overflow: ellipsis; font-size: .28rem; line-height: .4rem; font-weight: 700; }
+.one-at-a-time.in-apps .pill.on { background: rgba(255, 255, 255, .55); }
+.one-at-a-time .apps { position: absolute; right: .96rem; bottom: .64rem; display: -webkit-flex; display: flex; }
+.one-at-a-time .app { -webkit-flex: none; flex: none; width: .76rem; height: .76rem; margin-left: .14rem; border-radius: .16rem; background: rgba(0, 0, 0, .34); display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+.one-at-a-time .app:first-child { margin-left: 0; }
+.one-at-a-time .app .app-icon { border-radius: .16rem; }
+.one-at-a-time .app.focus { box-shadow: 0 0 0 .04rem rgba(0, 0, 0, .5), 0 0 0 .1rem #fff; }
+.one-at-a-time .caption { position: absolute; bottom: 1.58rem; width: 3rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; font-size: .28rem; line-height: .38rem; font-weight: 700; opacity: 0; }
+.one-at-a-time.in-apps .caption { opacity: 1; }
