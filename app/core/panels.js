@@ -64,10 +64,10 @@
 
     function hide(hidden) {
       Launcher.closePanel(panel);
-      tv.setHidden('input', input, hidden, function (err) {
+      tv.setHidden('input', input, hidden, function (err, fresh) {
         var now = again(input);
         // The dashboard can hide every input, or every empty one, which showing one does not undo.
-        if (!err && !hidden && now && now.hidden) return say(input.name + ' stays hidden: see Inputs on the Glasshouse dashboard’s Home tab', 5000);
+        if (fresh && !hidden && now && now.hidden) return say(input.name + ' stays hidden, because the Glasshouse dashboard hides it', 5000);
         told(hidden ? input.name + ' is hidden. Settings can show it again.' : input.name + ' is shown again')(err);
       });
     }
@@ -237,7 +237,7 @@
 
   // ---- All apps
   function apps() {
-    var root = screen('all-apps'), panel = { el: root }, first = true;
+    var root = screen('all-apps'), panel = { el: root }, first = true, live = false;
     var grid = ui.grid(box(root, 96, 56, 1728, 1080 - 56 - EDGE * 2), 1080 - 56);
 
     function inputCell(input) {
@@ -278,11 +278,15 @@
       s.extras.forEach(function (x) { pills.push(pill(x.name, function () { api.openExtra(x); })); });
       add(pills, { cols: 6, width: 268, height: 88, gap: 20, gapX: 24, cell: function (p) { return p; } });
       rows[rows.length - 1].height += 40;
+      // Live TV coming or going moves the others in its row: focus moves with them.
+      var moved = !first && grid.last() ? Number(s.liveTv) - Number(live) : 0;
+      live = s.liveTv;
       grid.set(rows, function (page) {
         heads.forEach(function (h) { ui.place(el('h2', '', h[0], page), { left: EDGE, top: h[1] }); });
         ui.place(api.clock(el('div', 'time', null, page)), { left: 1448, top: heads[0][1] + 6, width: 300 });
       }, !first);
       if (first && rows[start]) grid.to(start, 0);
+      if (moved) grid.to(rows.length - 1, Math.max(0, grid.col() + moved));
       first = false;
     };
     panel.key = grid.key;

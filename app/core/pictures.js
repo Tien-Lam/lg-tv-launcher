@@ -94,6 +94,15 @@
           remove.setAttribute('aria-label', 'Remove your picture for ' + input.name);
           remove.onclick = function () { tv.setPicture(input, null, saved('Removed your picture for ' + input.name + '.')); };
         });
+        // They still take up room.
+        tv.sparePictures().forEach(function (key) {
+          var item = el('div', 'picture-item', null, list), words = el('div', 'words', null, item), name = key.split('|')[1] || key;
+          el('strong', '', name, words);
+          el('span', '', 'Not plugged in now', words);
+          var remove = el('button', '', 'Remove', item);
+          remove.setAttribute('aria-label', 'Remove your picture for ' + name);
+          remove.onclick = function () { tv.setPicture({ key: key }, null, saved('Removed your picture for ' + name + '.')); };
+        });
       });
     }
   };

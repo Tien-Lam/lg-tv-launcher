@@ -19,7 +19,7 @@
 
     var state = null, tiles = [], apps = [], items = [], cols = 3, rowStep = 0;
     // Where focus is: zone is 'inputs', 'apps' or 'menu'. An input is followed by its key.
-    var zone = 'inputs', key = null, input = 0, app = 0, item = 0;
+    var zone = 'inputs', key = null, input = 0, app = 0, item = 0, live = false;
 
     function count() { return state.inputs.length; }
 
@@ -108,6 +108,9 @@
 
       ui.clear(itemsBox);
       items = [];
+      // Live TV coming or going moves the others: focus moves with them.
+      if (zone === 'menu' && !first && state.liveTv !== live) item = Math.max(0, item + (live ? -1 : 1));
+      live = state.liveTv;
       if (state.liveTv) drawItem('tv', 'Live TV', api.openLiveTv);
       drawItem('apps', 'Apps', api.showApps);
       drawItem('home', 'LG Home', api.lgHome);

@@ -92,6 +92,8 @@
       active: function (now) { active = now; show(); },
       empty: function () { return !rows.length; },
       row: function () { return r; },
+      col: function () { return c; },
+      last: function () { return r === rows.length - 1; },
       key: function (name) {
         var x = cell();
         if (!x) return on.leave ? !!on.leave(name) : false;

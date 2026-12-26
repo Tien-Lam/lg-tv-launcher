@@ -6,13 +6,14 @@
   var Launcher = window.Launcher;
   var model = Launcher.model;
   var RETRY_MS = 2000;
-  var CHANNELS_MS = 1500; // How long the inputs wait for the list of channels
+  var CHANNELS_MS = 1000; // How long the first screen waits for the list of channels
   var HISTORY = 300;
   // Glasshouse keeps 256 KB. Pictures leave the rest for names, devices and history.
   var PICTURES = 240000;
 
   var changed = function () {};
-  var catalogue = null, channels = [], saved = null, reading = 0, retry = null, late = null, waiting = [];
+  var catalogue = null, channels = null, saved = null, reading = 0, retry = null, late = null, waiting = [];
+  var saving = 0, outdated = false; // Saves on their way, and whether to read the store again after them
 
   var tv = Launcher.tv = {
     // What layouts draw; docs/LAYOUTS.md describes it.
@@ -36,7 +37,8 @@
     s.history = known.history.map(function (h) { return { kind: h[0], key: h[1], at: h[2] }; });
     s.settings = { layout: known.layout, clock24: known.clock24 };
     s.ready = true;
-    var ports = saved && model.ports(list.inputs.concat(list.hidden), saved);
+    // Not from a choice that may yet be refused.
+    var ports = saved && !saving && model.ports(list.inputs.concat(list.hidden), saved);
     if (ports) keep('ports', ports);
     changed(s);
   }
@@ -47,16 +49,29 @@
     if (!window.Glasshouse.storage) return cb(new Error('This version of Glasshouse cannot save choices'));
     if (!saved) return cb(new Error('Saved choices are not loaded yet'));
     if (key.indexOf('picture:') === 0) saved.pictures[key.slice(8)] = value; else saved[key] = value;
-    window.Glasshouse.storage.set(key, value, cb);
+    saving++;
+    window.Glasshouse.storage.set(key, value, function (err) {
+      saving--;
+      cb(err);
+      if (outdated && !saving) reread();
+    });
   }
 
-  // Saves something the owner chose and shows it at once. If it is refused, what is really saved comes back.
+  /*
+   * Saves something the owner chose and shows it at once. If it is refused, what
+   * was saved last comes back, unless something newer is on its way.
+   */
+  var choices = {};
   function choose(key, value, cb) {
     var picture = key.indexOf('picture:') === 0, within = saved && (picture ? saved.pictures : saved);
-    var name = picture ? key.slice(8) : key, before = within && within[name];
+    var name = picture ? key.slice(8) : key, c = choices[key] = choices[key] || { waiting: 0, newest: 0 };
+    if (within && !c.waiting) c.saved = within[name];
+    var mine = ++c.newest;
+    c.waiting++;
     keep(key, value, function (err) {
-      // Unless it has been changed again since.
-      if (err && within && within[name] === value) { within[name] = before; build(); }
+      c.waiting--;
+      if (!err) c.saved = value;
+      else if (within && mine === c.newest) { within[name] = c.saved; build(); }
       if (cb) cb(err);
     });
     build();
@@ -65,12 +80,20 @@
   function readStore(cb) {
     if (saved || !window.Glasshouse.storage) return cb(null);
     window.Glasshouse.storage.all(function (err, values) {
-      if (!err) saved = model.saved(values);
+      // A slow answer must not replace what has been chosen since a quicker one.
+      if (!err && !saved) saved = model.saved(values);
       cb(err);
     });
   }
 
-  // Reads everything again, then calls cb. Glasshouse may still be starting, so it is asked until it answers.
+  function reread() { outdated = false; saved = null; tv.refresh(); }
+
+  function settle(fresh) { waiting.splice(0).forEach(function (fn) { fn(fresh); }); }
+
+  /*
+   * Reads everything again, then calls cb(true), or cb(false) when it could not.
+   * Glasshouse may still be starting, so it is asked until it answers.
+   */
   tv.refresh = function (cb) {
     var mine = ++reading;
     if (cb) waiting.push(cb);
@@ -81,20 +104,23 @@
         if (mine !== reading) return;
         var usable = !err && model.catalogue(c);
         if (storeErr || !usable) retry = setTimeout(function () { tv.refresh(); }, RETRY_MS);
-        if (!usable) return;
+        if (!usable) return settle(false);
         // The catalogue and what is drawn from it change together: moving an input compares them.
         function show() {
           if (mine !== reading) return;
           clearTimeout(late);
+          channels = channels || [];
           catalogue = usable;
           build();
-          waiting.splice(0).forEach(function (fn) { fn(); });
+          settle(true);
         }
-        late = setTimeout(show, CHANNELS_MS);
+        // Only the first time is there no list of channels yet to go by.
+        if (channels) show(); else late = setTimeout(show, CHANNELS_MS);
         window.Glasshouse.channels(function (chErr, list) {
           if (mine !== reading) return;
-          if (!chErr) channels = Array.isArray(list) ? list : [];
-          show();
+          var before = channels && channels.length > 0;
+          channels = !chErr && Array.isArray(list) ? list : channels || [];
+          if (before !== channels.length > 0) show();
         });
       });
     });
@@ -104,7 +130,7 @@
     changed = fn;
     window.Glasshouse.onChanged(function () { tv.refresh(); });
     if (window.Glasshouse.storage && window.Glasshouse.storage.onChange) {
-      window.Glasshouse.storage.onChange(function () { saved = null; tv.refresh(); });
+      window.Glasshouse.storage.onChange(function () { if (saving) outdated = true; else reread(); });
     }
     tv.refresh();
   };
@@ -131,6 +157,11 @@
 
   // What is saved for one input: { device, name, asked }, any of them missing.
   tv.choice = function (input) { return saved && saved.inputs[input.key] || {}; };
+  // The keys of pictures for inputs the TV no longer lists.
+  tv.sparePictures = function () {
+    var s = tv.state, all = s.inputs.concat(s.hiddenInputs);
+    return Object.keys(saved ? saved.pictures : {}).filter(function (k) { return saved.pictures[k] && model.indexOf(all, k) < 0; });
+  };
   tv.hasPicture = function (input) { return !!(saved && saved.pictures[input.key]); };
 
   // Changes what is saved for one input: any of { device, name, asked }, with null to clear one.
@@ -158,11 +189,11 @@
   tv.setSetting = function (key, value, cb) { choose(key, value, cb); };
 
   // Hidden inputs and apps, and their order, are Glasshouse's own and shared with its dashboard.
-  // cb follows once the screen shows the change.
+  // cb(null, fresh) follows once the screen shows the change, or with fresh false when it could not be read.
   function shared(call, args, cb) {
     var g = window.Glasshouse;
     if (!g[call]) return cb(new Error('This needs a newer version of Glasshouse'));
-    g[call].apply(g, args.concat([function (err) { if (err) cb(err); else tv.refresh(function () { cb(null); }); }]));
+    g[call].apply(g, args.concat([function (err) { if (err) cb(err); else tv.refresh(function (fresh) { cb(null, fresh); }); }]));
   }
   tv.setHidden = function (kind, item, hidden, cb) { shared('setHidden', [kind, item.id, hidden], cb); };
 

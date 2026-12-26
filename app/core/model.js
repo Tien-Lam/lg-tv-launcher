@@ -15,7 +15,7 @@
   function clean(s) { return String(s || '').replace(/\s+/g, ' ').replace(/^ | $/g, ''); }
 
   function object(v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
-  function text(v) { return typeof v === 'string' && v ? v : null; }
+  function text(v) { return typeof v === 'string' && /\S/.test(v) ? v : null; }
 
   /*
    * Everything kept with Glasshouse.storage, in the shape the rest expects.

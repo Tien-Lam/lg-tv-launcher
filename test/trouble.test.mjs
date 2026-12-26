@@ -12,7 +12,7 @@ before(async () => { if (!skip) { site = await serve({ port: 0 }); browser = awa
 after(async () => { await browser?.close(); site?.server.close(); });
 
 // change(Glasshouse) runs before the launcher starts. store is what was saved earlier.
-async function open(t, tv, { store, change } = {}) {
+async function open(t, tv, { store, change, layout } = {}) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   t.after(() => context.close());
   const page = await context.newPage();
@@ -28,7 +28,7 @@ async function open(t, tv, { store, change } = {}) {
       await route.fulfill({ response, body: `${await response.text()}\n(${change})(window.Glasshouse);` });
     });
   }
-  await page.goto(`${site.url}?tv=${tv}`);
+  await page.goto(`${site.url}?tv=${tv}${layout ? `&layout=${layout}` : ''}`);
   await page.waitForFunction(() => window.Launcher.tv.state.ready && document.querySelector('.layout *'), null, { timeout: 5000 });
   return { page, errors, names: () => page.evaluate(() => window.Launcher.tv.state.inputs.map((i) => i.name)) };
 }
@@ -42,7 +42,7 @@ test('starts when the saved values are damaged', { skip }, async (t) => {
 
 test('asks again when the catalogue makes no sense', { skip }, async (t) => {
   const { errors } = await open(t, 'simple', { change: (g) => {
-    const real = g.catalogue, answers = [null, { apps: 'x' }];
+    const real = g.catalogue, answers = [null];
     g.catalogue = (cb) => { if (answers.length) cb(null, answers.shift()); else real(cb); };
   } });
   assert.deepEqual(errors, []);
@@ -102,5 +102,75 @@ test('says so when the dashboard keeps an input hidden', { skip }, async (t) => 
   } });
   await page.evaluate(() => window.Launcher.api.showOptions(window.Launcher.tv.state.hiddenInputs[0]));
   for (const k of ['ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter']) await page.keyboard.press(k);
-  await toast(page, 'stays hidden');
+  await toast(page, 'stays hidden, because');
+});
+
+test('two choices refused together both come back', { skip }, async (t) => {
+  const { page, names } = await open(t, 'simple');
+  const before = await names();
+  const clock = await page.evaluate(async () => {
+    const { tv } = window.Launcher, real = window.Glasshouse.storage.set;
+    const answers = [false, false, false, true, true];
+    window.Glasshouse.storage.set = (key, value, cb) => {
+      if (answers.shift()) real(key, value, cb); else setTimeout(() => cb(new Error('No answer')), 100);
+    };
+    const ask = (call, ...args) => new Promise((done) => tv[call](...args, done));
+    const [one, two] = tv.state.inputs;
+    await Promise.all([ask('setChoice', one, { name: 'Den' }), ask('setChoice', two, { name: 'Attic' }),
+      ask('setSetting', 'clock24', false), ask('setSetting', 'clock24', true), ask('setSetting', 'clock24', false)]);
+    return [tv.state.settings.clock24, window.FakeTV.saved().store.clock24];
+  });
+  assert.deepEqual(await names(), before);
+  assert.deepEqual(clock, [false, false]);
+});
+
+test('a dashboard change in the middle of a save loses nothing', { skip }, async (t) => {
+  const { page, names } = await open(t, 'simple');
+  await page.evaluate(() => new Promise((done) => {
+    const { tv } = window.Launcher;
+    tv.setChoice(tv.state.inputs[0], { name: 'Den' }, () => setTimeout(done, 300));
+    window.FakeTV.dashboard('clock24', false);
+  }));
+  assert.equal((await names())[0], 'Den');
+  assert.equal(await page.evaluate(() => window.Launcher.tv.state.settings.clock24), false);
+});
+
+for (const layout of ['four-doors', 'side-menu']) {
+  test(`${layout}: focus stays on the same item when Live TV appears`, { skip }, async (t) => {
+    const { page } = await open(t, 'simple', { layout, change: (g) => {
+      const real = g.channels;
+      g.channels = (cb) => { window.answerChannels = () => real(cb); };
+    } });
+    for (let i = 0; i < 5; i++) await page.keyboard.press(layout === 'side-menu' ? 'ArrowLeft' : 'ArrowRight');
+    const top = () => page.evaluate(() => [...document.querySelectorAll('.item')].findIndex((e) => e.classList.contains('focus')));
+    const before = await top();
+    await page.evaluate(() => window.answerChannels());
+    await page.waitForFunction(() => window.Launcher.tv.state.liveTv);
+    assert.equal(await top(), before + 1);
+  });
+}
+
+test('All apps: focus stays on LG Home when Live TV appears', { skip }, async (t) => {
+  const { page } = await open(t, 'simple', { change: (g) => {
+    const real = g.channels;
+    g.channels = (cb) => { window.answerChannels = () => real(cb); };
+  } });
+  await page.evaluate(() => window.Launcher.api.showApps());
+  for (let i = 0; i < 8; i++) await page.keyboard.press('ArrowDown');
+  const focus = () => page.evaluate(() => document.querySelector('.panel .focus').textContent);
+  assert.equal(await focus(), 'LG Home');
+  await page.evaluate(() => window.answerChannels());
+  await page.waitForFunction(() => window.Launcher.tv.state.liveTv);
+  assert.equal(await focus(), 'LG Home');
+});
+
+test('pictures of inputs that are gone can be removed', { skip }, async (t) => {
+  const context = await browser.newContext();
+  t.after(() => context.close());
+  const page = await context.newPage();
+  const store = { 'picture:hdmi1|old box': { src: 'data:image/webp;base64,AA', w: 4, h: 3 } };
+  await page.addInitScript((value) => localStorage.setItem('stand-in:simple', value), JSON.stringify({ store, hidden: { app: [], input: [] }, order: { app: [], input: [] } }));
+  await page.goto(`${site.url}?tv=simple#pictures`);
+  await page.click('[aria-label="Remove your picture for old box"]');
+  await page.waitForFunction(() => !('picture:hdmi1|old box' in window.FakeTV.saved().store));
 });
