@@ -90,7 +90,7 @@ Treat the state as read-only.
 
 `Launcher.model.indexOf(inputs, key)` finds an input by its key.
 
-The options menu can be coloured to match: style `.layout-<id> .options .card` and `.options .row.focus`, as Side menu does. The full screens look the same in every layout.
+The options menu can be coloured to match: style `.layout-<id> .options .card` and `.options .row.focus`, as Side menu does. While an input is being moved it is a bar along the top; if that covers your inputs, place it elsewhere with `.options.moving .card`. The full screens look the same in every layout.
 
 ## Drawing
 

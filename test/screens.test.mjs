@@ -147,3 +147,25 @@ test('a mouse or Magic Remote works too', { skip }, async () => {
   assert.equal(await t.panels(), 1);
   await t.close();
 });
+
+test('a screen left on is darkened until the remote is used', { skip }, async () => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  const page = await context.newPage();
+  await page.clock.install();
+  await page.goto(site.url + '?tv=simple');
+  await page.waitForFunction(() => window.Launcher.tv.state.ready);
+  const dimmed = () => page.evaluate(() => document.querySelector('.dim').classList.contains('on'));
+  await page.clock.runFor(4 * 60000);
+  await page.keyboard.press('ArrowRight');
+  await page.clock.runFor(4 * 60000);
+  assert.equal(await dimmed(), false);
+  await page.clock.runFor(2 * 60000);
+  assert.equal(await dimmed(), true);
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await dimmed(), false);
+  // Behind an app there is nothing to darken, and coming back shows it bright.
+  await page.evaluate(() => window.FakeTV.cover(true));
+  await page.clock.runFor(10 * 60000);
+  assert.equal(await dimmed(), false);
+  await context.close();
+});

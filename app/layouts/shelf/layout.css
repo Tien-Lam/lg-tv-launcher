@@ -39,3 +39,8 @@
 .shelf .tag { position: absolute; height: .42rem; padding: 0 .1rem; border-radius: .21rem; -webkit-transform: translateX(-50%); transform: translateX(-50%); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; font-size: .27rem; line-height: .42rem; font-weight: 600; color: #1c1008; }
 .shelf .tag.focus { z-index: 1; padding: 0 .18rem; background: #fff6df; color: #2a1a0c; }
 .shelf .none { position: absolute; left: 0; top: 7.9rem; width: 100%; text-align: center; font-size: .4rem; line-height: .5rem; font-weight: 600; color: #fff6df; }
+
+.layout-shelf .options .card { background: #23362f; font-family: 'Bricolage Grotesque', 'Bricolage Grotesque Ext', sans-serif; }
+.layout-shelf .options.moving .card { background: #fff6df; color: #2a1a0c; }
+.layout-shelf .options .row.focus { background: #fff6df; color: #2a1a0c; }
+.layout-shelf .options .field:focus { border-color: #dc9c36; }

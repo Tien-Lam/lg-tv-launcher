@@ -71,6 +71,7 @@
     function move() {
       ui.clear(body);
       body.style.height = 'auto';
+      ui.toggle(root, 'moving', true);
       el('div', 'text', 'Press left or right to move it. Press OK when it is in place.', body);
       var busy = false;
       mode = { key: function (name) {

@@ -36,6 +36,15 @@
     if (!covered) clockTimer = setTimeout(tick, 60000 - now.getTime() % 60000 + 50);
   }
 
+  // ---- Darkens the screen when nobody has touched the remote for a while
+  var DIM_MS = 5 * 60000;
+  var dim = ui.el('div', 'dim'), dimTimer = null;
+  function wake() {
+    ui.toggle(dim, 'on', false);
+    clearTimeout(dimTimer);
+    if (!covered) dimTimer = setTimeout(function () { ui.toggle(dim, 'on', true); }, DIM_MS);
+  }
+
   // ---- What layouts and panels can do
   function opening(kind, item, name) {
     say((kind === 'input' ? 'Switching to ' : 'Opening ') + name);
@@ -163,6 +172,7 @@
 
   // ---- Events
   function key(name) {
+    wake();
     var top = panels[panels.length - 1];
     if (!top) return call('key', name);
     if (top.key && top.key(name)) return;
@@ -170,6 +180,7 @@
   }
 
   function home() {
+    wake();
     Launcher.closePanel(panels[0]);
     call('home');
   }
@@ -187,6 +198,7 @@
     ui.toggle(document.documentElement, 'covered', now);
     call('covered', now);
     Launcher.remote.reset();
+    wake();
     if (now) { clearTimeout(clockTimer); say(''); } else { tick(); tv.refresh(); }
   }
 
@@ -195,6 +207,9 @@
   window.addEventListener('resize', resize);
   resize();
   stage.appendChild(toast);
+  stage.appendChild(dim);
+  ['keydown', 'mousemove', 'mousedown', 'touchstart'].forEach(function (name) { document.addEventListener(name, wake, true); });
+  wake();
   if (!window.Glasshouse) {
     return say('Open this page through Glasshouse, or run the stand-in with: npm start', 0);
   }
