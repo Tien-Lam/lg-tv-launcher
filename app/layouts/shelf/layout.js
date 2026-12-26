@@ -24,12 +24,15 @@
 
   function sum(list) { return list.reduce(function (n, thing) { return n + thing.slot; }, 0); }
 
-  // A thing's size in design pixels. The longest sides are matched, as a picture
-  // seen from an angle shows more than the front that size measures.
+  // A thing's size in design pixels. Only the longest sides are matched, as a
+  // picture seen from an angle shows more than the front that size measures.
   function measure(input) {
     var p = input.picture, size = input.device.size;
     var cm = input.empty ? EMPTY : size ? Math.max(size.w, size.h) : TYPICAL[input.device.category] || UNKNOWN;
-    var r = Math.max(cm, SMALLEST) * CM / Math.max(p.w, p.h);
+    var longest = Math.max(p.w, p.h);
+    // A tall device beside its controller is still as high as it is tall.
+    if (size && !input.empty && size.h > size.w && p.w < p.h * 1.5) longest = p.h;
+    var r = Math.max(cm, SMALLEST) * CM / longest;
     return ui.fit(p, Math.min(p.w * r, 620), Math.min(p.h * r, SHELVES[0].h));
   }
 
