@@ -1,0 +1,44 @@
+@font-face { font-family: 'Gabarito'; font-weight: 500; src: url(fonts/gabarito-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Gabarito'; font-weight: 700; src: url(fonts/gabarito-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Gabarito'; font-weight: 800; src: url(fonts/gabarito-latin-800-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Gabarito Ext'; font-weight: 500; src: url(fonts/gabarito-latin-ext-500-normal.woff2) format('woff2'); unicode-range: U+100-2BA, U+300-36F, U+1E00-1EFF; }
+@font-face { font-family: 'Gabarito Ext'; font-weight: 700; src: url(fonts/gabarito-latin-ext-700-normal.woff2) format('woff2'); unicode-range: U+100-2BA, U+300-36F, U+1E00-1EFF; }
+@font-face { font-family: 'Gabarito Ext'; font-weight: 800; src: url(fonts/gabarito-latin-ext-800-normal.woff2) format('woff2'); unicode-range: U+100-2BA, U+300-36F, U+1E00-1EFF; }
+
+.right-now { background: #1d1440; font-family: 'Gabarito', 'Gabarito Ext', sans-serif; }
+.layout-right-now .toast { background: #fff; color: #161226; font-family: 'Gabarito', 'Gabarito Ext', sans-serif; }
+
+/* The sky follows the time of day, with a light behind the picture. */
+.right-now.morning { background: radial-gradient(5.6rem 4.6rem at 14rem 4.3rem, rgba(240, 232, 200, .8), rgba(240, 232, 200, 0)), linear-gradient(#16516f, #3c8aa6 58%, #d9b070); }
+.right-now.afternoon { background: radial-gradient(5.6rem 4.6rem at 14rem 4.3rem, rgba(225, 238, 250, .8), rgba(225, 238, 250, 0)), linear-gradient(#1c4a80, #3a7fb0 60%, #8fc0c4); }
+.right-now.evening { background: radial-gradient(5.6rem 4.6rem at 14rem 4.3rem, rgba(200, 240, 225, .75), rgba(200, 240, 225, 0)), linear-gradient(#15323f, #1f6f78 60%, #6fb6a0); }
+.right-now.night { background: radial-gradient(5.6rem 4.6rem at 14rem 4.3rem, rgba(244, 160, 150, .75), rgba(244, 160, 150, 0)), linear-gradient(#1d1440, #5c2a6e 58%, #e2725b); }
+
+.right-now .clock { position: absolute; left: .96rem; top: .64rem; font-size: .38rem; line-height: .46rem; font-weight: 500; white-space: pre; }
+
+.right-now .hero { position: absolute; left: 10rem; top: 1.5rem; width: 8.24rem; height: 5.9rem; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+.right-now .stand { position: relative; }
+.right-now .stand .picture { position: relative; }
+.right-now .shadow { position: absolute; left: 3%; right: 3%; bottom: -.34rem; height: .76rem; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)); }
+.right-now .words { position: absolute; left: .96rem; top: 1.96rem; width: 9rem; }
+.right-now .line { margin-bottom: .3rem; font-size: .6rem; line-height: .63rem; font-weight: 500; }
+.right-now .words .logo { margin-bottom: .24rem; }
+.right-now .name { font-size: 1.28rem; line-height: .92; font-weight: 800; letter-spacing: -.025em; padding-bottom: .12em; word-wrap: break-word; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.right-now .name.small { margin-top: .6rem; font-size: .9rem; }
+.right-now .why { margin-top: .14rem; font-size: .34rem; line-height: .44rem; font-weight: 500; }
+
+/* The row runs to the edges of the screen, so more tiles than fit can be seen to go on. */
+.right-now .strip { position: absolute; left: 0; bottom: 0; width: 19.2rem; height: 2.96rem; overflow: hidden; }
+.right-now .row { position: absolute; left: 0; top: .32rem; transition: transform .2s; }
+.right-now .tile { position: absolute; top: 0; width: 2.3057rem; height: 2.12rem; padding: .2rem .08rem 0; border-radius: .3rem; background: rgba(255, 255, 255, .5); color: #161226; transition: transform .2s, background-color .2s; }
+.right-now .tile .shot { height: 1.16rem; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+.right-now .tile .label { margin-top: .22rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; font-size: .27rem; line-height: .34rem; font-weight: 700; }
+.right-now .tile.empty .shot { opacity: .6; }
+.right-now .tile.focus { background: #fff; -webkit-transform: translateY(-.16rem); transform: translateY(-.16rem); }
+.right-now.in-corner .tile.focus { background: rgba(255, 255, 255, .5); box-shadow: 0 0 0 .06rem rgba(255, 255, 255, .6); -webkit-transform: none; transform: none; }
+
+.right-now .corner { position: absolute; right: .96rem; top: .48rem; display: -webkit-flex; display: flex; }
+.right-now .button { position: relative; width: .76rem; height: .76rem; margin-left: .16rem; border-radius: .167rem; background: rgba(255, 255, 255, .18); display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+.right-now .button.focus { box-shadow: 0 0 0 .06rem #fff; }
+.right-now .button .title { position: absolute; left: 50%; top: .92rem; -webkit-transform: translateX(-50%); transform: translateX(-50%); white-space: nowrap; font-size: .28rem; line-height: .34rem; font-weight: 700; opacity: 0; }
+.right-now .button.focus .title { opacity: 1; }
