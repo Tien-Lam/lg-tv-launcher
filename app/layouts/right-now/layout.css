@@ -34,6 +34,7 @@
 .right-now .tile .shot { height: 1.16rem; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
 .right-now .tile .label { margin-top: .22rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; font-size: .27rem; line-height: .34rem; font-weight: 700; }
 .right-now .tile.empty .shot { opacity: .6; }
+.right-now .tile.empty.focus .shot { opacity: 1; }
 .right-now .tile.focus { background: #fff; -webkit-transform: translateY(-.16rem); transform: translateY(-.16rem); }
 .right-now.in-corner .tile.focus { background: rgba(255, 255, 255, .5); box-shadow: 0 0 0 .06rem rgba(255, 255, 255, .6); -webkit-transform: none; transform: none; }
 

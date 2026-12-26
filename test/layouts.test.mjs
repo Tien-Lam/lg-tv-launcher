@@ -98,6 +98,57 @@ for (const id of layouts) {
   });
 }
 
+// Where each layout shows its inputs, from left to right and top to bottom.
+const SHOWN = {
+  shelf: () => [...document.querySelectorAll('.tag')].map((e) => [e.offsetTop * 10000 + e.offsetLeft, e.textContent]).sort((a, b) => a[0] - b[0]).map((x) => x[1]),
+  'one-at-a-time': () => [...document.querySelectorAll('.pill')].map((e) => (e.classList.contains('on') ? 'on' : '')),
+  'four-doors': () => [...document.querySelectorAll('.shut .port')].map((e) => e.textContent),
+  'right-now': () => [...document.querySelectorAll('.label')].map((e) => e.textContent),
+  'side-menu': () => [...document.querySelectorAll('.tile .name')].map((e) => e.textContent)
+};
+for (const id of layouts) {
+  test(`${id}: every press shows while an input is moved`, { skip }, async () => {
+    const { page, errors, close } = await open(`?layout=${id}&tv=simple`);
+    // The first and last, with two devices on one port between them.
+    await page.evaluate(() => window.FakeTV.set({ inputs: [[1, 'Apple TV'], [2, 'PlayStation 5'], [2, 'Xbox'], [3, 'Switch 2'], [4, 'Roku']]
+      .map(([port, title]) => ({ id: `hdmi${port}:${title}`, title, port })) }));
+    await page.waitForFunction(() => window.Launcher.tv.state.inputs.length === 5);
+    await page.evaluate(() => { const { api, tv } = window.Launcher; api.showOptions(tv.state.inputs[0]); });
+    for (const k of ['ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter']) await page.keyboard.press(k);
+    await settle(page);
+    let before = await page.evaluate(SHOWN[id]);
+    for (const k of ['ArrowRight', 'ArrowRight']) {
+      await page.keyboard.press(k);
+      await settle(page);
+      const now = await page.evaluate(SHOWN[id]);
+      assert.notDeepEqual(now, before, k);
+      before = now;
+    }
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('.options').count(), 0);
+    assert.deepEqual(errors, []);
+    await close();
+  });
+}
+
+test('a name too long for its place loses the maker, or gets smaller type', { skip }, async () => {
+  const inputs = [[1, 'DP-UB9000'], [2, 'Living room receiver under the television'], [3, 'SHIELD'], [4, 'Roku']].map(([port, title]) => ({ id: `hdmi${port}:x`, title, port }));
+  const right = await open('?layout=right-now&tv=simple');
+  await right.page.evaluate((list) => window.FakeTV.set({ inputs: list }), inputs);
+  await right.page.waitForFunction(() => [...document.querySelectorAll('.label')].some((e) => e.textContent === 'DP-UB9000'));
+  await right.close();
+  const doors = await open('?layout=four-doors&tv=simple');
+  await doors.page.evaluate((list) => window.FakeTV.set({ inputs: list }), inputs);
+  await doors.page.waitForFunction(() => window.Launcher.tv.state.inputs[1].port === 'HDMI 2' && /Living/.test(window.Launcher.tv.state.inputs[1].name));
+  await settle(doors.page);
+  for (const k of ['ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowRight']) await doors.page.keyboard.press(k);
+  await settle(doors.page);
+  const [text, cut] = await doors.page.evaluate(() => { const e = document.querySelector('.words .name'); return [e.textContent, e.scrollHeight > e.clientHeight + 2]; });
+  assert.equal(text, inputs[1].title);
+  assert.equal(cut, false);
+  await doors.close();
+});
+
 test('waits for Glasshouse to start', { skip }, async () => {
   const context = await browser.newContext();
   const page = await context.newPage();

@@ -95,7 +95,7 @@
       input = Math.max(0, Math.min(count() - 1, input));
 
       var n = count(), lines;
-      cols = n <= 2 ? 2 : n === 4 ? 2 : 3;
+      cols = n < 2 ? 1 : n === 2 || n === 4 ? 2 : 3;
       lines = Math.max(1, Math.ceil(n / cols));
       var h = lines === 1 ? HEIGHT : (HEIGHT - GAP) / 2, w = (WIDTH - GAP * (cols - 1)) / cols;
       rowStep = h + GAP;
@@ -114,6 +114,8 @@
       drawItem('settings', 'Settings', api.showSettings);
 
       if (zone === 'inputs') toInput(input); else if (zone === 'apps' && apps.length) toApp(app); else toMenu(item);
+      // Last, as it measures: a tile measured before it is in focus would fade in again.
+      tiles.forEach(function (tile, j) { ui.shorten(tile.querySelector('.name'), state.inputs[j]); });
     }
 
     function inputsKey(name) {

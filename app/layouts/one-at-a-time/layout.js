@@ -108,11 +108,7 @@
       el('div', 'port', unknown || item.live ? item.port : item.label, box);
       var words = el('div', 'words', null, box);
       var name = el('div', 'name', null, words);
-      // Lines break between words only, never inside one like DP-UB820.
-      item.name.split(' ').forEach(function (word, i) {
-        if (i) name.appendChild(document.createTextNode(' '));
-        el('span', '', word, name);
-      });
+      ui.words(name, item.name);
       if (unknown) {
         el('div', 'say', item.ask ? 'Something is plugged in here, but the launcher doesn’t know what it is.' : 'Hold OK to choose the device.', words);
         if (item.ask) el('div', 'choose', 'Choose the device', words).style.color = colour.dark;

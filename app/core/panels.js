@@ -72,6 +72,8 @@
       ui.clear(body);
       body.style.height = 'auto';
       ui.toggle(root, 'moving', true);
+      panel.close = function () { Launcher.askLayout('moving', false); };
+      Launcher.askLayout('moving', true);
       el('div', 'text', 'Left or right moves it. Press OK when done.', body);
       var busy = false;
       mode = { key: function (name) {
@@ -79,7 +81,8 @@
         var by = name === 'left' || name === 'up' ? -1 : name === 'right' || name === 'down' ? 1 : 0;
         if (!by || busy) return name !== 'back';
         busy = true;
-        tv.move(again(input) || input, by, function (err) { busy = false; if (err) told()(err); });
+        var now = again(input) || input;
+        tv.move(now, by, function (err) { busy = false; if (err) told()(err); }, Launcher.askLayout('beside', now, by));
         return true;
       } };
     }

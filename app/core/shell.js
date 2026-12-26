@@ -115,9 +115,10 @@
     return layout && (layout.ready || tried) ? layout.id : Launcher.DEFAULT_LAYOUT;
   }
 
-  function call(name, arg) {
-    if (current && current.layout[name]) return current.layout[name](arg);
+  function call(name, a, b) {
+    if (current && current.layout[name]) return current.layout[name](a, b);
   }
+  Launcher.askLayout = call;
 
   function drop() {
     if (!current) return;
@@ -156,6 +157,10 @@
         current.layout = registered[id](root, api);
         call('update', tv.state);
         if (covered) call('covered', true);
+        // Names are measured to fit, so again once the typeface is there.
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () { if (current && current.root === root) call('update', tv.state); });
+        }
       } catch (e) {
         current.layout = {};
         return failed(id, e);

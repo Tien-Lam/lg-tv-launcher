@@ -43,6 +43,7 @@ body { font-size: .3rem; -webkit-user-select: none; user-select: none; }
 .row { padding: 0 .24rem; border-radius: .2rem; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; font-weight: 600; white-space: nowrap; }
 .row-text { -webkit-flex: 1; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .row-note { margin-left: .3rem; max-width: 60%; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+.word { white-space: nowrap; }
 .cell .name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .shot { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
 

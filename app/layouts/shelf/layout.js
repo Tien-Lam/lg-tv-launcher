@@ -118,7 +118,7 @@
       ui.clear(about);
       var mark = ui.logo(logo, 230, 84);
       if (mark) about.appendChild(mark);
-      var e = el('div', 'title', title, about), sizes = [82, 70, 60, 50], i;
+      var e = ui.words(el('div', 'title', null, about), title), sizes = [82, 70, 60, 50], i;
       // Two lines at the largest size, three at the smallest.
       for (i = 0; i < sizes.length; i++) {
         e.style.fontSize = ui.px(sizes[i]);
@@ -134,6 +134,7 @@
         ui.toggle(things[i].el, 'focus', on);
         ui.toggle(things[i].tag, 'focus', on);
         // A focused name may be as wide as it likes, short of the screen's edges.
+        things[i].tag.textContent = on ? things[i].name : things[i].shortName;
         things[i].tag.style.maxWidth = ui.px(on ? 2 * Math.min(things[i].x - 24, 1896 - things[i].x) : things[i].room);
       }
       for (i = 0; i < spines.length; i++) ui.toggle(spines[i].el, 'focus', inApps && i === spine);
@@ -166,7 +167,9 @@
       el('div', 'shadow', null, t.el);
       t.el.appendChild(ui.picture(t.picture, t.w, t.h));
       t.tag = el('div', 'tag', t.name, thingsBox);
-      ui.place(t.tag, { left: t.x, top: t.y + 8 });
+      ui.place(t.tag, { left: t.x, top: t.y + 8, maxWidth: t.room });
+      ui.shorten(t.tag, t);
+      t.shortName = t.tag.textContent;
       var on = { focus: function () { toThing(indexOf(t.key)); }, ok: t.ok, hold: t.hold };
       ui.pointer(t.el, on);
       ui.pointer(t.tag, on);
@@ -186,7 +189,7 @@
       if (!state) key = next.last;
       state = next;
       things = state.inputs.map(function (input) {
-        return { key: input.key, name: input.name, label: input.label, logo: input.empty ? null : input.device.logo, empty: input.empty,
+        return { key: input.key, name: input.name, label: input.label, device: input.device, logo: input.empty ? null : input.device.logo, empty: input.empty,
           picture: input.picture, full: measure(input),
           ok: function () { api.open(input); }, hold: function () { api.showOptions(input); } };
       });
@@ -246,6 +249,13 @@
       key: function (name) {
         if (!state) return;
         if (inApps) spineKey(name); else thingKey(name);
+      },
+      // The next one on the same shelf, as the owner's order runs over both.
+      beside: function (input, by) {
+        var t = things[indexOf(input.key)], row = t ? rows[t.row] : [], next = row[row.indexOf(t) + by];
+        if (next && !next.live) return next;
+        // At the end of its shelf a tall one stays; a small one may go to the other shelf.
+        return t && t.h > SHELVES[1].h ? input : null;
       },
       // Home goes back to the last input opened.
       home: function () { if (state) { spine = 0; toThing(Math.max(0, indexOf(state.last))); } }

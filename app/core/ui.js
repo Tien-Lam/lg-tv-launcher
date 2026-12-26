@@ -29,6 +29,25 @@
     return e;
   };
 
+  // Writes a name that breaks between words only, never inside one like DP-UB820.
+  ui.words = function (e, name) {
+    ui.clear(e);
+    name.split(' ').forEach(function (word, i) {
+      if (i) e.appendChild(document.createTextNode(' '));
+      ui.el('span', word.length > 14 ? '' : 'word', word, e);
+    });
+    return e;
+  };
+
+  // A name too long for its one line loses the maker, whose picture is beside it.
+  // Not Apple: "TV 4K" says less than "Apple TV...". Call it once e is on the page.
+  ui.shorten = function (e, input) {
+    var brand = input.device && input.device.brand, name = input.name;
+    e.textContent = name;
+    if (e.scrollWidth <= e.clientWidth || !brand || brand === 'Apple') return;
+    if (name.toLowerCase().indexOf(brand.toLowerCase() + ' ') === 0) e.textContent = name.slice(brand.length + 1);
+  };
+
   // The largest { w, h } with thing's shape inside a box.
   ui.fit = function (thing, w, h) {
     var r = Math.min(w / (thing.w || 1), h / (thing.h || 1));
