@@ -113,7 +113,7 @@ body { font-size: .3rem; -webkit-user-select: none; user-select: none; }
 .picture-item { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center; margin-bottom: 12px; padding: 12px; border-radius: 14px; background: #2c4470; }
 .picture-item .shot { width: 88px; height: 60px; margin-right: 14px; }
 .picture-item .shot img { max-width: 100%; max-height: 100%; }
-.picture-item .words { -webkit-flex: 1; flex: 1; min-width: 120px; }
+.picture-item .words { -webkit-flex: 1; flex: 1; min-width: 120px; word-wrap: break-word; }
 .picture-item .words strong, .picture-item .words span { display: block; }
 .picture-item .words span { color: #dbe6f8; }
 .picture-item button { min-height: 44px; margin: 4px 0 4px 8px; padding: 0 16px; border: 0; border-radius: 22px; background: #eaf2ff; color: #10223d; font: inherit; font-weight: 600; }

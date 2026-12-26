@@ -6,10 +6,10 @@
 
   function say(text, ms) { Launcher.api.say(text, ms); }
   // For what is saved or changed: says so when it did not work.
-  function told(text, ms) {
+  function told(text) {
     return function (err) {
       if (err) say('That could not be saved. ' + err.message, 5000);
-      else if (text) say(text, ms);
+      else if (text) say(text);
     };
   }
 
@@ -64,8 +64,12 @@
 
     function hide(hidden) {
       Launcher.closePanel(panel);
-      tv.setHidden('input', input, hidden, told(hidden ? input.name + ' is hidden. Settings can show it again.'
-        : input.name + ' is shown again' + (input.empty ? ', unless Glasshouse is set to hide unused inputs' : ''), input.empty ? 5000 : null));
+      tv.setHidden('input', input, hidden, function (err, fresh) {
+        var now = again(input);
+        // The dashboard can hide every input, or every empty one, which showing one does not undo.
+        if (fresh && !hidden && now && now.hidden) return say(input.name + ' stays hidden, because the Glasshouse dashboard hides it', 5000);
+        told(hidden ? input.name + ' is hidden. Settings can show it again.' : input.name + ' is shown again')(err);
+      });
     }
 
     // The layout behind moves the input as the arrows are pressed.
@@ -250,18 +254,18 @@
     var grid = ui.grid(box(root, 96, 56, 1728, 1080 - 56 - EDGE * 2), 1080 - 56);
 
     function inputCell(input) {
-      return { cls: 'input' + (input.empty ? ' empty' : ''), ok: function () { Launcher.api.open(input); }, hold: function () { Launcher.api.showOptions(input); }, draw: function (e) {
+      return { cls: 'input' + (input.empty ? ' empty' : ''), id: input.key, ok: function () { Launcher.api.open(input); }, hold: function () { Launcher.api.showOptions(input); }, draw: function (e) {
         el('div', 'shot', null, e).appendChild(ui.picture(input.picture, 180, 92));
         el('div', 'name', input.name, e);
       } };
     }
     function appCell(app) {
-      return { cls: 'app', ok: function () { Launcher.api.openApp(app); }, draw: function (e) {
+      return { cls: 'app', id: app.id, ok: function () { Launcher.api.openApp(app); }, draw: function (e) {
         el('div', 'shot', null, e).appendChild(ui.appIcon(app, 112));
         el('div', 'name', app.title, e);
       } };
     }
-    function pill(text, ok) { return { cls: 'pill', text: text, ok: ok, draw: function (e) { el('span', '', text, e); } }; }
+    function pill(text, ok, id) { return { cls: 'pill', id: id || text, ok: ok, draw: function (e) { el('span', '', text, e); } }; }
 
     panel.update = function (s) {
       var rows = [], heads = [], y = EDGE, api = Launcher.api;
@@ -284,7 +288,7 @@
       var pills = [];
       if (s.liveTv) pills.push(pill('Live TV', api.openLiveTv));
       pills.push(pill('LG Home', api.lgHome), pill('Settings', api.showSettings));
-      s.extras.forEach(function (x) { pills.push(pill(x.name, function () { api.openExtra(x); })); });
+      s.extras.forEach(function (x) { pills.push(pill(x.name, function () { api.openExtra(x); }, x.id)); });
       add(pills, { cols: 6, width: 268, height: 88, gap: 20, gapX: 24, cell: function (p) { return p; } });
       rows[rows.length - 1].height += 40;
       grid.set(rows, function (page) {

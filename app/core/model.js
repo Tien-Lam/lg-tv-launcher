@@ -14,6 +14,45 @@
 
   function clean(s) { return String(s || '').replace(/\s+/g, ' ').replace(/^ | $/g, ''); }
 
+  function object(v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+  function text(v) { return typeof v === 'string' && /\S/.test(v) ? v : null; }
+
+  /*
+   * Everything kept with Glasshouse.storage, in the shape the rest expects.
+   * Anything on the TV can write there, so what makes no sense is left out.
+   */
+  model.saved = function (values) {
+    values = object(values);
+    var s = { inputs: {}, ports: {}, pictures: {}, last: text(values.last), layout: values.layout, clock24: values.clock24 !== false };
+    var inputs = object(values.inputs), ports = object(values.ports), k, v, one;
+    for (k in inputs) {
+      v = object(inputs[k]);
+      one = s.inputs[k] = {};
+      if (text(v.device)) one.device = v.device;
+      if (text(v.name)) one.name = v.name;
+      if (v.asked) one.asked = true;
+    }
+    for (k in ports) {
+      v = object(ports[k]);
+      if (text(v.title)) s.ports[k] = { title: v.title };
+    }
+    for (k in values) {
+      v = object(values[k]);
+      if (k.indexOf('picture:') === 0 && /^data:image\//.test(v.src) && v.w > 0 && v.h > 0) s.pictures[k.slice(8)] = { src: v.src, w: v.w, h: v.h };
+    }
+    s.history = (Array.isArray(values.history) ? values.history : []).filter(function (h) {
+      return Array.isArray(h) && text(h[0]) && text(h[1]) && typeof h[2] === 'number';
+    });
+    return s;
+  };
+
+  // What Glasshouse.catalogue answered, or null when it is not a catalogue.
+  model.catalogue = function (c) {
+    function there(x) { return !!x; }
+    if (!c || !Array.isArray(c.inputs) || !Array.isArray(c.apps)) return null;
+    return { inputs: c.inputs.filter(there), apps: c.apps.filter(there) };
+  };
+
   // What Glasshouse lists beside the inputs: things to open, not things plugged in.
   function isExtra(input) {
     return /^(airplay|screenshare|allinputs)$/.test(input.id) || /^dms:/.test(input.id);

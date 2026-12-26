@@ -65,15 +65,20 @@
 
     var grid = {
       /*
-       * rows: [{ top, height, lead, cells: [{ left, width, cls, draw(el), ok, hold }] }]
+       * rows: [{ top, height, lead, cells: [{ left, width, cls, id, draw(el), ok, hold }] }]
+       * With keepPlace, focus follows the cell with the same id, or keeps its row and column.
        * lead is the room above a row for its heading. extra(page) draws what takes no focus.
        */
       set: function (next, extra, keepPlace) {
+        var was = keepPlace && cell() && cell().id;
         ui.clear(page);
         rows = next.filter(function (row) { return row.cells.length; });
         if (!keepPlace) { r = 0; c = 0; top = 0; }
         r = Math.max(0, Math.min(r, rows.length - 1));
         if (rows[r]) c = Math.min(c, rows[r].cells.length - 1);
+        rows.forEach(function (row, i) {
+          row.cells.forEach(function (x, j) { if (was && x.id === was) { r = i; c = j; } });
+        });
         if (extra) extra(page);
         rows.forEach(function (row, i) {
           row.filled = false;
