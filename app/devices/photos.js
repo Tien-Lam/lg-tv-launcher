@@ -1,2 +1,3 @@
-/* Which photos are in this package. The packaging script fills it in; empty here. */
-window.LauncherPhotos = {};
+/* Which devices have a photo in photos/. Empty here on purpose: the photos can't
+   be shared publicly, so tools/package.mjs fills this in inside the package only. */
+window.LauncherDevicePhotos = {};
