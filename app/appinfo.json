@@ -1,0 +1,9 @@
+{
+  "id": "com.tienlam.inputlauncher",
+  "version": "0.1.0",
+  "vendor": "Tien-Lam",
+  "type": "web",
+  "main": "index.html",
+  "title": "Input launcher",
+  "resolution": "1920x1080"
+}
