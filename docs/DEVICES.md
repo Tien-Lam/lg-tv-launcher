@@ -28,7 +28,7 @@ A device is `{ id, name, brand, category, year, accent, logo, picture, size }`:
 - `accent`: a `#rrggbb` colour that shows up on a dark screen.
 - `logo`: null, or `{ path, viewBox }`, one path to fill with any colour.
 - `picture`: `{ src, w, h, kind }`, never null. `kind` is `photo`, `drawing` or `generic`.
-- `size`: null, or `{ w, h }` in centimetres.
+- `size`: null, or `{ w, h }` in centimetres from the front. These are estimates.
 
 `confidence` says how much the name gave away:
 
@@ -55,11 +55,11 @@ The sources are in `tools/devices/`. After a change, run `node tools/devices/bui
 | `names.mjs` | What TVs call them |
 | `accents.mjs` | Brand colours |
 | `logos.json` | Logo paths, made by `import-logos.py` |
-| `drawings.json` | Which drawing each device uses |
+| `drawings.json` | Which drawing each device uses and its size, made by `import-drawings.mjs` |
 
 If a device isn't recognised, add the name the TV shows to `names.mjs`. Most names there are assumptions that haven't been checked on a TV yet. Those marked "seen" come from published CEC scans.
 
-Logos come from [theSVG](https://github.com/glincker/thesvg) and [Simple Icons](https://simpleicons.org). They remain trademarks of their owners.
+Logos come from [theSVG](https://github.com/glincker/thesvg) and [Simple Icons](https://simpleicons.org). The drawings are our own renders, and some show a maker's logo or name. All logos and names remain trademarks of their owners, who have no part in this project.
 
 ## Packaging
 

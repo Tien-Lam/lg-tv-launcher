@@ -1,5 +1,3 @@
-# Packages, which can hold photos that must not be shared
+node_modules/
 dist/
-
-# Device photos: most belong to their makers
 app/devices/photos/

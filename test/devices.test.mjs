@@ -106,6 +106,7 @@ test('every device is complete and its files exist', () => {
       assert.ok(d.picture.w > 0 && d.picture.h > 0, d.id);
       assert.notEqual(d.picture.kind, 'photo', d.id);
       assert.ok(existsSync(new URL(d.picture.src, app)), d.picture.src);
+      assert.ok(d.size === null || (d.size.w > 0 && d.size.h > 0), d.id);
       assert.deepEqual(library.get(d.id), d);
     }
   }
