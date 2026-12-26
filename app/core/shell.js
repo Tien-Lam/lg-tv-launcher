@@ -1,0 +1,201 @@
+/*
+ * Puts it together: the stage, the layout in use, the panels over it, the clock
+ * and messages. Loaded last, and starts the launcher.
+ */
+(function () {
+  var Launcher = window.Launcher;
+  var ui = Launcher.ui, tv = Launcher.tv, model = Launcher.model;
+  var stage = document.getElementById('stage');
+  var registered = {}, current = null, loading = null;
+  var panels = [];
+  var covered = false;
+
+  // ---- The stage: 1920x1080 design pixels, as large as fits.
+  function resize() {
+    var size = Math.min(window.innerWidth / 19.2, window.innerHeight / 10.8);
+    document.documentElement.style.fontSize = size + 'px';
+  }
+
+  // ---- Messages
+  var toast = ui.el('div', 'toast'), toastTimer = null;
+  toast.setAttribute('role', 'status');
+  function say(text, ms) {
+    toast.textContent = text;
+    ui.toggle(toast, 'on', !!text);
+    clearTimeout(toastTimer);
+    if (text && ms !== 0) toastTimer = setTimeout(function () { say(''); }, ms || 2200);
+  }
+
+  // ---- The clock
+  var clocks = [], clockTimer = null;
+  function tick() {
+    var now = new Date(), text = model.time(now, tv.state.settings.clock24);
+    clocks = clocks.filter(function (e) { return stage.contains(e); });
+    for (var i = 0; i < clocks.length; i++) if (clocks[i].textContent !== text) clocks[i].textContent = text;
+    clearTimeout(clockTimer);
+    if (!covered) clockTimer = setTimeout(tick, 60000 - now.getTime() % 60000 + 50);
+  }
+
+  // ---- What layouts and panels can do
+  function opening(kind, item, name) {
+    say((kind === 'input' ? 'Switching to ' : 'Opening ') + name);
+    tv.open(kind, item, function (err) { if (err) say('Couldn’t open ' + name + '. ' + err.message, 5000); });
+  }
+
+  var api = Launcher.api = {
+    open: function (input) {
+      if (input.empty) return say('Nothing is plugged into ' + input.port);
+      if (input.ask) return api.chooseDevice(input);
+      opening('input', input, input.name);
+    },
+    // Switches without asking what an unknown device is.
+    switchTo: function (input) { opening('input', input, input.recognised === 'unknown' ? input.port || input.name : input.name); },
+    openApp: function (app) { opening('app', app, app.title); },
+    openExtra: function (extra) { opening('extra', extra, extra.name); },
+    openLiveTv: function () { opening('livetv', null, 'Live TV'); },
+    lgHome: function () { opening('lghome', null, 'LG Home'); },
+    showApps: function () { Launcher.panels.apps(); },
+    showSettings: function () { Launcher.panels.settings(); },
+    showOptions: function (input) { Launcher.panels.options(input); },
+    chooseDevice: function (input) { Launcher.panels.picker(input); },
+    // Keeps an element showing the time for as long as it is on the page.
+    clock: function (e) { clocks.push(e); e.textContent = model.time(new Date(), tv.state.settings.clock24); return e; },
+    say: say
+  };
+
+  // ---- Panels: { el, key(name), update(state), close() }, only el needed.
+  Launcher.openPanel = function (panel) {
+    panels.push(panel);
+    stage.insertBefore(panel.el, toast);
+    if (panel.update) panel.update(tv.state);
+    return panel;
+  };
+  Launcher.closePanel = function (panel) {
+    var at = panel ? panels.indexOf(panel) : panels.length - 1;
+    // Anything opened from it goes with it.
+    while (at >= 0 && panels.length > at) {
+      var p = panels.pop();
+      if (p.close) p.close();
+      stage.removeChild(p.el);
+    }
+  };
+
+  // ---- Layouts
+  Launcher.addLayout = function (id, create) { registered[id] = create; };
+
+  function find(id) {
+    for (var i = 0; i < Launcher.LAYOUTS.length; i++) if (Launcher.LAYOUTS[i].id === id) return Launcher.LAYOUTS[i];
+    return null;
+  }
+
+  // For trying out one that is not ready: ?layout=four-doors
+  var tried = /[?&]layout=([a-z-]+)/.exec(location.search);
+
+  function wanted() {
+    var layout = tried ? find(tried[1]) : find(tv.state.settings.layout);
+    return layout && (layout.ready || tried) ? layout.id : Launcher.DEFAULT_LAYOUT;
+  }
+
+  function call(name, arg) {
+    if (current && current.layout[name]) return current.layout[name](arg);
+  }
+
+  function drop() {
+    if (!current) return;
+    call('destroy');
+    stage.removeChild(current.root);
+    document.head.removeChild(current.style);
+    ui.toggle(stage, 'layout-' + current.id, false);
+    current = null;
+  }
+
+  function failed(id, err) {
+    loading = null;
+    if (window.console) console.error('Layout ' + id + ' failed', err);
+    tried = null;
+    if (id === Launcher.DEFAULT_LAYOUT) return say('The layout could not be loaded', 0);
+    say('That layout could not be loaded', 5000);
+    tv.state.settings.layout = Launcher.DEFAULT_LAYOUT;
+    useLayout();
+  }
+
+  // Only the layout in use is loaded: its style and script are fetched here.
+  function useLayout() {
+    var id = wanted();
+    if (loading === id || (!loading && current && current.id === id)) return;
+    loading = id;
+    var style = ui.el('link'), base = 'layouts/' + id + '/', waiting = 2;
+    function ready() {
+      if (--waiting || loading !== id) return;
+      drop();
+      loading = null;
+      var root = ui.el('div', 'layout');
+      stage.insertBefore(root, stage.firstChild);
+      ui.toggle(stage, 'layout-' + id, true);
+      current = { id: id, root: root, style: style, layout: {} };
+      try {
+        current.layout = registered[id](root, api);
+        call('update', tv.state);
+      } catch (e) {
+        current.layout = {};
+        failed(id, e);
+      }
+    }
+    function broke() {
+      if (style.parentNode) document.head.removeChild(style);
+      if (loading === id) failed(id, new Error('Missing file'));
+    }
+    style.rel = 'stylesheet';
+    style.onload = ready;
+    style.onerror = broke;
+    style.href = base + 'layout.css';
+    document.head.appendChild(style);
+    if (registered[id]) return ready();
+    var script = ui.el('script');
+    script.onload = ready;
+    script.onerror = broke;
+    script.src = base + 'layout.js';
+    document.head.appendChild(script);
+  }
+
+  // ---- Events
+  function key(name) {
+    var top = panels[panels.length - 1];
+    if (!top) return call('key', name);
+    if (top.key && top.key(name)) return;
+    if (name === 'back') Launcher.closePanel();
+  }
+
+  function home() {
+    Launcher.closePanel(panels[0]);
+    call('home');
+  }
+
+  function update(state) {
+    if (/^Waiting/.test(toast.textContent)) say('');
+    useLayout();
+    if (current && !loading) call('update', state);
+    for (var i = 0; i < panels.length; i++) if (panels[i].update) panels[i].update(state);
+    tick();
+  }
+
+  function onCovered(now) {
+    covered = now;
+    ui.toggle(document.documentElement, 'covered', now);
+    call('covered', now);
+    Launcher.remote.reset();
+    if (now) { clearTimeout(clockTimer); say(''); } else { tick(); tv.refresh(); }
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  stage.appendChild(toast);
+  if (!window.Glasshouse) {
+    return say('Open this page through Glasshouse, or run the stand-in with: npm start', 0);
+  }
+  setTimeout(function () { if (!tv.state.ready) say('Waiting for Glasshouse…', 0); }, 1500);
+  Launcher.remote.start(key);
+  window.Glasshouse.onHome(home);
+  window.Glasshouse.onCovered(onCovered);
+  tv.start(update);
+})();
