@@ -158,6 +158,9 @@
     document.head.appendChild(script);
   }
 
+  Launcher.layoutInUse = function () { return current && current.id; };
+  Launcher.chooseLayout = function (id, cb) { tried = null; tv.setSetting('layout', id, cb); };
+
   // ---- Events
   function key(name) {
     var top = panels[panels.length - 1];
@@ -186,6 +189,8 @@
     Launcher.remote.reset();
     if (now) { clearTimeout(clockTimer); say(''); } else { tick(); tv.refresh(); }
   }
+
+  if (location.hash === '#pictures' && window.Glasshouse) return Launcher.pictures.page();
 
   window.addEventListener('resize', resize);
   resize();
