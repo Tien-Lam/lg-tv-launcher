@@ -4,7 +4,7 @@
  */
 (function () {
   window.Launcher.LAYOUTS = [
-    { id: 'shelf', name: 'The shelf', ready: false },
+    { id: 'shelf', name: 'The shelf', ready: true },
 
     { id: 'one-at-a-time', name: 'One at a time', ready: false },
 
