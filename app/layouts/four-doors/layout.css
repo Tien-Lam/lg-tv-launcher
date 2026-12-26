@@ -61,3 +61,8 @@
 .four-doors .tool { background: #394056; }
 /* With the rail in use, the open door steps back. */
 .four-doors.railed .open { background: #c48c33; }
+
+.layout-four-doors .options .card { background: #0c1225; font-family: 'Schibsted Grotesk', 'Schibsted Grotesk Ext', sans-serif; }
+.layout-four-doors .options.moving .card { background: #fff0d4; color: #1d1204; }
+.layout-four-doors .options .row.focus { background: #ffcf7d; color: #1d1204; }
+.layout-four-doors .options .field:focus { border-color: #dc9c36; }
