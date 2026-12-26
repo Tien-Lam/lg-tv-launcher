@@ -6,7 +6,7 @@ It runs through [Glasshouse](https://github.com/rorygallagher2024/glasshouse), w
 
 ## Try it on a computer
 
-With Node 22 or newer:
+With Node 22.2 or newer:
 
 ```
 npm start
@@ -38,6 +38,7 @@ If the Glasshouse dashboard asks for a token, that page answers only on the TV i
 
 - [Adding a layout](docs/LAYOUTS.md)
 - [The device library's calls](docs/DEVICES.md)
+- [Reviewing a pull request](docs/REVIEWING.md)
 
 ## Rules for everything in `app/`
 
