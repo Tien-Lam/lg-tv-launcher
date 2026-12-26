@@ -98,6 +98,99 @@ for (const id of layouts) {
   });
 }
 
+// Goes everywhere the arrows lead, by the shortest way to each place, and gives { what it is: the way }.
+const PLACES = {
+  shelf: () => { const e = document.querySelector('.thing.focus, .spine.focus'); return [...e.parentNode.children].indexOf(e) + e.className; },
+  'one-at-a-time': () => { const a = document.querySelector('.app.focus'); return a ? 'app' + [...a.parentNode.children].indexOf(a) : 'input' + [...document.querySelectorAll('.pill')].findIndex((e) => e.classList.contains('on')); },
+  'four-doors': () => { const e = document.querySelector('.item.focus'); return e ? 'item' + [...document.querySelectorAll('.item')].indexOf(e) : document.querySelector('.hero').textContent; },
+  'right-now': () => { const e = document.querySelector('.button.focus') || document.querySelector('.tile.focus'); return e.className + [...e.parentNode.children].indexOf(e); },
+  'side-menu': () => { const e = document.querySelector('.focus'); return e.className + [...e.parentNode.children].indexOf(e); }
+};
+for (const id of layouts) {
+  test(`${id}: OK works on everything the arrows reach, also held a little long where holding means nothing`, { skip }, async () => {
+    const { page, errors, close } = await open(`?layout=${id}&tv=mixed`);
+    await page.evaluate(() => {
+      window.did = [];
+      const { api } = window.Launcher;
+      for (const call of ['open', 'openApp', 'openLiveTv', 'lgHome', 'showApps', 'showSettings', 'showOptions']) api[call] = (x) => { window.did.push(call + (x && (x.key || x.id) ? ' ' + (x.key || x.id) : '')); };
+      window.Launcher.tv.state.inputs.forEach((i) => { i.ask = false; });
+      window.Launcher.tv.refresh();
+    });
+    await settle(page);
+    const went = await page.evaluate(async ([where]) => {
+      const place = new Function(`return (${where})()`), send = (keyCode, type = 'keydown') => document.body.dispatchEvent(Object.assign(new Event(type, { bubbles: true, cancelable: true }), { keyCode }));
+      const real = window.setTimeout, found = {}, seen = new Set(), queue = [[]];
+      const go = (path) => { window.FakeTV.home(); path.forEach((k) => send(k)); };
+      while (queue.length) {
+        const path = queue.shift();
+        go(path);
+        const at = place();
+        if (seen.has(at)) continue;
+        seen.add(at);
+        window.did = [];
+        send(13); send(13, 'keyup');
+        const ok = window.did.join();
+        // As if held: the timer that tells a long press runs out at once.
+        window.did = [];
+        window.setTimeout = (fn, ms) => (ms === 600 ? (fn(), 0) : real(fn, ms));
+        send(13); send(13, 'keyup');
+        window.setTimeout = real;
+        found[ok] = window.did.join();
+        for (const k of [37, 38, 39, 40]) queue.push([...path, k]);
+      }
+      return found;
+    }, [PLACES[id].toString()]);
+    const state = await page.evaluate(() => { const s = window.Launcher.tv.state; return { inputs: s.inputs.map((i) => i.key), apps: s.apps.slice(0, 5).map((a) => a.id) }; });
+    for (const key of state.inputs) assert.equal(went[`open ${key}`], `showOptions ${key}`);
+    for (const what of [...state.apps.map((a) => `openApp ${a}`), 'openLiveTv', 'showApps', 'showSettings']) {
+      if (what === 'openLiveTv' || what in went) assert.equal(went[what], what);
+      else assert.fail(`${what} cannot be reached: ${Object.keys(went)}`);
+    }
+    assert.deepEqual(errors, []);
+    await close();
+  });
+
+  test(`${id}: Home goes back to the last input, and the wheel goes through everything`, { skip }, async () => {
+    const { page, errors, close } = await open(`?layout=${id}&tv=many`);
+    await page.evaluate(() => { window.FakeTV.opened = []; window.Launcher.api.open(window.Launcher.tv.state.inputs[2]); });
+    await settle(page);
+    for (const k of ['ArrowRight', 'ArrowDown', 'ArrowRight']) await page.keyboard.press(k);
+    await page.evaluate(() => window.FakeTV.home());
+    await page.keyboard.press('Enter');
+    await settle(page);
+    const ids = (await opened(page)).map((o) => o.id);
+    assert.equal(ids[1], ids[0]);
+    const seen = await page.evaluate((where) => {
+      const place = new Function(`return (${where})()`), all = new Set();
+      for (let i = 0; i < 30; i++) { window.Launcher.wheel(1); all.add(place()); }
+      return all.size;
+    }, PLACES[id].toString());
+    assert.ok(seen >= 9, `${seen} places`); // Ten inputs, one of them where it began
+    assert.deepEqual(errors, []);
+    await close();
+  });
+
+  test(`${id}: does nothing behind an app`, { skip }, async () => {
+    const { page, close } = await open(`?layout=${id}&tv=simple`);
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(3000); // Messages and slides run out
+    const waiting = await page.evaluate(async () => {
+      const { setTimeout: real, clearTimeout: clear } = window, on = new Set();
+      window.setTimeout = (fn, ms) => { const n = real(() => { on.delete(n); fn(); }, ms); on.add(n); return n; };
+      window.clearTimeout = (n) => { on.delete(n); clear(n); };
+      window.FakeTV.cover(true); window.FakeTV.cover(false);
+      await new Promise((f) => real(f, 300));
+      const before = on.size;
+      window.FakeTV.cover(true);
+      await new Promise((f) => real(f, 300));
+      return [before, on.size];
+    });
+    assert.ok(waiting[0] >= 2, 'the clock and the darkening'); // Seen here, so their end means something
+    assert.equal(waiting[1], 0);
+    await close();
+  });
+}
+
 // Opens Move for the input with this name, from the layout.
 async function startMove(page, name) {
   await page.evaluate((n) => { const { api, tv } = window.Launcher; api.showOptions(tv.state.inputs.find((i) => i.name === n)); }, name);
@@ -168,7 +261,6 @@ test('shelf: a press either shows or leaves the order alone, for devices of all 
     for (const k of [...Array(names.length).fill('ArrowRight'), ...Array(names.length).fill('ArrowLeft')]) {
       const before = [await order(page), await page.evaluate(SHOWN.shelf)];
       await page.keyboard.press(k);
-      await page.waitForTimeout(60);
       const after = [await order(page), await page.evaluate(SHOWN.shelf)];
       assert.equal(String(before[0]) === String(after[0]), String(before[1]) === String(after[1]), `${name} ${k}`);
     }

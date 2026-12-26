@@ -61,9 +61,19 @@
   // Not Apple: "TV 4K" says less than "Apple TV...". Call it once e is on the page.
   ui.shorten = function (e, input) {
     var brand = input.device && input.device.brand, name = input.name;
-    e.textContent = name;
+    if (e.textContent !== name) e.textContent = name;
     if (e.scrollWidth <= e.clientWidth || !brand || brand === 'Apple') return;
     if (name.toLowerCase().indexOf(brand.toLowerCase() + ' ') === 0) e.textContent = name.slice(brand.length + 1);
+  };
+
+  // Scrolls something by its transform. A held key moves it before it has arrived,
+  // which would leave the focus out of sight, so then it goes there at once.
+  ui.slide = function (e, transform) {
+    var now = new Date().getTime(), last = e.slid || { to: '', at: 0 };
+    if (last.to === transform) return;
+    e.style.transition = now - last.at < 250 ? 'none' : '';
+    e.style.transform = transform;
+    e.slid = { to: transform, at: now };
   };
 
   // The largest { w, h } with thing's shape inside a box.
@@ -147,9 +157,13 @@
    * pointer moves onto it, ok() on a click, hold() on a long press.
    */
   var seenX = -1, seenY = -1;
+  // One press at a time. What was pressed may be drawn again before it is let go.
+  var timer = null;
+  function stop() { clearTimeout(timer); timer = null; }
+  document.addEventListener('mouseup', stop, true);
+  document.addEventListener('touchend', stop, true);
   ui.pointer = function (e, on) {
-    var timer = null, held = false;
-    function stop() { clearTimeout(timer); timer = null; }
+    var held = false;
     e.addEventListener('mousemove', function (ev) {
       // Content sliding under a still pointer sends this too, and is not a move.
       if (ev.screenX === seenX && ev.screenY === seenY) return;
@@ -163,9 +177,7 @@
     }
     e.addEventListener('mousedown', press);
     e.addEventListener('touchstart', press);
-    e.addEventListener('mouseup', stop);
     e.addEventListener('mouseleave', stop);
-    e.addEventListener('touchend', stop);
     e.addEventListener('touchmove', stop);
     e.addEventListener('click', function () {
       stop();

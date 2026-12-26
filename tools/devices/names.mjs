@@ -295,7 +295,7 @@ export const patterns = [
   ['^(onkyo)?(txnr|txrz|txsr|htr)\\d', ['onkyo-tx-nr6100', 'onkyo-*']],
   ['^(pioneer)?(vsx|sclx)', ['pioneer-vsx-835', 'pioneer-vsx-lx305']],
   ['^(sony)?str[a-z]{2}\\d', ['sony-str-an1000', 'sony-str-*']],
-  ['^(sony)?ht[a-z]{1,2}\\d{1,4}', ['sony-ht-a5000', 'sony-ht-*', 'sony-bravia-theatre-bar-8']],
+  ['^(sony)?ht(?!pc)[a-z]{1,2}\\d{1,4}', ['sony-ht-a5000', 'sony-ht-*', 'sony-bravia-theatre-bar-8']],
   ['^(sony)?ubpx\\d', ['sony-ubp-x700', 'sony-ubp-x800m2']],
   ['^(sony)?bdps\\d', ['sony-bdp-s6700', 'sony-bdp-*']],
   ['^(panasonic)?dpub\\d', ['panasonic-dp-ub820', 'panasonic-dp-*']],

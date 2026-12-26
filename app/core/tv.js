@@ -6,13 +6,13 @@
   var Launcher = window.Launcher;
   var model = Launcher.model;
   var RETRY_MS = 2000;
-  var CHANNELS_MS = 1000; // How long the first screen waits for the list of channels
   var HISTORY = 300;
   // Glasshouse keeps 256 KB. Pictures leave the rest for names, devices and history.
-  var PICTURES = 240000;
+  var PICTURES = 234000;
 
   var changed = function () {};
-  var catalogue = null, channels = null, saved = null, reading = 0, retry = null, late = null, waiting = [];
+  var catalogue = null, saved = null, reading = 0, retry = null, waiting = [];
+  var order = null, ordering = false, moved = []; // The order of inputs on its way, and who waits for it
   var saving = 0, outdated = false; // Saves on their way, and whether to read the store again after them
 
   var tv = Launcher.tv = {
@@ -29,7 +29,7 @@
     s.hiddenInputs = list.hidden;
     s.extras = list.extras;
     s.tuner = list.tuner;
-    s.liveTv = !!list.tuner && channels.length > 0;
+    s.liveTv = !!list.tuner; // Glasshouse lists it only when there are channels.
     s.apps = apps.apps;
     s.moreApps = apps.moreApps;
     s.hiddenApps = apps.hiddenApps;
@@ -102,30 +102,16 @@
     var mine = ++reading;
     if (cb) waiting.push(cb);
     clearTimeout(retry);
-    clearTimeout(late);
     readStore(function (storeErr) {
       window.Glasshouse.catalogue(function (err, c) {
         if (mine !== reading) return;
         var usable = !err && model.catalogue(c);
         if (storeErr || !usable) retry = setTimeout(function () { tv.refresh(); }, RETRY_MS);
         if (!usable) return settle(false);
-        // The catalogue and what is drawn from it change together: moving an input compares them.
-        function show() {
-          if (mine !== reading) return;
-          clearTimeout(late);
-          channels = channels || [];
-          catalogue = usable;
-          build();
-          settle(true);
-        }
-        // Only the first time is there no list of channels yet to go by.
-        if (channels) show(); else late = setTimeout(show, CHANNELS_MS);
-        window.Glasshouse.channels(function (chErr, list) {
-          if (mine !== reading) return;
-          var before = channels && channels.length > 0;
-          channels = !chErr && Array.isArray(list) ? list : channels || [];
-          if (before !== channels.length > 0) show();
-        });
+        catalogue = usable;
+        if (order) inOrder(order);
+        build();
+        settle(true);
       });
     });
   };
@@ -204,21 +190,52 @@
   // Hidden inputs and apps, and their order, are Glasshouse's own and shared with its dashboard.
   // cb(null, fresh) follows once the screen shows the change, or with fresh false when it could not be read.
   function shared(call, args, cb) {
+    ask(call, args, function (err) { if (err) cb(err); else tv.refresh(function (fresh) { cb(null, fresh); }); });
+  }
+  function ask(call, args, cb) {
     var g = window.Glasshouse;
     if (!g[call]) return cb(new Error('This needs a newer version of Glasshouse'));
-    g[call].apply(g, args.concat([function (err) { if (err) cb(err); else tv.refresh(function (fresh) { cb(null, fresh); }); }]));
+    g[call].apply(g, args.concat([cb]));
   }
   tv.setHidden = function (kind, item, hidden, cb) { shared('setHidden', [kind, item.id, hidden], cb); };
 
+  function inOrder(ids) {
+    function at(input) { var i = ids.indexOf(input.id); return i < 0 ? ids.length : i; }
+    // Not every browser keeps what is equal in its place.
+    catalogue.inputs = catalogue.inputs.map(function (x, i) { return { x: x, at: at(x), i: i }; })
+      .sort(function (a, b) { return a.at - b.at || a.i - b.i; }).map(function (o) { return o.x; });
+  }
+
+  // Sends the newest order, one at a time: what was asked for meanwhile follows.
+  function sendOrder() {
+    var mine = order;
+    ordering = true;
+    ask('setOrder', ['input', mine], function (err) {
+      ordering = false;
+      if (!err && order !== mine) return sendOrder();
+      if (err) order = null;
+      // Until it has been read again, an older answer may still come.
+      tv.refresh(function () {
+        if (ordering) return;
+        order = null;
+        moved.splice(0).forEach(function (cb) { cb(err || null); });
+      });
+    });
+  }
+
   // Moves an input past the one beside it, or past another that the layout shows there.
+  // The new order shows at once, and is read from Glasshouse again if it is refused.
   tv.move = function (input, by, cb, past) {
     var shown = tv.state.inputs, at = model.indexOf(shown, input.key), other = shown[past ? model.indexOf(shown, past.key) : at + by];
     if (at < 0 || !other || other.key === input.key) return cb(null);
     var ids = catalogue.inputs.map(function (i) { return i.id; });
     var a = ids.indexOf(input.id), b = ids.indexOf(other.id);
-    if (a < 0 || b < 0) return cb(null); // Its id has just changed: the next press has the new one.
     ids.splice(a, 1);
     ids.splice(b, 0, input.id);
-    shared('setOrder', ['input', ids], cb);
+    order = ids;
+    moved.push(cb);
+    inOrder(ids);
+    build();
+    if (!ordering) sendOrder();
   };
 })();

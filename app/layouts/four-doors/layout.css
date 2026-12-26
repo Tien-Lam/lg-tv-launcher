@@ -27,8 +27,10 @@
 .four-doors .slim .port, .four-doors .slim .name { left: .2rem; right: .1rem; font-size: .28rem; line-height: .34rem; }
 
 /* Open */
-.four-doors .open { color: #1d1204; background: #dc9c36; overflow: hidden; opacity: 0; transition: opacity .2s; }
-.four-doors .open.in { opacity: 1; }
+.four-doors .open { color: #1d1204; background: #dc9c36; overflow: hidden; }
+/* Only what is in it fades in: with the gold fading too, each move would blink. */
+.four-doors .open .hero, .four-doors .open .picks { opacity: 0; transition: opacity .2s; }
+.four-doors .open.in .hero, .four-doors .open.in .picks { opacity: 1; }
 .four-doors .glow { position: absolute; left: 50%; width: 12.4rem; height: 10.4rem; margin: -5.2rem 0 0 -6.2rem; background: radial-gradient(closest-side, #ffd894, rgba(255, 216, 148, 0)); }
 .four-doors .hero { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .four-doors .hero > .logo { position: absolute; left: .64rem; top: .6rem; }

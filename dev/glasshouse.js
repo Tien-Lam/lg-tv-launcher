@@ -7,6 +7,7 @@
  * window.FakeTV changes things while the page is open:
  *   FakeTV.plug(port, 'Name')   FakeTV.unplug(port)     FakeTV.set({ inputs: [...] })
  *   FakeTV.cover(true)          FakeTV.home()           FakeTV.fail('No answer') / FakeTV.fail(null)
+ *   FakeTV.saver(true)          the screen saver, which the next key ends
  *   FakeTV.stop() / FakeTV.start()   as while Glasshouse is starting
  *   FakeTV.reset()              forgets everything saved
  *   FakeTV.opened               what the launcher has opened, newest last
@@ -55,9 +56,9 @@
   try { kept = JSON.parse(localStorage.getItem(SAVED)) || kept; } catch (e) {}
   function keep() { try { localStorage.setItem(SAVED, JSON.stringify(kept)); } catch (e) {} }
 
-  var stopped = /[?&]slow\b/.test(location.search), failure = null, covered = false;
+  var stopped = /[?&]slow\b/.test(location.search), failure = null, covered = false, saver = false;
   if (stopped) setTimeout(function () { stopped = false; }, 6000);
-  var fns = { covered: [], changed: [], home: [], store: [], wheel: null };
+  var fns = { covered: [], changed: [], home: [], store: [], beat: [], wheel: null };
   function copy(v) { return v === undefined ? v : JSON.parse(JSON.stringify(v)); }
   function call(list, arg) { list.slice().forEach(function (fn) { fn(arg); }); }
   function answer(cb, err, value) {
@@ -74,6 +75,8 @@
   }
   function has(list, id) { return list.some(function (x) { return x.id === id; }); }
   function cover(now) { if (now !== covered) { covered = now; call(fns.covered, now); } }
+  function beat() { call(fns.beat, { covered: covered, saver: saver, screenOff: false }); }
+  setInterval(beat, 5000);
   function open(kind, id, cb) {
     var known = kind === 'app' ? APPS.some(function (a) { return a[0] === id; }) : kind === 'input' ? has(tv.inputs, id) : kind === 'channel' ? has(tv.channels, id) : kind === 'lg';
     if (stopped) return answer(cb);
@@ -91,7 +94,8 @@
         apps: arrange(APPS.map(function (a) {
           return { id: a[0], title: a[1], icon: a[2] && icon(a[1], a[2], a[3]), hidden: kept.hidden.app.indexOf(a[0]) >= 0, folder: tv.folder.indexOf(a[0]) >= 0 };
         }), 'app'),
-        inputs: arrange(tv.inputs, 'input').map(function (d) {
+        // The tuner is listed only once there are channels.
+        inputs: arrange(tv.inputs.filter(function (d) { return !d.tuner || tv.channels.length; }), 'input').map(function (d) {
           return { id: d.id, title: d.title, port: d.port, tuner: d.tuner === true, unused: d.unused === true, hidden: kept.hidden.input.indexOf(d.id) >= 0 };
         })
       });
@@ -112,7 +116,7 @@
     isCovered: function () { return covered; },
     onHome: function (fn) { fns.home.push(fn); },
     onChanged: function (fn) { fns.changed.push(fn); },
-    onBeat: function () {},
+    onBeat: function (fn) { fns.beat.push(fn); },
     onWheel: function (fn) { fns.wheel = fn; },
     setIptv: function () {},
     weather: function (cb) { answer(cb, null, null); },
@@ -147,6 +151,7 @@
         if (first) next.push(title ? hdmi(port, title) : plain(port));
         first = false;
       });
+      if (first) next.push(title ? hdmi(port, title) : plain(port));
       window.FakeTV.set({ inputs: next });
     },
     unplug: function (port) {
@@ -159,7 +164,9 @@
       }).filter(Boolean) });
     },
     cover: cover,
-    home: function () { cover(false); call(fns.home); },
+    // As in Glasshouse, Home comes first and "uncovered" up to five seconds after it.
+    home: function () { call(fns.home); saver = false; setTimeout(function () { cover(false); }, 1000); },
+    saver: function (now) { saver = now; cover(now); beat(); },
     fail: function (message) { failure = message; },
     stop: function () { stopped = true; },
     start: function () { stopped = false; },

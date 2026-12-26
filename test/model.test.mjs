@@ -129,3 +129,8 @@ test('an answer that is not a catalogue is not used', () => {
   for (const c of [null, undefined, 'x', {}, { apps: [] }, { inputs: [] }]) assert.equal(model.catalogue(c), null);
   assert.deepEqual(structuredClone(model.catalogue({ inputs: [null, { id: 'hdmi1' }], apps: [null] })), { inputs: [{ id: 'hdmi1' }], apps: [] });
 });
+
+test('an input that is used without choosing is not said to need it', () => {
+  const saved = { ...none(), inputs: { 'hdmi4|hdmi 4': { asked: true } } };
+  assert.equal(read([hdmi(4, 'HDMI 4')], saved).inputs[0].label, 'HDMI 4');
+});

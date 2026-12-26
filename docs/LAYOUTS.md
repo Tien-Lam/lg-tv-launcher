@@ -6,7 +6,7 @@ A layout is one way of drawing the launcher. It draws the inputs and apps it is 
 
 ## Steps
 
-1. Make `app/layouts/<id>/` with `layout.js` and `layout.css`. The ids are already in [`app/layouts/index.js`](../app/layouts/index.js): `shelf`, `one-at-a-time`, `four-doors`, `right-now`.
+1. Make `app/layouts/<id>/` with `layout.js` and `layout.css`. Add its id and name to [`app/layouts/index.js`](../app/layouts/index.js).
 2. Work on it with `npm start` and `?layout=<id>`, which shows it before it is ready.
 3. When it is done, set `ready: true` in `app/layouts/index.js` and add its option to `layout` in `app/launcher.json`. Settings and the Glasshouse dashboard then offer it, and `npm test` runs it on every stand-in TV.
 4. Add `preview.webp`, a 640x360 picture of it for Settings, made with drawings only, never photos.
@@ -73,6 +73,7 @@ An input:
 | `port`, `portNumber` | "HDMI 2" and 2. `portNumber` is 0 for USB and AV |
 | `shared` | Whether something else is on the same port |
 | `empty` | Whether nothing is plugged in |
+| `ask` | Whether `api.open` will ask what it is first |
 | `recognised` | `chosen` by the owner, `matched` to a model, `likely`, `unknown` or `empty` |
 
 Treat the state as read-only.

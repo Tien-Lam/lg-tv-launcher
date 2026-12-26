@@ -50,9 +50,7 @@
 
       if (window.Glasshouse.onWheel) {
         window.Glasshouse.onWheel(function (step, direction) {
-          // The shared screens are lists, which only up and down go through.
-          if (direction === 'vertical' || Launcher.panelOpen()) send(step > 0 ? 'down' : 'up');
-          else send(step > 0 ? 'right' : 'left');
+          if (direction === 'vertical') send(step > 0 ? 'down' : 'up'); else Launcher.wheel(step);
         });
       }
     },

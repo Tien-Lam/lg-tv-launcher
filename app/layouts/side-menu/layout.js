@@ -28,7 +28,10 @@
     function writeName(name, focused) {
       if (name.focused === focused) return;
       name.focused = focused;
-      if (focused) ui.words(name.e, name.full); else name.e.textContent = name.short;
+      if (!focused) { name.e.textContent = name.short; return; }
+      ui.toggle(name.e, 'loose', false);
+      ui.words(name.e, name.full);
+      ui.toggle(name.e, 'loose', name.e.scrollWidth > name.e.clientWidth); // A word wider than the tile may break.
     }
     function fitName(tile, i) {
       var e = tile.querySelector('.name'), view = state.inputs[i], name = { e: e, full: view.name };
@@ -55,7 +58,7 @@
       // Two rows fit: keep the focused one among them.
       var row = Math.floor(input / cols), last = Math.ceil(count() / cols) - 1;
       var top = Math.max(0, Math.min(row, last - 1));
-      rows.style.transform = 'translateY(' + ui.px(-top * rowStep) + ')';
+      ui.slide(rows, 'translateY(' + ui.px(-top * rowStep) + ')');
     }
 
     function toInput(i) {
@@ -165,7 +168,7 @@
         var lastRow = Math.floor((count() - 1) / cols) * cols;
         toInput(lastRow + Math.floor((app + 0.5) * cols / APPS));
       }
-      else if (name === 'ok') api.openApp(state.apps[app]);
+      else if (name === 'ok' || name === 'hold') api.openApp(state.apps[app]);
       else if (name === 'back') toInput(input);
     }
 
@@ -173,7 +176,7 @@
       if (name === 'up') toMenu(item - 1);
       else if (name === 'down') toMenu(item + 1);
       else if (name === 'right' || name === 'back') toInput(input);
-      else if (name === 'ok') items[item].ok();
+      else if (name === 'ok' || name === 'hold') items[item].ok();
     }
 
     return {
@@ -181,6 +184,13 @@
       key: function (name) {
         if (!state) return;
         if (zone === 'menu') menuKey(name); else if (zone === 'apps') appsKey(name); else inputsKey(name);
+      },
+      // The wheel goes through the inputs and on to the apps, or through the menu.
+      wheel: function (by) {
+        if (!state) return;
+        if (zone === 'menu') return toMenu(item + by);
+        var i = (zone === 'apps' ? count() + app : input) + by;
+        if (i >= count() && apps.length) toApp(i - count()); else toInput(i);
       },
       // Home goes back to the last input opened.
       home: function () { item = 0; toInput(Math.max(0, Launcher.model.indexOf(state.inputs, state.last))); }

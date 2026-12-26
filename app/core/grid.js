@@ -59,7 +59,7 @@
         else if (row.top + row.height > top + height) top = row.top + row.height - height;
         top = Math.max(0, Math.min(top, end - height));
       } else top = 0;
-      page.style.transform = 'translateY(' + ui.px(-top) + ')';
+      ui.slide(page, 'translateY(' + ui.px(-top) + ')');
       fill();
     }
 
@@ -100,7 +100,8 @@
       key: function (name) {
         var x = cell();
         if (!x) return on.leave ? !!on.leave(name) : false;
-        if (name === 'ok' || name === 'hold') { if (x[name]) x[name](); return true; }
+        // Held a little long, OK is still OK where holding means nothing.
+        if (name === 'ok' || name === 'hold') { if (x[name] || x.ok) (x[name] || x.ok)(); return true; }
         if (name === 'left' && c > 0) c--;
         else if (name === 'right' && c < rows[r].cells.length - 1) c++;
         else if (name === 'up' && r > 0) { r--; c = nearest(rows[r], middle(x)); }

@@ -14,6 +14,9 @@
 
   function clean(s) { return String(s || '').replace(/\s+/g, ' ').replace(/^ | $/g, ''); }
 
+  // "Apple TV 4K (2nd generation)" is for picking the right one. On screen it is an Apple TV 4K.
+  model.shortName = function (device) { return device.name.replace(/ \([^()]*\)$/, ''); };
+
   function object(v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
   function text(v) { return typeof v === 'string' && /\S/.test(v) ? v : null; }
 
@@ -101,7 +104,7 @@
     if (chosen) {
       view.recognised = 'chosen';
       view.device = chosen;
-      view.name = chosen.name;
+      view.name = model.shortName(chosen);
     } else {
       match = devices.match(raw);
       if (match) {
@@ -109,7 +112,7 @@
         view.device = devices.get(match.id);
         view.name = clean(raw.title);
         if (view.name.length <= CEC_NAME && (match.confidence === 'model' || match.confidence === 'family')) {
-          view.name = match.name || view.device.name;
+          view.name = match.name || model.shortName(view.device);
         }
       }
     }
@@ -124,7 +127,7 @@
 
   function label(view) {
     if (view.empty) return view.name === view.port ? 'Nothing plugged in' : view.port + ', nothing plugged in';
-    if (view.recognised === 'unknown') return (view.port ? view.port + ', c' : 'C') + 'hoose the device';
+    if (view.ask) return (view.port ? view.port + ', c' : 'C') + 'hoose the device';
     return view.port + (view.shared ? ', shared' : '');
   }
 

@@ -76,7 +76,9 @@
     chooseDevice: function (input) { Launcher.panels.picker(input); },
     // Keeps an element showing the time for as long as it is on the page.
     clock: function (e) { clocks.push(e); e.textContent = model.time(new Date(), tv.state.settings.clock24); return e; },
-    say: say
+    say: say,
+    // For what usually shows at once: says so if it is still waiting() a moment later.
+    sayLate: function (text, waiting) { setTimeout(function () { if (waiting()) say(text, 10000); }, 300); }
   };
 
   // ---- Panels: { el, key(name), update(state), close() }, only el needed.
@@ -162,13 +164,13 @@
   // Only the layout in use is loaded: its style and script are fetched here.
   function useLayout() {
     var id = wanted();
-    if (!id || loading === id) return;
+    if (!id || loading && loading.id === id) return;
     if (working() && current.id === id) { loading = null; return; } // Anything on its way is no longer wanted
-    loading = id;
+    var load = loading = { id: id }; // Not the id alone: the same one can be chosen again meanwhile
     var style = ui.el('link'), base = 'layouts/' + id + '/', waiting = 2;
     function ready() {
-      if (loading !== id && style.parentNode) document.head.removeChild(style); // Another was chosen meanwhile
-      if (--waiting || loading !== id) return;
+      if (loading !== load && style.parentNode) document.head.removeChild(style); // Another was chosen meanwhile
+      if (--waiting || loading !== load) return;
       drop();
       loading = null;
       var root = ui.el('div', 'layout');
@@ -192,7 +194,7 @@
     }
     function broke() {
       if (style.parentNode) document.head.removeChild(style);
-      if (loading === id) failed(id, new Error('Missing file'));
+      if (loading === load) failed(id, new Error('Missing file'));
     }
     style.rel = 'stylesheet';
     style.onload = ready;
@@ -219,9 +221,17 @@
     announced = id;
     tv.setSetting('layout', id, cb);
     announce();
+    if (announced) api.sayLate('Loading ' + find(id).name + '…', function () { return announced === id; });
   };
 
   // ---- Events
+  // The wheel, one step on or back.
+  Launcher.wheel = function (by) {
+    if (panels.length) return key(by > 0 ? 'down' : 'up'); // Lists, which only up and down go through.
+    wake();
+    if (current && current.layout.wheel) call('wheel', by); else key(by > 0 ? 'right' : 'left');
+  };
+
   function key(name) {
     wake();
     var top = panels[panels.length - 1];
@@ -231,6 +241,8 @@
   }
 
   function home() {
+    pressed = new Date().getTime();
+    onCovered(false);
     wake();
     Launcher.closePanel(panels[0]);
     call('home');
@@ -241,19 +253,39 @@
     // With nothing on screen, all of them are tried again.
     if (state.settings.layout !== chosen || !wanted()) { chosen = state.settings.layout; broken = {}; }
     useLayout();
-    if (current && !loading) call('update', state);
+    call('update', state);
     updatePanels();
     tick();
   }
 
   function onCovered(now) {
+    if (now === covered) return;
     covered = now;
     ui.toggle(document.documentElement, 'covered', now);
     call('covered', now);
-    Launcher.remote.reset();
+    if (now) Launcher.remote.reset(); // The key held as it comes back is meant for the launcher.
     setDim(false);
     watch();
     if (now) { clearTimeout(clockTimer); say(''); } else { tick(); tv.refresh(); }
+  }
+
+  /*
+   * Glasshouse says up to five seconds late that the launcher is back, so a key,
+   * the pointer or Home says it first. The key that ends the screen saver only wakes the screen.
+   */
+  var saver = false, pressed = 0;
+  function onUse(e) {
+    var waking = saver;
+    pressed = new Date().getTime();
+    saver = false;
+    onCovered(false);
+    if (waking && e.type === 'keydown') { e.preventDefault(); e.stopPropagation(); }
+  }
+  function onBeat(view) {
+    // An answer from before the last press still says it is covered.
+    if (Math.abs(new Date().getTime() - pressed) < 4000) return;
+    saver = view.saver;
+    onCovered(view.covered || document.hidden);
   }
 
   if (location.hash === '#pictures' && window.Glasshouse) return Launcher.pictures.page();
@@ -262,7 +294,7 @@
   resize();
   stage.appendChild(toast);
   stage.appendChild(dim);
-  ['keydown', 'mousemove', 'mousedown', 'touchstart'].forEach(function (name) { document.addEventListener(name, wake, true); });
+  ['keydown', 'mousemove', 'mousedown', 'touchstart'].forEach(function (name) { document.addEventListener(name, onUse, true); document.addEventListener(name, wake, true); });
   watch();
   if (!window.Glasshouse) {
     return say('Open this page through Glasshouse, or run the stand-in with: npm start', 0);
@@ -271,5 +303,8 @@
   Launcher.remote.start(key);
   window.Glasshouse.onHome(home);
   window.Glasshouse.onCovered(onCovered);
+  if (window.Glasshouse.onBeat) window.Glasshouse.onBeat(onBeat);
+  // Where Glasshouse stands in for LG's Home, only this tells of an app or input in front.
+  document.addEventListener('visibilitychange', function () { onCovered(document.hidden); });
   tv.start(update);
 })();

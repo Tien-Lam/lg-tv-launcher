@@ -59,7 +59,7 @@
       var item = items[at];
       if (item.live) api.openLiveTv(); else api.open(item);
     }
-    function options() { if (!items[at].live) api.showOptions(items[at]); }
+    function options() { if (items[at].live) open(); else api.showOptions(items[at]); }
 
     // ---- The scene: everything about the input in focus
     function dropOld() {
@@ -179,7 +179,7 @@
       var most = Math.max(0, all - stripWidth);
       shift = Math.max(right + 90 - stripWidth, Math.min(shift, left - 90));
       shift = Math.max(0, Math.min(most, shift));
-      pillsBox.style.transform = 'translateX(' + ui.px(-shift) + ')';
+      ui.slide(pillsBox, 'translateX(' + ui.px(-shift) + ')');
       ui.toggle(strip, 'more-left', shift > 1);
       ui.toggle(strip, 'more-right', shift < most - 1);
     }
@@ -256,7 +256,7 @@
       if (name === 'left') { if (app) toApp(app - 1); else toInput(at); }
       else if (name === 'right') toApp(app + 1);
       else if (name === 'up' || name === 'back') toInput(at);
-      else if (name === 'ok') apps[app].ok();
+      else if (name === 'ok' || name === 'hold') apps[app].ok();
     }
 
     // Names are measured, so again once the typeface is there.

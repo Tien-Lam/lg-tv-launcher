@@ -9,7 +9,9 @@
 .layout-shelf .toast { background: #fff6df; color: #2a1a0c; font-family: 'Bricolage Grotesque', 'Bricolage Grotesque Ext', sans-serif; }
 
 /* The light on the wall. It follows focus, and is what black devices stand out against. */
-.shelf .light { position: absolute; left: -10rem; top: -6.4rem; width: 20rem; height: 12.8rem; background: radial-gradient(closest-side, rgba(190, 219, 196, .95), rgba(120, 163, 145, .62) 38%, rgba(100, 140, 124, 0)); transition: transform .25s; }
+.shelf .light { position: absolute; left: -10rem; top: -6.4rem; width: 20rem; height: 12.8rem; background: radial-gradient(closest-side, rgba(190, 219, 196, .95), rgba(120, 163, 145, .62) 38%, rgba(100, 140, 124, 0)); transition: transform .25s; will-change: transform; }
+/* A layer of its own, or each move would draw most of the screen again. Not behind an app, where memory is short. */
+.covered .shelf .light { will-change: auto; }
 
 .shelf .board { position: absolute; left: 0; width: 100%; }
 .shelf .board.upper { top: 6.18rem; height: .58rem; background: linear-gradient(#d3a66e, #b07f49 14%, #8f6235); }
