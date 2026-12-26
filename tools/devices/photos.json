@@ -130,7 +130,7 @@
   "xbox-one-s": {
     "w": 800,
     "h": 363,
-    "author": "Evan-Amos , modified by Gunnar.offel",
+    "author": "Evan-Amos, modified by Gunnar.offel",
     "licence": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-One-S-Console-FL.png",
     "exactModel": true
@@ -643,7 +643,7 @@
     "w": 706,
     "h": 539,
     "author": "MiSTer Bible guide (photographer not named)",
-    "licence": "No licence stated",
+    "licence": "No licence stated, no reuse licence",
     "source": "https://boogermann.github.io/Bible_MiSTer/getting-started/introduction",
     "exactModel": true
   },
@@ -730,7 +730,7 @@
   "xbox-original": {
     "w": 800,
     "h": 332,
-    "author": "Remove white background. Original by Evan-Amos .",
+    "author": "Evan-Amos",
     "licence": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Xbox-Console-wDuke-L.png",
     "exactModel": true
@@ -864,11 +864,11 @@
     "exactModel": true
   },
   "fire-tv-stick-4k-select": {
-    "w": 110,
-    "h": 177,
-    "author": "Amazon",
-    "licence": "Copyright Amazon, no reuse licence",
-    "source": "https://developer.amazon.com/docs/device-specs/device-specifications-fire-tv-streaming-media-player.html",
+    "w": 357,
+    "h": 625,
+    "author": "Owner not stated, probably Amazon",
+    "licence": "No licence stated, probably copyright Amazon, no reuse licence",
+    "source": "https://www.jbhifi.com.au/products/amazon-fire-tv-stick-4k-select",
     "exactModel": true
   },
   "fire-tv-stick-4k-plus-2nd-generation-4k-renamed": {
@@ -888,7 +888,7 @@
     "exactModel": true
   },
   "fire-tv-stick-4k-max-1st-generation": {
-    "w": 164,
+    "w": 137,
     "h": 282,
     "author": "Amazon",
     "licence": "Copyright Amazon, no reuse licence",
@@ -960,19 +960,19 @@
     "exactModel": true
   },
   "roku-streaming-stick-4k-3820x2": {
-    "w": 257,
-    "h": 77,
-    "author": "Roku",
-    "licence": "Copyright Roku, no reuse licence",
-    "source": "https://www.roku.com/products/players/roku-streaming-stick-4k",
+    "w": 800,
+    "h": 252,
+    "author": "Owner not stated, probably Roku",
+    "licence": "No licence stated, probably copyright Roku, no reuse licence",
+    "source": "https://nfm.com/roku-streaming-stick-4k-streaming-device-in-black-67844308/67844308.html",
     "exactModel": true
   },
   "roku-streaming-stick-4k-plus-3821x2": {
-    "w": 257,
-    "h": 77,
-    "author": "Roku",
-    "licence": "Copyright Roku, no reuse licence",
-    "source": "https://www.roku.com/products/players/roku-streaming-stick-4k",
+    "w": 800,
+    "h": 252,
+    "author": "Owner not stated, probably Roku",
+    "licence": "No licence stated, probably copyright Roku, no reuse licence",
+    "source": "https://nfm.com/roku-streaming-stick-4k-streaming-device-in-black-67844308/67844308.html",
     "exactModel": false
   },
   "roku-ultra-4850x": {
@@ -1032,11 +1032,11 @@
     "exactModel": true
   },
   "roku-streaming-stick-4k-3820x": {
-    "w": 257,
-    "h": 77,
-    "author": "Roku",
-    "licence": "Copyright Roku, no reuse licence",
-    "source": "https://www.roku.com/products/players/roku-streaming-stick-4k",
+    "w": 800,
+    "h": 252,
+    "author": "Owner not stated, probably Roku",
+    "licence": "No licence stated, probably copyright Roku, no reuse licence",
+    "source": "https://nfm.com/roku-streaming-stick-4k-streaming-device-in-black-67844308/67844308.html",
     "exactModel": true
   },
   "roku-streaming-stick-plus-3810x": {
@@ -2113,7 +2113,7 @@
   },
   "sonos-beam-gen-2": {
     "w": 800,
-    "h": 488,
+    "h": 133,
     "author": "Owner not stated, probably Sonos",
     "licence": "No licence stated, probably copyright Sonos, no reuse licence",
     "source": "https://www.audioadvice.com/products/sonos-beam-gen-2-black",
@@ -2441,7 +2441,7 @@
   },
   "bang-olufsen-beosound-theatre": {
     "w": 800,
-    "h": 235,
+    "h": 248,
     "author": "Bang & Olufsen",
     "licence": "Copyright Bang & Olufsen, no reuse licence",
     "source": "https://www.bang-olufsen.com/en/us/soundbars/beosound-theatre",

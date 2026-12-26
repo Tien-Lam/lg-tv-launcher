@@ -62,7 +62,7 @@ xbox-one.webp: Xbox One
   By Evan-Amos. Public domain
   https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-One-Console-Set-wKinect.jpg
 xbox-one-s.webp: Xbox One S
-  By Evan-Amos , modified by Gunnar.offel. Public domain
+  By Evan-Amos, modified by Gunnar.offel. Public domain
   https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-One-S-Console-FL.png
 xbox-one-s-all-digital.webp: Xbox One S All-Digital
   By Microsoft. Copyright Microsoft, no reuse licence
@@ -254,7 +254,7 @@ hyperkin-suparetron-hd.webp: Hyperkin SupaRetroN HD
   By Hyperkin. Copyright Hyperkin, no reuse licence
   https://jnlgame.com/products/hyperkin-suparetron-hd-gaming-console-for-super-nes-super-famicom-space-black-snes-super-nintendo
 mister-fpga.webp: MiSTer FPGA
-  By MiSTer Bible guide (photographer not named). No licence stated
+  By MiSTer Bible guide (photographer not named). No licence stated, no reuse licence
   https://boogermann.github.io/Bible_MiSTer/getting-started/introduction
 wii.webp: Wii
   By Evan-Amos. Public domain
@@ -287,7 +287,7 @@ sega-saturn.webp: Sega Saturn
   By Evan-Amos. Public domain
   https://commons.wikimedia.org/wiki/File:Sega-Saturn-Console-Set-Mk1.png
 xbox-original.webp: Xbox (original)
-  By Remove white background. Original by Evan-Amos .. Public domain
+  By Evan-Amos. Public domain
   https://commons.wikimedia.org/wiki/File:Xbox-Console-wDuke-L.png
 shield-tv-p2571.webp: SHIELD TV (P2571)
   By iFixit contributors. CC BY-NC-SA 3.0
@@ -338,8 +338,8 @@ fire-tv-stick-4k-max-2nd-generation.webp: Fire TV Stick 4K Max (2nd generation)
   By Amazon. Copyright Amazon, no reuse licence
   https://developer.amazon.com/docs/device-specs/device-specifications-fire-tv-streaming-media-player.html
 fire-tv-stick-4k-select.webp: Fire TV Stick 4K Select
-  By Amazon. Copyright Amazon, no reuse licence
-  https://developer.amazon.com/docs/device-specs/device-specifications-fire-tv-streaming-media-player.html
+  Owner not stated, probably Amazon. No licence stated, probably copyright Amazon, no reuse licence
+  https://www.jbhifi.com.au/products/amazon-fire-tv-stick-4k-select
 fire-tv-stick-4k-plus-2nd-generation-4k-renamed.webp: Fire TV Stick 4K Plus
   By Amazon. Copyright Amazon, no reuse licence
   https://developer.amazon.com/docs/device-specs/device-specifications-fire-tv-streaming-media-player.html
@@ -374,11 +374,11 @@ roku-streaming-stick-plus-3830x.webp: Roku Streaming Stick Plus (3830X)
   By Roku. Copyright Roku, no reuse licence
   https://www.roku.com/products/players/roku-streaming-stick-plus
 roku-streaming-stick-4k-3820x2.webp: Roku Streaming Stick 4K (3820X2)
-  By Roku. Copyright Roku, no reuse licence
-  https://www.roku.com/products/players/roku-streaming-stick-4k
+  Owner not stated, probably Roku. No licence stated, probably copyright Roku, no reuse licence
+  https://nfm.com/roku-streaming-stick-4k-streaming-device-in-black-67844308/67844308.html
 roku-streaming-stick-4k-plus-3821x2.webp: Roku Streaming Stick 4K+ (3821X2) (shows a similar model)
-  By Roku. Copyright Roku, no reuse licence
-  https://www.roku.com/products/players/roku-streaming-stick-4k
+  Owner not stated, probably Roku. No licence stated, probably copyright Roku, no reuse licence
+  https://nfm.com/roku-streaming-stick-4k-streaming-device-in-black-67844308/67844308.html
 roku-ultra-4850x.webp: Roku Ultra (4850X)
   By Roku. Copyright Roku, no reuse licence
   https://www.roku.com/products/players/roku-ultra
@@ -401,8 +401,8 @@ roku-premiere-3920x.webp: Roku Premiere (3920X)
   By Roku. Copyright Roku, no reuse licence
   https://www.whathifi.com/news/new-roku-premiere-4k-streamer-undercuts-amazon-fire-tv-stick-4k
 roku-streaming-stick-4k-3820x.webp: Roku Streaming Stick 4K (3820X)
-  By Roku. Copyright Roku, no reuse licence
-  https://www.roku.com/products/players/roku-streaming-stick-4k
+  Owner not stated, probably Roku. No licence stated, probably copyright Roku, no reuse licence
+  https://nfm.com/roku-streaming-stick-4k-streaming-device-in-black-67844308/67844308.html
 roku-streaming-stick-plus-3810x.webp: Roku Streaming Stick+ (3810X)
   By What Hi-Fi?. Copyright What Hi-Fi?, no reuse licence
   https://www.whathifi.com/roku/streaming-stick-plus/review

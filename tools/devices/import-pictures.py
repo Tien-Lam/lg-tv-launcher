@@ -103,7 +103,7 @@ def main():
     if problems or not photos:
         sys.exit('\n'.join(problems) or 'No photos')
     for p in photos.values():
-        p['author'] = ' '.join(re.sub('^Not stated,', 'Owner not stated,', p['author']).split())
+        p['author'] = ' '.join(re.sub('^Not stated,', 'Owner not stated,', p['author']).split()).replace(' ,', ',')
         p['licence'] = ' '.join(p['licence'].split())
 
     for folder in ('photos', 'drawings'):
