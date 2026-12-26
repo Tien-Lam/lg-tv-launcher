@@ -223,6 +223,7 @@
     // ---- What is where
     function arrange(again) {
       var now = new Date(), first, i;
+      again = again && !moving; // The one being moved stays in focus.
       first = suggestion ? Launcher.model.indexOf(state.inputs, suggestion.key) : -1;
       if (again || first < 0) {
         suggestion = suggest(state, now);
@@ -278,7 +279,7 @@
         state = next;
         drawCorner();
         // An input just opened is in the history already; moving it now would show as a jump.
-        arrange(idle() && !moving);
+        arrange(idle());
       },
       key: function (name) {
         if (!state) return;
