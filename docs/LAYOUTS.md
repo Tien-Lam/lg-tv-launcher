@@ -92,6 +92,7 @@ Treat the state as read-only.
 - `picture(picture, w, h)`: an `<img>` as large as fits
 - `logo(logo, w, h)`: the logo in the current text colour, or `null`
 - `slide(el, transform)`: scrolls a row or page, at once while a key is held
+- `inSight(first, at, fit, count)`: which of a row's things comes first so that `at` shows, moving no more than needed. Don't scroll for a pointer: what it is on would leave from under it
 - `icon(name, size)`: `tv`, `apps`, `home` or `settings`. `appIcon(app, size)`
 - `grid(box, height, on)` and `gridRows(list, options)`: a scrolling page of rows, which the shared screens use. See [`app/core/grid.js`](../app/core/grid.js)
 - `pointer(el, { focus, ok, hold })`: makes an element work with the Magic Remote, a mouse and touch

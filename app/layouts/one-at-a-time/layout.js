@@ -53,7 +53,7 @@
     var state = null, items = [], pills = [], apps = [], shift = 0, stripWidth = 0;
     // Where focus is: zone is 'inputs' or 'apps'. An input is followed by its key.
     var zone = 'inputs', key = null, at = 0, app = 0;
-    var scene = null, old = null, oldTimer = null, drawn = '';
+    var byPointer = false, scene = null, old = null, oldTimer = null, drawn = '';
 
     function open() {
       var item = items[at];
@@ -187,6 +187,7 @@
     function toInput(i, way, pointed) {
       if (!items.length) return toApp(app);
       zone = 'inputs';
+      byPointer = !!pointed;
       if (i !== at && !way) way = i > at ? 1 : -1;
       at = i;
       key = items[at].key;
@@ -241,7 +242,7 @@
       ui.clear(pillsBox);
       pills = items.map(drawPill);
 
-      if (zone === 'inputs' || !had) toInput(at); else toApp(app);
+      if (zone === 'inputs' || !had) toInput(at, 0, byPointer && had === items.length); else toApp(app);
     }
 
     function inputsKey(name) {

@@ -118,7 +118,7 @@
 
     // items is what the row shows: the suggestion, the other inputs, then Live TV.
     var state = null, items = [], tiles = [], buttons = [], suggestion = null, heading = null;
-    var zone = 'inputs', key = null, at = 0, button = 0, touched = 0, timer = null, sky = null, moving = false, from = 0, first = 0;
+    var zone = 'inputs', key = null, at = 0, button = 0, touched = 0, timer = null, sky = null, moving = false, from = 0, first = 0, byPointer = false;
 
     function idle() { return Math.abs(new Date().getTime() - touched) > IDLE_MS; }
     function touch() { touched = new Date().getTime(); }
@@ -137,6 +137,7 @@
       if (!items.length) return toCorner(button);
       var before = key;
       zone = 'inputs';
+      byPointer = !!pointed;
       at = i;
       key = items[at].key;
       if (key !== before) drawHero();
@@ -240,6 +241,7 @@
         suggestion = suggest(state, now);
         first = suggestion ? Launcher.model.indexOf(state.inputs, suggestion.key) : -1;
       }
+      var had = items.length;
       items = state.inputs.slice();
       // While one is being moved the row is in the owner's order, to show where it goes.
       if (first > 0 && !moving) items.unshift(items.splice(first, 1)[0]);
@@ -252,7 +254,7 @@
       at = i >= 0 ? i : Math.max(0, Math.min(items.length - 1, at));
       key = items.length ? items[at].key : null;
       if (again) zone = 'inputs';
-      if (zone === 'inputs' && items.length) show(); else toCorner(button);
+      if (zone === 'inputs' && items.length) show(byPointer && !again && items.length === had); else toCorner(button);
       // Last, as these measure: a tile measured before it is in focus would fade in again.
       drawHero();
       tiles.forEach(function (tile, j) { ui.shorten(tile.lastChild, { name: shortName(items[j]), device: items[j].device }); });

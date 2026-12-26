@@ -192,8 +192,8 @@ for (const id of layouts) {
 }
 
 test('what is pointed at stays under the pointer, however many inputs there are', { skip }, async () => {
-  for (const [id, tile] of [['side-menu', '.tile'], ['right-now', '.tile'], ['four-doors', '.pick'], ['shelf', '.thing'], ['one-at-a-time', '.pill']]) {
-    const { page, close } = await open(`?layout=${id}&tv=many`);
+  for (const [id, tile, tv = 'many'] of [['side-menu', '.tile'], ['right-now', '.tile'], ['four-doors', '.pick'], ['shelf', '.thing'], ['one-at-a-time', '.pill'], ['one-at-a-time', '.pill', 'mixed']]) {
+    const { page, close } = await open(`?layout=${id}&tv=${tv}`);
     // Eight on one port, so that Four doors has a third row too.
     if (id === 'four-doors') {
       await page.evaluate(() => window.FakeTV.set({ inputs: Array.from({ length: 8 }, (_, i) => ({ id: `d${i}`, title: `Device ${i}`, port: 2 })) }));
@@ -201,16 +201,20 @@ test('what is pointed at stays under the pointer, however many inputs there are'
     }
     await settle(page);
     const wrong = [];
-    for (let i = 0; i < 10; i++) {
-      const box = await page.locator(tile).nth(i).boundingBox({ timeout: 500 }).catch(() => null);
-      if (!box) break;
-      const x = Math.min(box.x + box.width / 2, 1275), y = box.y + box.height / 2;
-      const seen = await page.evaluate(([q, n, px, py]) => document.querySelectorAll(q)[n].contains(document.elementFromPoint(px, py)), [tile, i, x, y]);
-      if (!seen) continue;
-      await page.mouse.move(x, y);
-      await page.waitForTimeout(350);
-      const pointed = await page.evaluate(([q, n, px, py]) => document.querySelectorAll(q)[n].contains(document.elementFromPoint(px, py)), [tile, i, x, y]);
-      if (!pointed) wrong.push(i);
+    // Near both ends as well: one that grows or shrinks in focus moves the others a little.
+    for (let i = 0; i < 10; i++) for (const part of [0.08, 0.5, 0.92]) {
+      const spot = () => page.evaluate(([q, n, p]) => {
+        const e = document.querySelectorAll(q)[n], r = e && e.getBoundingClientRect();
+        return r && [r.left + r.width * p, r.top + r.height / 2];
+      }, [tile, i, part]);
+      const on = ([x, y]) => page.evaluate(([q, n, px, py]) => document.querySelectorAll(q)[n].contains(document.elementFromPoint(px, py)), [tile, i, x, y]);
+      const at = await spot();
+      if (!at || !await on(at)) continue;
+      await page.mouse.move(...at);
+      await page.waitForTimeout(260);
+      // Also when everything is drawn again, as after opening it.
+      await page.evaluate(() => new Promise((done) => window.Launcher.tv.refresh(done)));
+      if (!await on(at)) wrong.push([i, part]);
     }
     assert.deepEqual(wrong, [], id);
     await close();
