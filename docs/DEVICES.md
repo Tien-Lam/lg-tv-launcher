@@ -47,7 +47,7 @@ A device shows its photo if the package has one, then its drawing, then a generi
 
 ## Changing it
 
-The sources are in `tools/devices/`. After a change, run `node tools/devices/build.mjs` to write `app/devices/data.js`, then `node --test`.
+The sources are in `tools/devices/`. After a change, run `node tools/devices/build.mjs` to write `app/devices/data.js`, then `npm test`.
 
 | File | Holds |
 | --- | --- |

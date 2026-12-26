@@ -1,7 +1,7 @@
 /*
  * The device library: turns the name a TV gives an input into a device with a
  * picture, logo and colour, and lists devices for choosing one by hand.
- * docs/devices.md describes the calls. Written for Chromium 38 (webOS 3).
+ * docs/DEVICES.md describes the calls. Written for Chromium 38 (webOS 3).
  */
 (function () {
   'use strict';
