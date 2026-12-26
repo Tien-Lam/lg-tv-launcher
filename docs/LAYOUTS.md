@@ -73,7 +73,7 @@ An input:
 | `port`, `portNumber` | "HDMI 2" and 2. `portNumber` is 0 for USB and AV |
 | `shared` | Whether something else is on the same port |
 | `empty` | Whether nothing is plugged in |
-| `recognised` | `chosen` by the owner, `matched` to a model, `likely`, `remembered` from before, `unknown` or `empty` |
+| `recognised` | `chosen` by the owner, `matched` to a model, `likely`, `unknown` or `empty` |
 
 Treat the state as read-only.
 
