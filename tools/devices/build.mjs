@@ -36,6 +36,7 @@ export function compact(text) {
 export function build() {
   const source = read('devices.json');
   const logos = read('logos.json');
+  const photos = read('photos.json');
   const drawings = read('drawings.json');
   const ids = new Set(source.map((d) => d.id));
   const problems = [];
@@ -45,12 +46,13 @@ export function build() {
     const category = categoryOf.get(d.category);
     if (!category) problems.push(`${d.id}: unknown category ${d.category}`);
     if (d.logo && !logos[d.logo]) problems.push(`${d.id}: no logo ${d.logo}`);
+    const photo = photos[d.id];
     const drawing = drawings.devices[d.id];
-    if (!drawing || !drawings.files[drawing]) problems.push(`${d.id}: no drawing`);
+    if (!photo && !drawings.files[drawing]) problems.push(`${d.id}: no photo or drawing`);
     const out = {
       id: d.id, name: d.name, brand: d.brand, category, year: d.year, priority: d.priority,
       accent: accents[d.logo] || accents[d.brand] || categoryAccents[category],
-      logo: d.logo, drawing,
+      logo: d.logo, ...(photo ? { photo: [photo.w, photo.h] } : { drawing }),
     };
     const size = drawings.sizes && drawings.sizes[d.id];
     if (size) out.size = size;

@@ -1,0 +1,1137 @@
+The photos in this folder come from the makers, photographers and sites named
+below. They are not covered by any licence of this project. Where a line says
+there is no reuse licence, ask the owner before using the photo elsewhere.
+
+Each photo was cut out, resized and compressed for this launcher. Those under a
+Creative Commons BY-SA or BY-NC-SA licence stay under that licence as changed:
+
+  CC0: https://creativecommons.org/publicdomain/zero/1.0/
+  CC BY 2.0: https://creativecommons.org/licenses/by/2.0/
+  CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+  CC BY-SA 2.0: https://creativecommons.org/licenses/by-sa/2.0/
+  CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/
+  CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+  CC BY-NC-SA 3.0: https://creativecommons.org/licenses/by-nc-sa/3.0/
+
+playstation-5-original-disc.webp: PlayStation 5 (original, disc)
+  By Osh33m, retouched by Soberian. CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense_with_transparent_background.png
+playstation-5-digital-edition-original.webp: PlayStation 5 Digital Edition (original)
+  By Sony Interactive Entertainment. Copyright Sony Interactive Entertainment, no reuse licence
+  https://www.playstation.com/en-us/ps5/
+playstation-5-slim-disc.webp: PlayStation 5 Slim (disc)
+  By Sony Interactive Entertainment. Copyright Sony Interactive Entertainment, no reuse licence
+  https://blog.playstation.com/2023/10/10/new-look-for-ps5-console-this-holiday-season/
+playstation-5-slim-digital-edition.webp: PlayStation 5 Slim Digital Edition
+  By Sony Interactive Entertainment. Copyright Sony Interactive Entertainment, no reuse licence
+  https://blog.playstation.com/2023/10/10/new-look-for-ps5-console-this-holiday-season/
+playstation-5-pro.webp: PlayStation 5 Pro
+  By Sony Interactive Entertainment. Copyright Sony Interactive Entertainment, no reuse licence
+  https://www.playstation.com/en-us/ps5/ps5-pro/
+playstation-4.webp: PlayStation 4
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:PS4-Console-wDS4.jpg
+playstation-4-slim.webp: PlayStation 4 Slim
+  By Sony Interactive Entertainment. Copyright Sony Interactive Entertainment, no reuse licence
+  https://www.gematsu.com/2016/09/ps4-slim-officially-announced
+playstation-4-pro.webp: PlayStation 4 Pro
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:Sony-PlayStation4-Pro-Console-FL.png
+playstation-3-original.webp: PlayStation 3 (original)
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:Ps3-fat-console.png
+playstation-3-slim.webp: PlayStation 3 Slim
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:PS3-slim-console.png
+playstation-3-super-slim.webp: PlayStation 3 Super Slim
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:Sony-PlayStation-3-4001B-wController-noBG.png
+xbox-series-x.webp: Xbox Series X
+  By Microsoft. Copyright Microsoft, no reuse licence
+  https://www.xbox.com/en-US/consoles/xbox-series-x
+xbox-series-x-digital-robot-white.webp: Xbox Series X Digital (Robot White)
+  By Microsoft. Copyright Microsoft, no reuse licence
+  https://www.xbox.com/en-US/consoles/xbox-series-x
+xbox-series-s-white.webp: Xbox Series S (white)
+  By Microsoft. Copyright Microsoft, no reuse licence
+  https://www.xbox.com/en-US/consoles/xbox-series-s
+xbox-series-s-carbon-black.webp: Xbox Series S (Carbon Black)
+  By Microsoft. Copyright Microsoft, no reuse licence
+  https://news.xbox.com/en-us/2023/06/11/xbox-series-s-1tb-black/
+xbox-one.webp: Xbox One
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-One-Console-Set-wKinect.jpg
+xbox-one-s.webp: Xbox One S
+  By Evan-Amos, modified by Gunnar.offel. Public domain
+  https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-One-S-Console-FL.png
+xbox-one-s-all-digital.webp: Xbox One S All-Digital
+  By Microsoft. Copyright Microsoft, no reuse licence
+  https://news.xbox.com/en-us/2019/04/16/xbox-one-s-all-digital-edition/
+xbox-one-x.webp: Xbox One X
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-One-X-Console-Set.jpg
+xbox-360-hdmi-models.webp: Xbox 360 (HDMI models)
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:Xbox-360-Elite-Console.png
+xbox-360-s.webp: Xbox 360 S
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:Xbox-360S-Console-Set.png
+xbox-360-e.webp: Xbox 360 E
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-360-E-wController.jpg
+nintendo-switch-2.webp: Nintendo Switch 2
+  By Nintendo. Copyright Nintendo, no reuse licence
+  https://www.nintendo.com/us/store/products/nintendo-switch-2-system-123669/
+nintendo-switch-oled-model.webp: Nintendo Switch OLED Model
+  By Nintendo. Copyright Nintendo, no reuse licence
+  https://www.nintendo.com/us/store/products/nintendo-switch-oled-model-white-set/
+nintendo-switch.webp: Nintendo Switch
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg
+wii-u.webp: Wii U
+  By Takimata (edited by: Tokyoship ). CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Wii_U_Console_and_Gamepad.png
+steam-machine.webp: Steam Machine
+  By Valve. Copyright Valve, no reuse licence
+  https://store.steampowered.com/sale/steammachine
+nex-playground.webp: Nex Playground
+  By Overlyenthusiasticsnoop. CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Nex_Playground_console.jpg
+atari-vcs.webp: Atari VCS
+  By Elosnoc. CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Atari_Vcs_Oynx.jpg
+steam-deck-lcd.webp: Steam Deck LCD
+  By Liam Dawe/GamingOnLinux, PNG version by VulcanSphere. CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Steam_Deck_(front).png
+steam-deck-oled.webp: Steam Deck OLED
+  By Valve. Copyright Valve, no reuse licence
+  https://store.steampowered.com/steamdeck
+asus-rog-xbox-ally.webp: ASUS ROG Xbox Ally
+  By ASUS. Copyright ASUS, no reuse licence
+  https://rog.asus.com/gaming-handhelds/rog-ally/rog-xbox-ally-2025/
+asus-rog-xbox-ally-x.webp: ASUS ROG Xbox Ally X
+  By ASUS. Copyright ASUS, no reuse licence
+  https://rog.asus.com/gaming-handhelds/rog-ally/rog-xbox-ally-x-2025/
+asus-rog-xbox-ally-x20.webp: ASUS ROG Xbox Ally X20
+  By ASUS / Microsoft. Copyright ASUS / Microsoft, no reuse licence
+  https://news.xbox.com/en-us/2026/10/15/asus-announces-availability-of-rog-xbox-ally-x20/
+asus-rog-ally.webp: ASUS ROG Ally
+  By ASUS. Copyright ASUS, no reuse licence
+  https://rog.asus.com/gaming-handhelds/rog-ally/rog-ally-2023/
+asus-rog-ally-x.webp: ASUS ROG Ally X
+  By ASUS. Copyright ASUS, no reuse licence
+  https://rog.asus.com/gaming-handhelds/rog-ally/rog-ally-x-2024/
+lenovo-legion-go.webp: Lenovo Legion Go
+  By Lenovo. Copyright Lenovo, no reuse licence
+  https://news.lenovo.com/pressroom/press-releases/legion-go-gaming-handheld-device-and-accessories/
+lenovo-legion-go-s.webp: Lenovo Legion Go S
+  By Lenovo. Copyright Lenovo, no reuse licence
+  https://news.lenovo.com/pressroom/press-releases/lenovo-legion-unleashes-next-gen-gaming-power-at-ces-2025/
+lenovo-legion-go-2.webp: Lenovo Legion Go 2 (shows a similar model)
+  By Lenovo. Copyright Lenovo, no reuse licence
+  https://news.lenovo.com/press-kits/ces-2025/front/
+msi-claw-a1m.webp: MSI Claw A1M
+  By MSI. Copyright MSI, no reuse licence
+  https://saiganak.com/product/msi-claw-a1mx-reveal/
+msi-claw-7-ai-plus-and-8-ai-plus.webp: MSI Claw 7 AI+ and 8 AI+
+  By MSI. Copyright MSI, no reuse licence
+  https://wccftech.com/msi-launches-the-claw-8-ai-and-claw-7-ai-gaming-handhelds-powered-by-intel-lunar-lake-processors/
+msi-claw-8-ex-ai-plus.webp: MSI Claw 8 EX AI+
+  By MSI. Copyright MSI, no reuse licence
+  https://wccftech.com/msi-officially-launches-claw-8-ex-ai-powered-by-intel-arc-g3-extreme/
+ayaneo-handheld-pcs.webp: AYANEO handheld PCs (shows a similar model)
+  By AYANEO. Copyright AYANEO, no reuse licence
+  https://www.ayaneo.com/product
+gpd-win-series.webp: GPD Win series (shows a similar model)
+  By GPD. Copyright GPD, no reuse licence
+  https://gpdstore.net
+retroid-pocket-5.webp: Retroid Pocket 5
+  By Retroid. Copyright Retroid, no reuse licence
+  https://www.goretroid.com/products/retroid-pocket-5-handheld
+retroid-pocket-6.webp: Retroid Pocket 6
+  By Retroid. Copyright Retroid, no reuse licence
+  https://www.goretroid.com/products/retroid-pocket-6-handheld
+ayn-odin-2.webp: AYN Odin 2
+  By AYN. Copyright AYN, no reuse licence
+  https://www.ayntec.com/products/odin-2-super-dock
+ayn-odin-3.webp: AYN Odin 3
+  By AYN. Copyright AYN, no reuse licence
+  https://www.ayntec.com/products/ayn-odin-3
+ayn-thor.webp: AYN Thor
+  By AYN. Copyright AYN, no reuse licence
+  https://www.ayntec.com/products/ayn-thor
+anbernic-rg353v.webp: Anbernic RG353V
+  By Anbernic. Copyright Anbernic, no reuse licence
+  https://anbernic.com/products/rg353v-rg353vs
+nes-classic-edition-classic-mini.webp: NES Classic Edition / Classic Mini
+  By MarcelBuehner. CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:NCM_Konsole_mit_Controller.jpg
+super-nes-classic-snes-classic-mini.webp: Super NES Classic / SNES Classic Mini
+  By FreeMediaKid!. CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Super_NES_Classic_Edition_console_FL.jpg
+sega-genesis-mini-mega-drive-mini.webp: Sega Genesis Mini / Mega Drive Mini
+  By Wilfredo Rodríguez (Wilfredor). CC0
+  https://commons.wikimedia.org/wiki/File:Sega_Genesis_Mini_02.jpg
+sega-genesis-mini-2-mega-drive-mini-2.webp: Sega Genesis Mini 2 / Mega Drive Mini 2
+  By Sega. Copyright Sega, no reuse licence
+  https://www.player.one/sega-genesis-mini-2-all-set-october-27-release-north-america-148893
+sega-astro-city-mini.webp: Sega Astro City Mini
+  By Sega Toys. Copyright Sega Toys, no reuse licence
+  https://www.engadget.com/sega-astro-city-mini-arcade-36-games-130040542.html
+playstation-classic.webp: PlayStation Classic
+  By MarcelBuehner. CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:PlayStation_Classic_Konsole_%2B_Controller_(transparenter_Hintergrund).png
+atari-2600-plus.webp: Atari 2600+
+  By Atari / Plaion. Copyright Atari / Plaion, no reuse licence
+  https://www.plaionreplai.com/products/atari-2600
+atari-7800-plus.webp: Atari 7800+
+  By Atari / Plaion. Copyright Atari / Plaion, no reuse licence
+  https://www.plaionreplai.com/products/atari-7800
+intellivision-sprint.webp: Intellivision Sprint
+  By Atari / Plaion. Copyright Atari / Plaion, no reuse licence
+  https://www.plaionreplai.com/products/intellivision-sprint
+atari-gamestation-pro.webp: Atari Gamestation Pro
+  By My Arcade. Copyright My Arcade, no reuse licence
+  https://myarcade.com/products/atari-gamestation-pro
+atari-flashback-12-gold.webp: Atari Flashback 12 Gold
+  By AtGames. Copyright AtGames, no reuse licence
+  https://www.atgames.us/products/atari-flashback-12-gold-console
+thec64-mini.webp: THEC64 Mini
+  By Retro Games Ltd. Copyright Retro Games Ltd, no reuse licence
+  https://retrogames.biz/products/thec64-mini/
+thec64.webp: THEC64
+  By Retro Games Ltd. Copyright Retro Games Ltd, no reuse licence
+  https://retrogames.biz/products/thec64/
+thea500-mini.webp: THEA500 Mini
+  By Retro Games Ltd. Copyright Retro Games Ltd, no reuse licence
+  https://retrogames.biz/products/thea500-mini/
+the400-mini.webp: THE400 Mini
+  By Retro Games Ltd. Copyright Retro Games Ltd, no reuse licence
+  https://retrogames.biz/products/the400-mini/
+commodore-64-ultimate.webp: Commodore 64 Ultimate
+  By Commodore. Copyright Commodore, no reuse licence
+  https://commodore.net
+neo-geo-aes-plus.webp: Neo Geo AES+
+  By SNK / Plaion. Copyright SNK / Plaion, no reuse licence
+  https://www.plaionreplai.com/products/neogeo-aes
+neo-geo-mini.webp: Neo Geo Mini
+  By SNK. Copyright SNK, no reuse licence
+  https://www.snk-corp.co.jp/us/press/2018/091002/
+konami-turbografx-16-mini-pc-engine-mini.webp: Konami TurboGrafx-16 Mini / PC Engine Mini
+  By Konami. Copyright Konami, no reuse licence
+  https://www.konami.com/games/pcemini/us/en/
+analogue-super-nt.webp: Analogue Super Nt
+  By StroggPicker. CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:SuperNT_(cropped).jpg
+analogue-mega-sg.webp: Analogue Mega Sg (shows a similar model)
+  By Analogue. Copyright Analogue, no reuse licence
+  https://store.analogue.co/products/mega-sg-usa
+analogue-duo.webp: Analogue Duo
+  By Analogue. Copyright Analogue, no reuse licence
+  https://store.analogue.co/products/analogue-duo-white
+analogue-3d.webp: Analogue 3D
+  By Analogue. Copyright Analogue, no reuse licence
+  https://store.analogue.co/products/analogue-3d-black
+analogue-pocket-with-dock.webp: Analogue Pocket with Dock
+  By Analogue. Copyright Analogue, no reuse licence
+  https://store.analogue.co/products/analogue-dock
+evercade-vs.webp: Evercade VS
+  By M0d3M. CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Evercade_vs_with_1_gamepad.png
+evercade-vs-r.webp: Evercade VS-R
+  By Blaze Entertainment. Copyright Blaze Entertainment, no reuse licence
+  https://www.plaionreplai.com/products/evercade-vs-r-solo-int
+polymega.webp: Polymega
+  By Playmaji. Copyright Playmaji, no reuse licence
+  https://polymega.com/products/polymega-base-unit-v2
+hyperkin-retron-5.webp: Hyperkin RetroN 5
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:Hyperkin-Retron5-Console-wController.jpg
+hyperkin-retron-3-hd.webp: Hyperkin RetroN 3 HD
+  By Hyperkin. Copyright Hyperkin, no reuse licence
+  https://wholesale.hyperkin.com/search?q=m03888
+hyperkin-suparetron-hd.webp: Hyperkin SupaRetroN HD
+  By Hyperkin. Copyright Hyperkin, no reuse licence
+  https://jnlgame.com/products/hyperkin-suparetron-hd-gaming-console-for-super-nes-super-famicom-space-black-snes-super-nintendo
+mister-fpga.webp: MiSTer FPGA
+  By MiSTer Bible guide (photographer not named). No licence stated, no reuse licence
+  https://boogermann.github.io/Bible_MiSTer/getting-started/introduction
+wii.webp: Wii
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:Wii-Console.png
+nintendo-gamecube.webp: Nintendo GameCube
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:GameCube-Console-Set.png
+nintendo-64.webp: Nintendo 64
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:Nintendo-64-wController-L.jpg
+super-nintendo-snes.webp: Super Nintendo (SNES)
+  By Evan-Amos. CC BY-SA 3.0 / GFDL
+  https://commons.wikimedia.org/wiki/File:SNES-Mod1-Console-Set.png
+nintendo-entertainment-system-nes.webp: Nintendo Entertainment System (NES)
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:NES-Console-Set.png
+playstation-2-and-ps2-slim.webp: PlayStation 2 and PS2 Slim
+  By Perchybits. CC0
+  https://commons.wikimedia.org/wiki/File:Sony_PlayStation_2.png
+playstation-ps1.webp: PlayStation (PS1)
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:PSX-Console-wController.png
+sega-dreamcast.webp: Sega Dreamcast
+  By Evan-Amos. CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Dreamcast-Console-Set.png
+sega-genesis-mega-drive.webp: Sega Genesis / Mega Drive
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:Sega-Genesis-Mod1-Set.jpg
+sega-saturn.webp: Sega Saturn
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:Sega-Saturn-Console-Set-Mk1.png
+xbox-original.webp: Xbox (original)
+  By Evan-Amos. Public domain
+  https://commons.wikimedia.org/wiki/File:Xbox-Console-wDuke-L.png
+shield-tv-p2571.webp: SHIELD TV (P2571)
+  By iFixit contributors. CC BY-NC-SA 3.0
+  https://www.ifixit.com/Device/Nvidia_Shield_TV_1st_Generation
+shield-tv-pro-p2571-500-gb.webp: SHIELD TV Pro (P2571, 500 GB)
+  By iFixit contributors. CC BY-NC-SA 3.0
+  https://www.ifixit.com/Device/Nvidia_Shield_Pro_Android_TV
+shield-tv-p2897-slimmer-box.webp: SHIELD TV (P2897, slimmer box)
+  By 之乎. CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:NVIDIA_SHIELD_TV_2017ver_console.jpg
+shield-tv-p3430-tube.webp: SHIELD TV (P3430, tube)
+  By NVIDIA. Copyright NVIDIA, no reuse licence
+  https://www.nvidia.com/en-us/shield/shield-tv/
+shield-tv-pro-p2897.webp: SHIELD TV Pro (P2897)
+  By NVIDIA. Copyright NVIDIA, no reuse licence
+  https://www.nvidia.com/en-us/shield/shield-tv-pro/
+apple-tv-4k-4th-generation.webp: Apple TV 4K (4th generation)
+  By Apple. Copyright Apple, no reuse licence
+  https://www.apple.com/apple-tv-4k/
+apple-tv-4k-3rd-generation.webp: Apple TV 4K (3rd generation)
+  By Apple. Copyright Apple, no reuse licence
+  https://support.apple.com/en-us/111839
+apple-tv-4k-2nd-generation.webp: Apple TV 4K (2nd generation)
+  By Apple. Copyright Apple, no reuse licence
+  https://support.apple.com/en-us/111922
+apple-tv-4k-1st-generation.webp: Apple TV 4K (1st generation)
+  By Apple. Copyright Apple, no reuse licence
+  https://support.apple.com/en-us/111929
+apple-tv-hd-4th-generation.webp: Apple TV HD (4th generation)
+  By Apple. Copyright Apple, no reuse licence
+  https://support.apple.com/en-us/101605
+apple-tv-3rd-generation.webp: Apple TV (3rd generation)
+  By Apple. Copyright Apple, no reuse licence
+  https://support.apple.com/en-us/101605
+apple-tv-2nd-generation.webp: Apple TV (2nd generation)
+  By Apple. Copyright Apple, no reuse licence
+  https://support.apple.com/en-us/101605
+apple-tv-1st-generation.webp: Apple TV (1st generation)
+  By Apple. Copyright Apple, no reuse licence
+  https://support.apple.com/en-us/101605
+fire-tv-stick-hd-2nd-generation.webp: Fire TV Stick HD (2nd generation)
+  By Amazon. Copyright Amazon, no reuse licence
+  https://developer.amazon.com/docs/device-specs/device-specifications-fire-tv-streaming-media-player.html
+fire-tv-stick-4k-3rd-generation.webp: Fire TV Stick 4K (3rd generation)
+  By Amazon. Copyright Amazon, no reuse licence
+  https://developer.amazon.com/docs/device-specs/device-specifications-fire-tv-streaming-media-player.html
+fire-tv-stick-4k-max-2nd-generation.webp: Fire TV Stick 4K Max (2nd generation)
+  By Amazon. Copyright Amazon, no reuse licence
+  https://developer.amazon.com/docs/device-specs/device-specifications-fire-tv-streaming-media-player.html
+fire-tv-stick-4k-select.webp: Fire TV Stick 4K Select
+  Owner not stated, probably Amazon. No licence stated, probably copyright Amazon, no reuse licence
+  https://www.jbhifi.com.au/products/amazon-fire-tv-stick-4k-select
+fire-tv-stick-4k-plus-2nd-generation-4k-renamed.webp: Fire TV Stick 4K Plus
+  By Amazon. Copyright Amazon, no reuse licence
+  https://developer.amazon.com/docs/device-specs/device-specifications-fire-tv-streaming-media-player.html
+fire-tv-stick-hd-1st-generation.webp: Fire TV Stick HD (1st generation)
+  By Amazon. Copyright Amazon, no reuse licence
+  https://developer.amazon.com/docs/device-specs/device-specifications-fire-tv-streaming-media-player.html
+fire-tv-stick-4k-max-1st-generation.webp: Fire TV Stick 4K Max (1st generation)
+  By Amazon. Copyright Amazon, no reuse licence
+  https://developer.amazon.com/docs/device-specs/device-specifications-fire-tv-streaming-media-player.html
+fire-tv-stick-3rd-generation.webp: Fire TV Stick (3rd generation)
+  By Amazon. Copyright Amazon, no reuse licence
+  https://www.whathifi.com/reviews/amazon-fire-tv-stick-3rd-generation
+fire-tv-stick-lite.webp: Fire TV Stick Lite
+  By TechRadar. Copyright TechRadar, no reuse licence
+  https://www.techradar.com/news/amazon-fire-tv-stick-lite
+fire-tv-stick-4k-1st-generation.webp: Fire TV Stick 4K (1st generation)
+  By Amazon. Copyright Amazon, no reuse licence
+  https://developer.amazon.com/docs/device-specs/device-specifications-fire-tv-streaming-media-player.html
+fire-tv-cube-3rd-generation.webp: Fire TV Cube (3rd generation)
+  By Amazon. Copyright Amazon, no reuse licence
+  https://www.whathifi.com/reviews/amazon-fire-tv-cube-3rd-generation
+fire-tv-cube-2nd-generation.webp: Fire TV Cube (2nd generation)
+  By Amazon. Copyright Amazon, no reuse licence
+  https://www.techradar.com/news/new-amazon-fire-tv-cube-enhances-your-watching-experience-with-dolby-vision
+fire-tv-cube-1st-generation.webp: Fire TV Cube (1st generation)
+  By Amazon. Copyright Amazon, no reuse licence
+  https://developer.amazon.com/docs/device-specs/device-specifications-fire-tv-streaming-media-player.html
+roku-streaming-stick-3840x.webp: Roku Streaming Stick (3840X)
+  By Roku. Copyright Roku, no reuse licence
+  https://www.roku.com/products/players/roku-streaming-stick
+roku-streaming-stick-plus-3830x.webp: Roku Streaming Stick Plus (3830X)
+  By Roku. Copyright Roku, no reuse licence
+  https://www.roku.com/products/players/roku-streaming-stick-plus
+roku-streaming-stick-4k-3820x2.webp: Roku Streaming Stick 4K (3820X2)
+  Owner not stated, probably Roku. No licence stated, probably copyright Roku, no reuse licence
+  https://nfm.com/roku-streaming-stick-4k-streaming-device-in-black-67844308/67844308.html
+roku-streaming-stick-4k-plus-3821x2.webp: Roku Streaming Stick 4K+ (3821X2) (shows a similar model)
+  Owner not stated, probably Roku. No licence stated, probably copyright Roku, no reuse licence
+  https://nfm.com/roku-streaming-stick-4k-streaming-device-in-black-67844308/67844308.html
+roku-ultra-4850x.webp: Roku Ultra (4850X)
+  By Roku. Copyright Roku, no reuse licence
+  https://www.roku.com/products/players/roku-ultra
+roku-ultra-4800x.webp: Roku Ultra (4800X)
+  By Roku. Copyright Roku, no reuse licence
+  https://digitaltrends.com/home-theater/roku-streambar-roku-ultra-2020
+roku-express-4k-plus-3941x.webp: Roku Express 4K+ (3941X)
+  By Roku. Copyright Roku, no reuse licence
+  https://www.slashgear.com/roku-express-4k-adds-hdr10-and-voice-remote-pro-gets-hey-roku-wakeword-13668108
+roku-express-4k-3940x.webp: Roku Express 4K (3940X) (shows a similar model)
+  By Roku. Copyright Roku, no reuse licence
+  https://www.slashgear.com/roku-express-4k-adds-hdr10-and-voice-remote-pro-gets-hey-roku-wakeword-13668108
+roku-express-3960x.webp: Roku Express (3960X)
+  By Roku. Copyright Roku, no reuse licence
+  https://cordcuttersnews.com/rokus-latest-express-adds-dual-band-wifi-new-subwoofer-incoming/
+roku-express-3930x.webp: Roku Express (3930X)
+  By Digital Trends. Copyright Digital Trends, no reuse licence
+  https://www.digitaltrends.com/home-theater/roku-express-2019-review
+roku-premiere-3920x.webp: Roku Premiere (3920X)
+  By Roku. Copyright Roku, no reuse licence
+  https://www.whathifi.com/news/new-roku-premiere-4k-streamer-undercuts-amazon-fire-tv-stick-4k
+roku-streaming-stick-4k-3820x.webp: Roku Streaming Stick 4K (3820X)
+  Owner not stated, probably Roku. No licence stated, probably copyright Roku, no reuse licence
+  https://nfm.com/roku-streaming-stick-4k-streaming-device-in-black-67844308/67844308.html
+roku-streaming-stick-plus-3810x.webp: Roku Streaming Stick+ (3810X)
+  By What Hi-Fi?. Copyright What Hi-Fi?, no reuse licence
+  https://www.whathifi.com/roku/streaming-stick-plus/review
+google-tv-streamer-4k.webp: Google TV Streamer (4K)
+  By Google. Copyright Google, no reuse licence
+  https://store.google.com/us/product/google_tv_streamer
+chromecast-with-google-tv-4k.webp: Chromecast with Google TV (4K)
+  By Google. Copyright Google, no reuse licence
+  https://www.whathifi.com/news/chromecast-with-google-tv-adds-remote-control-and-smart-ui
+chromecast-with-google-tv-hd.webp: Chromecast with Google TV (HD)
+  By Google. Copyright Google, no reuse licence
+  https://www.whathifi.com/news/chromecast-with-google-tv-hd-is-an-even-cheaper-video-streamer-undercuts-amazon-fire-stick
+chromecast-ultra.webp: Chromecast Ultra
+  By Y2kcrazyjoker4. CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Chromecast-Ultra-from-Stadia-Premiere-Edition-bundle.jpg
+chromecast-3rd-generation.webp: Chromecast (3rd generation)
+  By Google. Copyright Google, no reuse licence
+  https://www.techradar.com/reviews/chromecast
+chromecast-2nd-generation.webp: Chromecast (2nd generation)
+  By iFixit contributors. CC BY-NC-SA 3.0
+  https://www.ifixit.com/Device/Chromecast_2015
+chromecast-1st-generation.webp: Chromecast (1st generation)
+  By iFixit contributors. CC BY-NC-SA 3.0
+  https://www.ifixit.com/Device/Chromecast
+onn-4k-pro.webp: onn. 4K Pro
+  By Walmart. Copyright Walmart, no reuse licence
+  https://www.androidtv-guide.com/streaming-gaming/onn-walmart-4k-pro-js620k4/
+onn-4k-plus.webp: onn. 4K Plus
+  By Walmart. Copyright Walmart, no reuse licence
+  https://www.androidtv-guide.com/streaming-gaming/onn-walmart-4k-plus-streaming-box-google-tv/
+onn-4k-pro-first-version.webp: onn. 4K Pro (first version)
+  By Walmart. Copyright Walmart, no reuse licence
+  https://www.androidtv-guide.com/streaming-gaming/onn-walmart-4k-pro-gtv/
+onn-4k.webp: onn. 4K
+  By Walmart. Copyright Walmart, no reuse licence
+  https://www.androidtv-guide.com/streaming-gaming/onn-walmart-google-tv-2023/
+xiaomi-tv-box-s-2nd-gen.webp: Xiaomi TV Box S (2nd Gen)
+  By Xiaomi. Copyright Xiaomi, no reuse licence
+  https://www.mi.com/global/product/xiaomi-tv-box-s-2nd-gen/
+xiaomi-tv-box-s-3rd-gen.webp: Xiaomi TV Box S (3rd Gen)
+  By Xiaomi. Copyright Xiaomi, no reuse licence
+  https://www.mi.com/global/product/xiaomi-tv-box-s-3rd-gen/
+xiaomi-tv-stick-4k.webp: Xiaomi TV Stick 4K
+  By Xiaomi. Copyright Xiaomi, no reuse licence
+  https://www.mi.com/global/product/xiaomi-tv-stick-4k/
+xiaomi-mi-box-s.webp: Xiaomi Mi Box S
+  By Xiaomi. Copyright Xiaomi, no reuse licence
+  https://www.androidtv-guide.com/streaming-gaming/xiaomi-mi-box-s/
+tivo-stream-4k.webp: TiVo Stream 4K
+  By TiVo. Copyright TiVo, no reuse licence
+  https://www.androidtv-guide.com/streaming-gaming/tivo-stream-4k/
+homatics-box-r-4k-plus.webp: Homatics Box R 4K Plus
+  By Homatics. Copyright Homatics, no reuse licence
+  https://homatics.com/products/box-r-4k-plus
+thomson-google-tv-box.webp: Thomson Google TV box (shows a similar model)
+  By Thomson. Copyright Thomson, no reuse licence
+  https://leclaireur.fnac.com/test/605814-test-thomson-streaming-box-240g-un-boitier-multimedia-abordable-et-efficace/
+mecool-android-tv-box.webp: MECOOL Android TV box (shows a similar model)
+  By MECOOL. Copyright MECOOL, no reuse licence
+  https://www.androidtv-guide.com/streaming-gaming/mecool-km2-plus/
+formuler-iptv-box.webp: Formuler IPTV box (shows a similar model)
+  By Formuler. Copyright Formuler, no reuse licence
+  https://www.androidtv-guide.com/streaming-gaming/formuler-gtv/
+mag-iptv-box.webp: MAG IPTV box (shows a similar model)
+  By Infomir. Copyright Infomir, no reuse licence
+  https://infomir.eu/eng/products/archive/mag524/
+ugoos-am6b-plus.webp: Ugoos AM6B Plus
+  By Ugoos. Copyright Ugoos, no reuse licence
+  https://www.ugoos.com/ugoos-am6b-plus-2021
+vero-v.webp: Vero V
+  By OSMC. Copyright OSMC, no reuse licence
+  https://osmc.tv/vero/
+steam-link.webp: Steam Link
+  By iFixit contributors. CC BY-NC-SA 3.0
+  https://www.ifixit.com/Device/Steam_Link
+xfinity-x1-dvr-xg1.webp: Xfinity X1 DVR (XG1) (shows a similar model)
+  By Comcast. Copyright Comcast, no reuse licence
+  https://red-dot.org/project/xfinity-xg1v4-11693-11690
+xfinity-xi6-wireless-box.webp: Xfinity Xi6 wireless box
+  By Tom's Guide. Copyright Tom's Guide, no reuse licence
+  https://www.tomsguide.com/reviews/xfinity-flex
+xfinity-xione.webp: Xfinity XiOne
+  By Comcast. Copyright Comcast, no reuse licence
+  https://www.xfinity.com/support/articles/all-about-cable-boxes
+xumo-stream-box.webp: Xumo Stream Box
+  By Xumo. Copyright Xumo, no reuse licence
+  https://thedesk.net/2023/12/comcast-xumo-stream-box-now-available-xfinity/
+cox-contour-box-and-contour-stream-player.webp: Cox Contour box and Contour Stream Player (shows a similar model)
+  By Cox. Copyright Cox, no reuse licence
+  https://www.nexttv.com/news/cox-quietly-launches-xfinity-stream-based-contour-stream
+verizon-fios-tv-one-and-stream-tv.webp: Verizon Fios TV One and Stream TV (shows a similar model)
+  By Verizon. Copyright Verizon, no reuse licence
+  https://www.verizon.com/support/consumer/tv/equipment/stb-dvr/fios-tv-one
+directv-genie.webp: DIRECTV Genie
+  By DIRECTV. Copyright DIRECTV, no reuse licence
+  https://www.cabletv.com/blog/dish-hopper-3-vs-directv-genie
+directv-gemini.webp: DIRECTV Gemini
+  By Solid Signal. Copyright Solid Signal, no reuse licence
+  https://blog.solidsignal.com/?p=40484
+dish-hopper-3.webp: DISH Hopper 3
+  By DISH. Copyright DISH, no reuse licence
+  https://www.cabletv.com/blog/dish-hopper-3-vs-directv-genie
+dish-joey.webp: DISH Joey (shows a similar model)
+  By DISH. Copyright DISH, no reuse licence
+  https://www.ecoustics.com/products/dish-network-4k-joey/
+optimum-altice-one.webp: Optimum / Altice One
+  By Altice USA. Copyright Altice USA, no reuse licence
+  https://digitaltrends.com/?p=1320292
+tivo-edge-bolt-and-roamio.webp: TiVo Edge, Bolt and Roamio (shows a similar model)
+  By TiVo. Copyright TiVo, no reuse licence
+  https://www.soundandvision.com/content/tivo-edge-dvr-review
+zapperbox-and-adth-nextgen-tv-tuners.webp: ZapperBox and ADTH NextGen TV tuners (shows a similar model)
+  By ZapperBox. Copyright ZapperBox, no reuse licence
+  https://zapperbox.com
+bell-fibe-tv-box.webp: Bell Fibe TV box (shows a similar model)
+  By Bell. Copyright Bell, no reuse licence
+  https://support.bell.ca/fibe_tv/how-to-install-my-fibe-tv-equipment?step=1
+rogers-xfinity-box.webp: Rogers Xfinity box (shows a similar model)
+  By Tom's Guide. Copyright Tom's Guide, no reuse licence
+  https://www.tomsguide.com/reviews/xfinity-flex
+telus-optik-tv-box.webp: Telus Optik TV box (shows a similar model)
+  By TELUS. Copyright TELUS, no reuse licence
+  https://telus.com/tv/optik/4khdr
+videotron-helix-box.webp: Videotron Helix box (shows a similar model)
+  By Tom's Guide. Copyright Tom's Guide, no reuse licence
+  https://www.tomsguide.com/reviews/xfinity-flex
+sky-q-box.webp: Sky Q box
+  By Sky. Copyright Sky, no reuse licence
+  https://www.whathifi.com/sky/q/review
+sky-q-mini.webp: Sky Q Mini
+  By Sky. Copyright Sky, no reuse licence
+  https://choose.co.uk/tv/sky/reviews/sky-q-box
+sky-stream-puck.webp: Sky Stream puck
+  By Sky. Copyright Sky, no reuse licence
+  https://www.techradar.com/news/sky-stream-brings-the-best-of-sky-glass-to-any-tv-and-it-looks-great
+sky-plus-hd.webp: Sky+ HD
+  By Sky. Copyright Sky, no reuse licence
+  https://www.techradar.com/reviews/audio-visual/digital-tv-receivers/sky-hd-2tb-1109528/review
+now-tv-smart-stick-and-smart-box.webp: NOW TV Smart Stick and Smart Box (shows a similar model)
+  By What Hi-Fi?. Copyright What Hi-Fi?, no reuse licence
+  https://www.whathifi.com/now-tv/smart-stick/review
+virgin-tv-360-box.webp: Virgin TV 360 box
+  By Virgin Media. Copyright Virgin Media, no reuse licence
+  https://news.virginmediao2.co.uk/vm-archive/virgin-media-launches-new-tv-platform-offering-360-viewing-experience/
+virgin-tv-v6-box.webp: Virgin TV V6 box
+  By What Hi-Fi?. Copyright What Hi-Fi?, no reuse licence
+  https://www.whathifi.com/virgin-media/tv-v6/review
+virgin-stream-box.webp: Virgin Stream box
+  By Expert Reviews. Copyright Expert Reviews, no reuse licence
+  https://www.expertreviews.co.uk/virgin-media-stream
+ee-tv-box-pro-also-bt-tv-box-pro.webp: EE TV Box Pro (also BT TV Box Pro) (shows a similar model)
+  By TechRadar. Copyright TechRadar, no reuse licence
+  https://techradar.com/reviews/bt-tv-box-pro-review
+ee-tv-box-edge-also-bt-tv-box-edge.webp: EE TV Box Edge (also BT TV Box Edge)
+  By EE. Copyright EE, no reuse licence
+  https://ee.co.uk/tv/ee-tv-box-pro-edge-compare
+humax-aura-and-other-freeview-play-recorders.webp: Humax Aura and other Freeview Play recorders (shows a similar model)
+  By What Hi-Fi?. Copyright What Hi-Fi?, no reuse licence
+  https://www.whathifi.com/reviews/humax-aura
+manhattan-t4-r-and-manhattan-aero.webp: Manhattan T4-R and Manhattan Aero (shows a similar model)
+  By Manhattan. Copyright Manhattan, no reuse licence
+  https://manhattan-tv.com
+netgem-pleio-freely.webp: Netgem Pleio (Freely)
+  By Netgem. Copyright Netgem, no reuse licence
+  https://www.androidtv-guide.com/pay-tv-provider/pleio-netgem-freely/
+freesat-4k-box.webp: Freesat 4K box
+  By Expert Reviews. Copyright Expert Reviews, no reuse licence
+  https://www.expertreviews.co.uk/tvs/1411745/freesat-4k-tv-box-review
+freebox-player-free-tv-4k-revolution-and-others.webp: Freebox Player (Free TV 4K, Révolution and others) (shows a similar model)
+  By Free. Copyright Free, no reuse licence
+  https://assistance.free.fr/articles/freebox-mini-4k-quest-ce-que-cest-384
+orange-decodeur-tv-uhd-and-tv-6.webp: Orange Décodeur TV UHD and TV 6 (shows a similar model)
+  By Orange. Copyright Orange, no reuse licence
+  https://leclaireur.fnac.com/article/462159-orange-devoile-enfin-un-nouveau-decodeur-tv-plus-ecolo-et-compatible-wifi-6-et-dolby-atmos/
+bouygues-bbox-4k-and-b-tv-decoder.webp: Bouygues Bbox 4K and b.tv decoder (shows a similar model)
+  By Bouygues Telecom. Copyright Bouygues Telecom, no reuse licence
+  https://alloforfait.fr/actualites/95968-bouygues-telecom-decodeur-tv-bbox-4k-hdr.html
+sfr-box-7-and-box-8-tv-red-connect-tv.webp: SFR Box 7 and Box 8 TV, RED Connect TV (shows a similar model)
+  By SFR. Copyright SFR, no reuse licence
+  https://alloforfait.fr/tv/sfr/connect-tv
+canal-plus-decoder.webp: Canal+ decoder (shows a similar model)
+  By Canal+. Copyright Canal+, no reuse licence
+  https://www.avcesar.com/nouveau-decodeur-canal-ultra-hd-4k-dolby-atmos-satellite-ott-recapitulatif-specifications-et-fonctionnalites-23753
+magentatv-one-1st-to-3rd-generation.webp: MagentaTV One (1st to 3rd generation) (shows a similar model)
+  By Deutsche Telekom. Copyright Deutsche Telekom, no reuse licence
+  https://www.androidtv-guide.com/pay-tv-provider/deutsche-telekom-magentatv-one/
+magentatv-stick-1st-and-2nd-generation.webp: MagentaTV Stick (1st and 2nd generation) (shows a similar model)
+  By Deutsche Telekom. Copyright Deutsche Telekom, no reuse licence
+  https://www.telekom.de/tv/geraete/smart-tv-sticks/magentatv-stick
+vodafone-gigatv-box.webp: Vodafone GigaTV box (shows a similar model)
+  By Vodafone. Copyright Vodafone, no reuse licence
+  https://www.computerbase.de/2021-02/vodafone-gigatv-cable-box-2/
+1-1-tv-box.webp: 1&1 TV-Box
+  By 1&1. Copyright 1&1, no reuse licence
+  https://www.androidtv-guide.com/pay-tv-provider/11-tv-box/
+movistar-plus-plus-decoder.webp: Movistar Plus+ decoder (shows a similar model)
+  By Movistar. Copyright Movistar, no reuse licence
+  https://avpasion.com/movistar-plus-oferta-gratuita-descodificador-uhd
+timvision-box.webp: TIMVISION Box
+  By TIM. Copyright TIM, no reuse licence
+  https://www.tim.it/assistenza/assistenza-tecnica/guide-manuali/timvision-box-sagemcom
+ziggo-mediabox-next.webp: Ziggo Mediabox Next
+  By VodafoneZiggo. Copyright VodafoneZiggo, no reuse licence
+  https://www.ziggo.nl/klantenservice/apparaten/mediaboxen/mediabox-next
+kpn-tv-plus-box.webp: KPN TV+ Box
+  By KPN. Copyright KPN, no reuse licence
+  https://www.androidtv-guide.com/pay-tv-provider/kpn-tv-plus-box/
+proximus-and-telenet-tv-boxes.webp: Proximus and Telenet TV boxes (shows a similar model)
+  By Proximus. Copyright Proximus, no reuse licence
+  https://www.androidtv-guide.com/pay-tv-provider/proximus-v7-decoder/
+swisscom-and-sunrise-tv-boxes.webp: Swisscom and Sunrise TV boxes (shows a similar model)
+  By Swisscom. Copyright Swisscom, no reuse licence
+  https://www.androidtv-guide.com/pay-tv-provider/swisscom-tv-box-5/
+a1-xplore-tv-box.webp: A1 Xplore TV box (shows a similar model)
+  By A1. Copyright A1, no reuse licence
+  https://www.androidtv-guide.com/pay-tv-provider/a1-bulgaria-xplore-tv/
+allente-altibox-telia-and-dna-boxes.webp: Allente, Altibox, Telia and DNA boxes (shows a similar model)
+  By Altibox. Copyright Altibox, no reuse licence
+  https://www.androidtv-guide.com/pay-tv-provider/altibox-kstb7299/
+digi-and-digiturk-boxes.webp: DIGI and Digiturk boxes (shows a similar model)
+  By DIGI. Copyright DIGI, no reuse licence
+  https://www.androidtv-guide.com/pay-tv-provider/digi-s5a-tv-box/
+foxtel-iq5.webp: Foxtel iQ5
+  By Foxtel. Copyright Foxtel, no reuse licence
+  https://www.bandt.com.au/foxtel-officially-launches-the-iq5-set-top-box/
+foxtel-iq4.webp: Foxtel iQ4
+  By Foxtel. Copyright Foxtel, no reuse licence
+  https://www.comparetv.com.au/guides/iq4-upgrade-review-streaming-tv-plus-netflix-support
+hubbl.webp: Hubbl
+  By What Hi-Fi?. Copyright What Hi-Fi?, no reuse licence
+  https://www.whathifi.com/reviews/hubbl-hub
+fetch-mighty.webp: Fetch Mighty
+  By Fetch TV. Copyright Fetch TV, no reuse licence
+  https://www.thegoodguys.com.au/fetch-tv-mighty-4-uhd-pvr-1tb-m681t
+fetch-mini.webp: Fetch Mini
+  By Fetch TV. Copyright Fetch TV, no reuse licence
+  https://www.channelnews.com.au/review-fetch-tv-mini-a-mighty-199-content-streaming-box/
+telstra-tv.webp: Telstra TV (shows a similar model)
+  By Telstra. Copyright Telstra, no reuse licence
+  https://www.pickr.com.au/news/2019/telstra-tv-returns-with-roku-for-round-three/
+sky-box-and-sky-pod.webp: Sky Box and Sky Pod (shows a similar model)
+  By Sky New Zealand. Copyright Sky New Zealand, no reuse licence
+  https://nzherald.co.nz/business/sky-tvs-new-sky-box-the-pros-the-cons-the-verdict/5J6WOOEKNNBZDHBSYLBAYXJLWY
+tata-play-hd-4k-and-binge-plus.webp: Tata Play HD, 4K and Binge+ (shows a similar model)
+  By Tata Play. Copyright Tata Play, no reuse licence
+  https://www.androidtv-guide.com/pay-tv-provider/tata-sky-binge/
+airtel-xstream-box.webp: Airtel Xstream box
+  By Airtel. Copyright Airtel, no reuse licence
+  https://www.androidtv-guide.com/pay-tv-provider/airtel-xstream-smart-box/
+jiofiber-set-top-box.webp: JioFiber set-top box
+  By Jio. Copyright Jio, no reuse licence
+  https://telecomtalk.info/jiofiber-stb-features-detailed/219825/
+dish-tv-and-d2h-boxes.webp: Dish TV and d2h boxes (shows a similar model)
+  By Dish TV. Copyright Dish TV, no reuse licence
+  https://www.dishtv.in/products/dishsmrt-hub-antenna-2288.html
+b-tv-genie-tv-and-u-plus-tv-boxes.webp: B tv, Genie TV and U+tv boxes (shows a similar model)
+  By LG U+. Copyright LG U+, no reuse licence
+  https://www.androidtv-guide.com/pay-tv-provider/lg-uplus-u-uhd4/
+j-com-and-hikari-tv-boxes.webp: J:COM and Hikari TV boxes (shows a similar model)
+  By J:COM. Copyright J:COM, no reuse licence
+  https://www.androidtv-guide.com/pay-tv-provider/jcom-link-xa401/
+astro-ultra-and-ulti-box.webp: Astro Ultra and Ulti Box (shows a similar model)
+  By Astro. Copyright Astro, no reuse licence
+  https://www.astro.com.my/ultra
+singtel-and-starhub-tv-boxes.webp: Singtel and StarHub TV boxes (shows a similar model)
+  By StarHub. Copyright StarHub, no reuse licence
+  https://www.androidtv-guide.com/pay-tv-provider/starhub-tv-box/
+dstv-explora.webp: DStv Explora (shows a similar model)
+  By MultiChoice. Copyright MultiChoice, no reuse licence
+  https://techcentral.co.za/dstv-launches-4k-capable-explora-ultra-pvr/176844/
+bein-and-osn-boxes.webp: beIN and OSN boxes (shows a similar model)
+  By beIN. Copyright beIN, no reuse licence
+  https://www.bein.com/en/receivers/bein-tv
+claro-izzi-totalplay-and-sky-boxes.webp: Claro, Izzi, Totalplay and SKY boxes (shows a similar model)
+  By Totalplay. Copyright Totalplay, no reuse licence
+  https://www.xataka.com.mx/cine-y-tv/totalplay-tv-nuevo-decodificador-mexico-alexa-altavoces-compatibles-dolby-atmos-wi-fi-6-4k-hdr
+panasonic-dp-ub820.webp: Panasonic DP-UB820
+  By Panasonic. Copyright Panasonic, no reuse licence
+  https://shop.panasonic.com/products/streaming-4k-blu-ray-player-dolby-vision-hd-audio
+panasonic-dp-ub9000.webp: Panasonic DP-UB9000
+  By Panasonic. Copyright Panasonic, no reuse licence
+  https://shop.panasonic.com/products/reference-4k-blu-ray-player-dolby-vision-hd-audio-dp-ub9000p1k
+panasonic-dp-ub420.webp: Panasonic DP-UB420
+  By Panasonic. Copyright Panasonic, no reuse licence
+  https://shop.panasonic.com/products/streaming-4k-blu-ray-player-hi-res-audio
+panasonic-dp-ub150-ub154.webp: Panasonic DP-UB150 / UB154
+  By Panasonic. Copyright Panasonic, no reuse licence
+  https://shop.panasonic.com/products/4k-blu-ray-player-hdr10-hi-res-audio
+panasonic-dmp-bdt180.webp: Panasonic DMP-BDT180
+  Owner not stated, probably Panasonic. No licence stated, probably copyright Panasonic, no reuse licence
+  https://www.av.com/Home-Cinema/Panasonic-DMP-BDT180EB-Smart-Network-3D-Blu-ray-Player/50SS
+panasonic-dmp-ub900.webp: Panasonic DMP-UB900
+  Owner not stated, probably Panasonic. No licence stated, probably copyright Panasonic, no reuse licence
+  https://en.homecinesolutions.fr/p/15198-panasonic-dmp-ub900
+sony-ubp-x700.webp: Sony UBP-X700
+  By Sony. Copyright Sony, no reuse licence
+  https://www.whathifi.com/sony/ubp-x700/review
+sony-ubp-x800m2.webp: Sony UBP-X800M2
+  By Sony. Copyright Sony, no reuse licence
+  https://www.whathifi.com/reviews/sony-ubp-x800m2
+sony-bdp-s6700.webp: Sony BDP-S6700
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://www.listenup.com/products/bdp-s6700-blu-ray-player-with-4k-upscaling-and-wi-fi-for-streaming-video
+sony-bdp-s3700.webp: Sony BDP-S3700
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://www.multitronic.fi/sv/products/1412016
+sony-bdp-s1700.webp: Sony BDP-S1700
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://www.listenup.com/products/sony-bdp-s1700-blu-ray-player
+lg-ubk90.webp: LG UBK90
+  Owner not stated, probably LG. No licence stated, probably copyright LG, no reuse licence
+  https://www.xatakahome.com/reproductores/lg-estrenara-nuevos-reproductores-blu-ray-uhd-esta-primavera
+lg-ubk80.webp: LG UBK80
+  Owner not stated, probably LG. No licence stated, probably copyright LG, no reuse licence
+  https://www.coolblue.nl/en/product/809754/lg-ubk80.html
+lg-bp350.webp: LG BP350
+  Owner not stated, probably LG. No licence stated, probably copyright LG, no reuse licence
+  https://www.cityfurniturecanada.com/products/lg-blu-ray-player-with-built-in-wi-fi-bp350
+samsung-ubd-k8500.webp: Samsung UBD-K8500
+  By Samsung. Copyright Samsung, no reuse licence
+  https://www.samsung.com/uk/video-players/uhd-blu-ray-player/uhd-blu-ray-player-black-ubd-k8500-xu/
+samsung-ubd-m9500.webp: Samsung UBD-M9500
+  By Samsung. Copyright Samsung, no reuse licence
+  https://www.samsung.com/dk/video-players/uhd-blu-ray-player/ultra-hd-blu-ray-player-black-ubd-m9500-xe/
+samsung-bd-j5700.webp: Samsung BD-J5700
+  Owner not stated, probably Samsung. No licence stated, probably copyright Samsung, no reuse licence
+  https://icecat.biz/us/p/samsung/bd-j5700-za/dvd-blu-ray+players-bd-j5700-26234989.html
+oppo-udp-203.webp: OPPO UDP-203
+  Owner not stated, probably OPPO. No licence stated, probably copyright OPPO, no reuse licence
+  https://www.ecoustics.com/products/oppo-udp-203-4k-player/
+oppo-udp-205.webp: OPPO UDP-205
+  Owner not stated, probably OPPO. No licence stated, probably copyright OPPO, no reuse licence
+  https://www.cameralabs.com/oppo-udp-205-review
+magnetar-udp800.webp: Magnetar UDP800
+  By Magnetar. Copyright Magnetar, no reuse licence
+  https://magnetar-audio.com/bluray-player-udp-800/
+magnetar-udp900.webp: Magnetar UDP900
+  By Magnetar. Copyright Magnetar, no reuse licence
+  https://magnetar-audio.com/bluray-player-udp900/
+reavon-ubr-x100.webp: Reavon UBR-X100
+  Owner not stated, probably Reavon. No licence stated, probably copyright Reavon, no reuse licence
+  https://www.soundandvision.com/content/reavon-ubr-x100-and-ubr-x200-ultra-hd-blu-ray-players-review
+reavon-ubr-x200.webp: Reavon UBR-X200
+  Owner not stated, probably Reavon. No licence stated, probably copyright Reavon, no reuse licence
+  https://www.soundandvision.com/content/reavon-ubr-x100-and-ubr-x200-ultra-hd-blu-ray-players-review
+zidoo-z9x-pro.webp: Zidoo Z9X Pro
+  Owner not stated, probably Zidoo. No licence stated, probably copyright Zidoo, no reuse licence
+  https://selby.com.au/zidoo-z9x-pro-media-player.html
+dune-hd-media-player.webp: Dune HD media player (shows a similar model)
+  By Dune HD. Copyright Dune HD, no reuse licence
+  https://dune-hd.com/products/dune-hd-duo-cinema-8k
+kaleidescape-strato.webp: Kaleidescape Strato (shows a similar model)
+  Owner not stated, probably Kaleidescape. No licence stated, probably copyright Kaleidescape, no reuse licence
+  https://www.worldwidestereo.com/products/kaleidescape-strato-v-4k-movie-player-with-dolby-vision-960gb
+samsung-hw-q990h.webp: Samsung HW-Q990H
+  By Samsung. Copyright Samsung, no reuse licence
+  https://www.samsung.com/us/audio-devices/soundbar/q-series-soundbars-sku-hw-q990h-za/
+samsung-hw-q990f.webp: Samsung HW-Q990F
+  By Samsung. Copyright Samsung, no reuse licence
+  https://www.samsung.com/us/audio-devices/soundbar/q-series-11-1-4-ch-soundbar-rear-speakers-sku-hw-q990f-za/
+samsung-hw-q990d.webp: Samsung HW-Q990D
+  By Samsung. Copyright Samsung, no reuse licence
+  https://www.samsung.com/us/audio-devices/soundbar/q-series-11-1-4-ch-wireless-dolby-atmos-soundbar-rear-speakers-w-q-symphony-hw-q990d-sku-hw-q990d-za/
+samsung-hw-q800h.webp: Samsung HW-Q800H
+  By Samsung. Copyright Samsung, no reuse licence
+  https://www.samsung.com/us/audio-devices/soundbar/q-series-5-1-2-ch-soundbar-subwoofer-sku-hw-q800h-za/
+samsung-hw-qs90h.webp: Samsung HW-QS90H
+  Owner not stated, probably Samsung. No licence stated, probably copyright Samsung, no reuse licence
+  https://www.listenup.com/products/samsung-hw-qs90h-q-series-7-1-2-channel-all-in-one-soundbar
+samsung-hw-q900h.webp: Samsung HW-Q900H
+  Owner not stated, probably Samsung. No licence stated, probably copyright Samsung, no reuse licence
+  https://www.listenup.com/products/samsung-q-series-hw-q900h-7-1-2-channel-soundbar-with-subwoofer
+samsung-hw-s800d.webp: Samsung HW-S800D
+  By Samsung. Copyright Samsung, no reuse licence
+  https://www.samsung.com/hk/audio-devices/soundbar/s800d-black-hw-s800d-zk/
+lg-s95tr.webp: LG S95TR
+  By LG. Copyright LG, no reuse licence
+  https://www.lg.com/my/speakers/soundbars/s95tr/
+lg-s95ar.webp: LG S95AR
+  By LG. Copyright LG, no reuse licence
+  https://www.lg.com/uk/speakers/home-cinema-soundbar/us95ar/
+lg-s90ty.webp: LG S90TY
+  By LG. Copyright LG, no reuse licence
+  https://www.lg.com/sg/speakers/soundbars/s90ty/
+lg-s70ty.webp: LG S70TY
+  By LG. Copyright LG, no reuse licence
+  https://www.lg.com/uk/speakers/soundbars/us70ty/
+lg-sound-suite-h7.webp: LG Sound Suite H7
+  Owner not stated, probably LG. No licence stated, probably copyright LG, no reuse licence
+  https://www.jbhifi.com.au/products/lg-sound-suite-h7-soundbar-with-9-1-6ch-spatial-sound-dolby-atmos-flexconnect
+lg-sound-suite-h5.webp: LG Sound Suite H5
+  By LG. Copyright LG, no reuse licence
+  https://www.lg.com/global/newsroom/news/media-entertainment-solution/lg-electronics-expands-lg-sound-suite-with-new-compact-soundbar-/
+lg-sc9s.webp: LG SC9S
+  By LG. Copyright LG, no reuse licence
+  https://www.lg.com/us/soundbars/lg-sc9s-soundbar
+sonos-arc-ultra.webp: Sonos Arc Ultra
+  By Sonos. Copyright Sonos, no reuse licence
+  https://www.digitaltrends.com/home-theater/sonos-beam-vs-sonos-arc/
+sonos-arc.webp: Sonos Arc
+  By Sonos. Copyright Sonos, no reuse licence
+  https://www.whathifi.com/reviews/sonos-arc
+sonos-beam-gen-2.webp: Sonos Beam (Gen 2)
+  Owner not stated, probably Sonos. No licence stated, probably copyright Sonos, no reuse licence
+  https://www.audioadvice.com/products/sonos-beam-gen-2-black
+sonos-beam-ultra.webp: Sonos Beam Ultra
+  By Sonos. Copyright Sonos, no reuse licence
+  https://www.worldwidestereo.com/products/sonos-beam-ultra-7-1-2-dolby-atmos-soundbar-black
+sonos-amp.webp: Sonos Amp
+  Owner not stated, probably Sonos. No licence stated, probably copyright Sonos, no reuse licence
+  https://www.worldwidestereo.com/products/sonos-amp-wireless-hi-fi-player-black
+bose-smart-ultra-soundbar.webp: Bose Smart Ultra Soundbar
+  Owner not stated, probably Bose. No licence stated, probably copyright Bose, no reuse licence
+  https://www.jbhifi.com.au/products/bose-smart-ultra-soundbar-with-dolby-atmos-black
+bose-lifestyle-ultra-soundbar.webp: Bose Lifestyle Ultra Soundbar
+  By Bose. Copyright Bose, no reuse licence
+  https://www.bose.com/p/home-theater/bose-lifestyle-ultra-soundbar/LSULT-SOUNDBAR.html
+bose-smart-soundbar-600.webp: Bose Smart Soundbar 600
+  By Bose. Copyright Bose, no reuse licence
+  https://www.bose.com/pressroom/bose-introduces-the-new-smart-soundbar-600
+bose-smart-soundbar-900.webp: Bose Smart Soundbar 900
+  By Bose. Copyright Bose, no reuse licence
+  https://www.bose.com/pressroom/bose-introduces-the-smart-soundbar-900
+bose-tv-speaker.webp: Bose TV Speaker
+  By Bose. Copyright Bose, no reuse licence
+  https://www.bose.com/p/home-theater/bose-tv-speaker/TVSPKR-SOUNDBAR.html
+sony-bravia-theatre-bar-9.webp: Sony BRAVIA Theatre Bar 9
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://www.jbhifi.com.au/products/sony-bravia-hta9000-theatre-bar-9-soundbar
+sony-bravia-theatre-bar-8.webp: Sony BRAVIA Theatre Bar 8
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://www.audioadvice.com/products/sony-ht-a8000-bravia-theater-bar-8-soundbar
+sony-bravia-theatre-bar-7.webp: Sony BRAVIA Theatre Bar 7
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://www.jbhifi.com.au/products/sony-bravia-theatre-bar-7-soundbar
+sony-bravia-theatre-bar-6.webp: Sony BRAVIA Theatre Bar 6
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://www.jbhifi.com.au/products/sony-bravia-theatre-bar-6-soundbar-with-wireless-subwoofer
+sony-ht-s2000.webp: Sony HT-S2000
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://www.coolblue.de/produkt/928767/sony-ht-s2000-schwarz.html
+sony-ht-a7000.webp: Sony HT-A7000
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://www.whathifi.com/reviews/sony-ht-a7000
+sony-ht-a5000.webp: Sony HT-A5000
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://www.whathifi.com/reviews/sony-ht-a5000
+sony-ht-a3000.webp: Sony HT-A3000
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://www.coolblue.nl/en/product/915298/sony-ht-a3000.html
+sony-bravia-theatre-quad.webp: Sony BRAVIA Theatre Quad
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://www.worldwidestereo.com/products/sony-ht-a9m2-bravia-theater-quad-surround-speakers-with-dolby-atmos
+sony-bravia-theatre-trio.webp: Sony BRAVIA Theatre Trio
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://www.worldwidestereo.com/products/sony-ht-a8-bravia-theater-trio-speaker-system-with-dolby-atmos
+sony-bravia-theatre-system-6.webp: Sony BRAVIA Theatre System 6
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://www.jbhifi.com.au/products/sony-bravia-theatre-system-6
+sony-ht-a9.webp: Sony HT-A9
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://livingetc.com/reviews/sony-ht-a9-home-theater-system-review-high-end-audio-without-the-hassle
+jbl-bar-1300x.webp: JBL Bar 1300X
+  By JBL. Copyright JBL, no reuse licence
+  https://av.watch.impress.co.jp/docs/news/1468156.html
+jbl-bar-1000.webp: JBL Bar 1000
+  Owner not stated, probably JBL. No licence stated, probably copyright JBL, no reuse licence
+  https://www.safeandsoundhq.com/products/jbl-bar-1000-powered-7-1-4-channel-sound-bar-system-with-bluetooth-wi-fi-dts-x-apple-airplay-2-and-dolby-atmos
+jbl-bar-500.webp: JBL Bar 500
+  Owner not stated, probably JBL. No licence stated, probably copyright JBL, no reuse licence
+  https://www.safeandsoundhq.com/products/jbl-bar-500-powered-5-1-sound-bar-system-with-bluetooth-wi-fi-apple-airplay-2-and-dolby-atmos
+jbl-bar-300mk2.webp: JBL Bar 300MK2
+  Owner not stated, probably JBL. No licence stated, probably copyright JBL, no reuse licence
+  https://www.audioadvice.com/products/jbl-bar-300mk2-5-0-soundbar-with-dolby-atmos
+yamaha-sr-b20a.webp: Yamaha SR-B20A
+  By Yamaha. Copyright Yamaha, no reuse licence
+  https://usa.yamaha.com/audio/home-audio/products/sound-bar/sr-b20a/
+yamaha-true-x-bar-50a.webp: Yamaha True X Bar 50A
+  By Yamaha. Copyright Yamaha, no reuse licence
+  https://au.yamaha.com/en/products/audio_visual/sound_bar/truexbar50a/index.html
+yamaha-b200a.webp: Yamaha B200A
+  By Yamaha. Copyright Yamaha, no reuse licence
+  https://usa.yamaha.com/audio/home-audio/products/sound-bar/b200a/
+vizio-elevate.webp: Vizio Elevate
+  Owner not stated, probably Vizio. No licence stated, probably copyright Vizio, no reuse licence
+  https://www.t3.com/reviews/vizio-elevate-review-a-big-brash-514-soundbar-plus-system
+vizio-5-1-soundbar-se.webp: Vizio 5.1 Soundbar SE
+  Owner not stated, Vizio or Consumer Reports. No licence stated, copyright Vizio or Consumer Reports, no reuse licence
+  https://www.consumerreports.org/electronics-computers/sound-bars/vizio-5-1-soundbar-se-sv510x-0806/m415576/
+hisense-ax5125h.webp: Hisense AX5125H
+  Owner not stated, probably Hisense. No licence stated, probably copyright Hisense, no reuse licence
+  https://www.ldlc.com/en/product/PB00648790.html
+tcl-a65k.webp: TCL A65K
+  By TCL. Copyright TCL, no reuse licence
+  https://www.tcl.com/eu/en/soundbar/a65k
+roku-streambar-se-9104x.webp: Roku Streambar SE (9104X)
+  By Roku. Copyright Roku, no reuse licence
+  https://www.roku.com/products/players/roku-streambar-se
+roku-streambar-9102x.webp: Roku Streambar (9102X)
+  Owner not stated, probably Roku. No licence stated, probably copyright Roku, no reuse licence
+  https://www.techradar.com/reviews/roku-streambar
+roku-smart-soundbar-9100x.webp: Roku Smart Soundbar (9100X)
+  Owner not stated, probably Roku. No licence stated, probably copyright Roku, no reuse licence
+  https://www.androidpolice.com/2019/09/04/rokus-new-smart-soundbar-is-also-a-4k-streaming-box/
+denon-home-sound-bar-550.webp: Denon Home Sound Bar 550
+  By Denon. Copyright Denon, no reuse licence
+  https://www.denon.com/en-us/product/sound-bars/denon-home-sound-bar-550/300052.html
+sennheiser-ambeo-soundbar-max.webp: Sennheiser AMBEO Soundbar Max
+  Owner not stated, probably Sennheiser. No licence stated, probably copyright Sennheiser, no reuse licence
+  https://www.jbhifi.com.au/products/sennheiser-ambeo-soundbar-max
+sennheiser-ambeo-soundbar-plus.webp: Sennheiser AMBEO Soundbar Plus
+  By Sennheiser. Copyright Sennheiser, no reuse licence
+  https://us.sennheiser-hearing.com/products/ambeo-soundbar-plus
+sennheiser-ambeo-soundbar-mini.webp: Sennheiser AMBEO Soundbar Mini
+  By Sennheiser. Copyright Sennheiser, no reuse licence
+  https://us.sennheiser-hearing.com/products/ambeo-soundbar-mini
+polk-signa-s4.webp: Polk Signa S4
+  By Polk Audio. Copyright Polk Audio, no reuse licence
+  https://www.polkaudio.com/en-us/product/sound-bars/signa-s4/300443.html
+klipsch-flexus-core-200.webp: Klipsch Flexus Core 200
+  By Klipsch. Copyright Klipsch, no reuse licence
+  https://www.klipsch.com/products/flexus-core-200/
+bowers-wilkins-panorama-3.webp: Bowers & Wilkins Panorama 3
+  By Bowers & Wilkins. Copyright Bowers & Wilkins, no reuse licence
+  https://www.bowerswilkins.com/en-us/product/sound-bars/panorama-3/150243.html
+bang-olufsen-beosound-theatre.webp: Bang & Olufsen Beosound Theatre
+  By Bang & Olufsen. Copyright Bang & Olufsen, no reuse licence
+  https://www.bang-olufsen.com/en/us/soundbars/beosound-theatre
+devialet-dione.webp: Devialet Dione
+  Owner not stated, probably Devialet. No licence stated, probably copyright Devialet, no reuse licence
+  https://www.audioadvice.com/products/devialet-dione-dolby-atmos-soundbar
+kef-xio.webp: KEF XIO
+  By KEF. Copyright KEF, no reuse licence
+  https://us.kef.com/products/xio-soundbar
+kef-ls50-wireless-ii.webp: KEF LS50 Wireless II
+  By KEF. Copyright KEF, no reuse licence
+  https://us.kef.com/products/ls50-wireless-2
+kef-lsx-ii.webp: KEF LSX II
+  By KEF. Copyright KEF, no reuse licence
+  https://us.kef.com/products/lsx-2
+focal-mu-so-hekla.webp: Focal Mu-so Hekla
+  Owner not stated, probably Focal. No licence stated, probably copyright Focal, no reuse licence
+  https://www.audioadvice.com/products/focal-mu-so-hekla-all-in-one-speaker-system
+wiim-bar.webp: WiiM Bar
+  Owner not stated, probably WiiM. No licence stated, probably copyright WiiM, no reuse licence
+  https://www.audioadvice.com/products/wiim-bar-3-0-2-soundbar-with-dolby-atmos
+wiim-amp.webp: WiiM Amp
+  By WiiM. Copyright WiiM, no reuse licence
+  https://www.wiimhome.com/wiimamp/overview
+denon-avr-x1800h.webp: Denon AVR-X1800H
+  By Denon. Copyright Denon, no reuse licence
+  https://www.denon.com/en-us/product/av-receivers/avr-x1800h/300773.html
+denon-avr-x2800h.webp: Denon AVR-X2800H
+  By Denon. Copyright Denon, no reuse licence
+  https://www.denon.com/en-us/product/av-receivers/avr-x2800h/300610.html
+denon-avr-x3800h.webp: Denon AVR-X3800H
+  By Denon. Copyright Denon, no reuse licence
+  https://www.denon.com/en-us/product/av-receivers/avr-x3800h/300609.html
+denon-avr-s770h.webp: Denon AVR-S770H
+  By Denon. Copyright Denon, no reuse licence
+  https://www.denon.com/en-us/product/av-receivers/avr-s770h/300777.html
+denon-avr-x2900h.webp: Denon AVR-X2900H
+  By Denon. Copyright Denon, no reuse licence
+  https://www.denon.com/en-ca/product/x-series-av-receivers/avr-x2900h/301131.html
+denon-avr-x4800h.webp: Denon AVR-X4800H
+  By Denon. Copyright Denon, no reuse licence
+  https://www.denon.com/en-us/product/av-receivers/avr-x4800h/300608.html
+denon-avr-x1700h.webp: Denon AVR-X1700H
+  By Denon. Copyright Denon, no reuse licence
+  https://www.denon.com/zh-cn/product/av-receivers/avr-x1700h/AVRX1700HCN.html
+denon-avr-s670h.webp: Denon AVR-S670H
+  By Denon. Copyright Denon, no reuse licence
+  https://www.denon.com/en-gb/product/av-receivers/avr-s670h/AVRS670HGB.html
+marantz-cinema-50.webp: Marantz Cinema 50
+  By Marantz. Copyright Marantz, no reuse licence
+  https://www.marantz.com/en-us/product/av-receivers/cinema-50/300616.html
+marantz-cinema-60.webp: Marantz Cinema 60
+  By Marantz. Copyright Marantz, no reuse licence
+  https://www.marantz.com/en-us/product/av-receivers/cinema-60/300617.html
+marantz-cinema-70s.webp: Marantz Cinema 70s
+  By Marantz. Copyright Marantz, no reuse licence
+  https://www.marantz.com/en-us/product/av-receivers/cinema-70s/300619.html
+marantz-cinema-40.webp: Marantz Cinema 40
+  By Marantz. Copyright Marantz, no reuse licence
+  https://www.marantz.com/en-us/product/av-receivers/cinema-40/300615.html
+marantz-stereo-70s.webp: Marantz Stereo 70s
+  By Marantz. Copyright Marantz, no reuse licence
+  https://www.marantz.com/en-us/product/amplifiers/stereo-70s/300789.html
+marantz-sr6015.webp: Marantz SR6015
+  Owner not stated, probably Marantz. No licence stated, probably copyright Marantz, no reuse licence
+  https://hometheaterhifi.com/reviews/receiver-processor/receivers/marantz-sr6015-av-receiver-review/
+yamaha-rx-v4a.webp: Yamaha RX-V4A
+  By Yamaha. Copyright Yamaha, no reuse licence
+  https://usa.yamaha.com/products/audio_visual/av_receivers_amps/rx-v4a/index.html
+yamaha-rx-v6a.webp: Yamaha RX-V6A
+  By Yamaha. Copyright Yamaha, no reuse licence
+  https://usa.yamaha.com/products/audio_visual/av_receivers_amps/rx-v6a/index.html
+yamaha-rx-a2a-aventage.webp: Yamaha RX-A2A (AVENTAGE)
+  By Yamaha. Copyright Yamaha, no reuse licence
+  https://usa.yamaha.com/products/audio_visual/av_receivers_amps/rx-a2a/index.html
+yamaha-rx-a4a-aventage.webp: Yamaha RX-A4A (AVENTAGE)
+  By Yamaha. Copyright Yamaha, no reuse licence
+  https://usa.yamaha.com/audio/home-audio/products/av-receivers-amps/rx-a4a/
+yamaha-rx-a6a-aventage.webp: Yamaha RX-A6A (AVENTAGE)
+  By Yamaha. Copyright Yamaha, no reuse licence
+  https://usa.yamaha.com/audio/home-audio/products/av-receivers-amps/rx-a6a/
+onkyo-tx-nr6100.webp: Onkyo TX-NR6100
+  By Onkyo. Copyright Onkyo, no reuse licence
+  https://onkyo.com/receivers/tx-nr6100
+onkyo-tx-nr7100.webp: Onkyo TX-NR7100
+  By Onkyo. Copyright Onkyo, no reuse licence
+  https://onkyo.com/receivers/tx-nr7100
+onkyo-tx-rz50.webp: Onkyo TX-RZ50
+  By Onkyo. Copyright Onkyo, no reuse licence
+  https://onkyo.com/receivers/tx-rz50
+sony-str-an1000.webp: Sony STR-AN1000
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://www.audioadvice.com/products/sony-stran1000-home-theater-receiver
+sony-str-dh790.webp: Sony STR-DH790
+  By Sony. Copyright Sony, no reuse licence
+  https://www.whathifi.com/reviews/sony-str-dh790
+sony-str-az1000es.webp: Sony STR-AZ1000ES
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://www.worldwidestereo.com/products/sony-str-az1000es-7-2-channel-8k-home-theater-av-receiver-with-dolby-atmos-dts-x-imax-enhanced-google-assistant-works-with-sonos
+pioneer-vsx-lx305.webp: Pioneer VSX-LX305
+  Owner not stated, probably Pioneer. No licence stated, probably copyright Pioneer, no reuse licence
+  https://www.audioadvice.com/products/pioneer-vsx-lx305-receiver
+pioneer-vsx-835.webp: Pioneer VSX-835
+  Owner not stated, probably Pioneer. No licence stated, probably copyright Pioneer, no reuse licence
+  https://www.ecoustics.com/products/pioneer-vsx-535-and-vsx-835/
+integra-anthem-arcam-and-nad-receivers.webp: Integra, Anthem, Arcam and NAD receivers (shows a similar model)
+  By NAD. Copyright NAD, no reuse licence
+  https://nadelectronics.com/products/t-778-av-surround-sound-receiver
+macbook-pro.webp: MacBook Pro
+  By Apple. Copyright Apple, no reuse licence
+  https://support.apple.com/en-us/121553
+macbook-air.webp: MacBook Air
+  By Apple. Copyright Apple, no reuse licence
+  https://support.apple.com/en-us/122209
+mac-mini-m4-design.webp: Mac mini (M4 design)
+  By Apple. Copyright Apple, no reuse licence
+  https://support.apple.com/en-us/121555
+mac-mini-earlier-design.webp: Mac mini (earlier design)
+  By Apple. Copyright Apple, no reuse licence
+  https://support.apple.com/en-us/111837
+mac-studio.webp: Mac Studio
+  By Apple. Copyright Apple, no reuse licence
+  https://support.apple.com/en-us/122211
+imac.webp: iMac
+  By Apple. Copyright Apple, no reuse licence
+  https://www.apple.com/newsroom/2024/10/apple-introduces-new-imac-supercharged-by-m4-and-apple-intelligence/
+raspberry-pi-5.webp: Raspberry Pi 5
+  By SparkFun Electronics. CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:23551-raspberry-pi-5.jpg
+raspberry-pi-4.webp: Raspberry Pi 4
+  By Laserlicht. CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_Model_B_-_Side.jpg
+raspberry-pi-3-and-zero-2-w.webp: Raspberry Pi 3 and Zero 2 W (shows a similar model)
+  By Gareth Halfacree from Bradford, UK. CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Raspberry_Pi_3_B%2B_(39906369025).png
+raspberry-pi-500-and-400.webp: Raspberry Pi 500 and 400 (shows a similar model)
+  By SparkFun Electronics. CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:DEV-27445-RPi-500-Keyboard-Feature.jpg
+apple-iphone-15-and-later-usb-c-models.webp: Apple iPhone 15 and later (USB-C models) (shows a similar model)
+  By Apple. Copyright Apple, no reuse licence
+  https://www.apple.com/newsroom/2025/09/apple-debuts-iphone-17/
+apple-iphone-with-lightning-digital-av-adapter.webp: Apple iPhone with Lightning Digital AV Adapter (shows a similar model)
+  By Apple. Copyright Apple, no reuse licence
+  https://www.apple.com/shop/product/MW2P3AM/A/lightning-digital-av-adapter
+apple-ipad-with-usb-c.webp: Apple iPad with USB-C (shows a similar model)
+  By Apple. Copyright Apple, no reuse licence
+  https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-ipad-air-powered-by-m4/
+samsung-galaxy-s-and-z-fold-phones-dex.webp: Samsung Galaxy S and Z Fold phones (DeX) (shows a similar model)
+  Owner not stated, probably Samsung. No licence stated, probably copyright Samsung, no reuse licence
+  https://www.jbhifi.com.au/products/samsung-galaxy-s26-ultra-5g-512gb-black
+samsung-galaxy-tab-s.webp: Samsung Galaxy Tab S (shows a similar model)
+  Owner not stated, probably Samsung. No licence stated, probably copyright Samsung, no reuse licence
+  https://www.jbhifi.com.au/products/samsung-galaxy-tab-s11-11-0-wi-fi-128gb-grey
+google-pixel-8-and-later.webp: Google Pixel 8 and later (shows a similar model)
+  Owner not stated, probably Google. No licence stated, probably copyright Google, no reuse licence
+  https://www.jbhifi.com.au/products/google-pixel-10-pro-5g-128gb-moonstone
+sony-alpha-cameras.webp: Sony Alpha cameras (shows a similar model)
+  Owner not stated, probably Sony. No licence stated, probably copyright Sony, no reuse licence
+  https://www.jbhifi.com.au/products/sony-alpha-a7-iv-full-frame-mirrorless-camera-28-70mm-lens-kit
+canon-eos-cameras.webp: Canon EOS cameras (shows a similar model)
+  Owner not stated, probably Canon. No licence stated, probably copyright Canon, no reuse licence
+  https://www.jbhifi.com.au/products/canon-eos-r6-mark-iii-mirrorless-camera-with-rf-24-105-f-4l-is-usm
+nikon-z-cameras.webp: Nikon Z cameras (shows a similar model)
+  By Nikon. Copyright Nikon, no reuse licence
+  https://www.nikonusa.com/p/z-8/1695/overview
+fujifilm-x-and-gfx-cameras.webp: Fujifilm X and GFX cameras (shows a similar model)
+  Owner not stated, probably Fujifilm. No licence stated, probably copyright Fujifilm, no reuse licence
+  https://www.jbhifi.com.au/products/fujifilm-x-t5-xf16-50mm-lens-kit-black
+panasonic-lumix-cameras.webp: Panasonic Lumix cameras (shows a similar model)
+  Owner not stated, probably Panasonic. No licence stated, probably copyright Panasonic, no reuse licence
+  https://www.jbhifi.com.au/products/panasonic-lumix-s5ii-full-frame-mirrorless-camera-with-20-60mm-lens-6k-video
+gopro-hero-recent-models-need-the-media-mod.webp: GoPro HERO (recent models need the Media Mod) (shows a similar model)
+  Owner not stated, probably GoPro. No licence stated, probably copyright GoPro, no reuse licence
+  https://www.jbhifi.com.au/products/gopro-hero13-black-5-3k-hypersmooth-6-0-action-cam
+hue-play-hdmi-sync-box.webp: Hue Play HDMI Sync Box
+  Owner not stated, probably Philips Hue. No licence stated, probably copyright Philips Hue, no reuse licence
+  https://www.coolblue.nl/en/product/864369/philips-hue-play-hdmi-sync-box.html
+hue-play-hdmi-sync-box-8k.webp: Hue Play HDMI Sync Box 8K
+  By Philips Hue. Copyright Philips Hue, no reuse licence
+  https://www.philips-hue.com/en-gb/p/hue-philips-hue-play-hdmi-sync-box-8k/8719514458666
+govee-and-other-light-sync-boxes.webp: Govee and other light sync boxes (shows a similar model)
+  Owner not stated, probably WiZ. No licence stated, probably copyright WiZ, no reuse licence
+  https://www.jbhifi.com.au/products/wiz-hdmi-sync-box-with-tv-backlight-for-55-65-tvs
+elgato-and-avermedia-capture-cards.webp: Elgato and AVerMedia capture cards (shows a similar model)
+  Owner not stated, probably Elgato. No licence stated, probably copyright Elgato, no reuse licence
+  https://www.jbhifi.com.au/products/elgato-game-capture-4k-x
+hdfury-vrroom-arcana-and-similar.webp: HDFury Vrroom, Arcana and similar (shows a similar model)
+  Owner not stated, probably HDFury. No licence stated, probably copyright HDFury, no reuse licence
+  https://www.ldlc.com/en/product/PB00577978.html
+retrotink-ossc-and-other-retro-scalers.webp: RetroTINK, OSSC and other retro scalers (shows a similar model)
+  By RetroTINK. Copyright RetroTINK, no reuse licence
+  https://www.retrotink.com
+microsoft-wireless-display-adapter.webp: Microsoft Wireless Display Adapter
+  Owner not stated, probably Microsoft. No licence stated, probably copyright Microsoft, no reuse licence
+  https://windowscentral.com/microsofts-new-wireless-display-adapter-projects-your-pc-4k-70
+airtame-barco-clickshare-and-screenbeam.webp: Airtame, Barco ClickShare and ScreenBeam (shows a similar model)
+  By ScreenBeam. Copyright ScreenBeam, no reuse licence
+  https://www.screenbeam.com/products/screenbeam-750/
+logitech-rally-bar-and-other-video-bars.webp: Logitech Rally Bar and other video bars (shows a similar model)
+  By Logitech. Copyright Logitech, no reuse licence
+  https://www.logitech.com/en-my/products/video-conferencing/room-solutions/rally-bar-2.html
+brightsign-and-other-signage-players.webp: BrightSign and other signage players (shows a similar model)
+  By BrightSign. Copyright BrightSign, no reuse licence
+  https://www.brightsign.biz/brightsign-players/series-5/
+unifi-protect-viewport.webp: UniFi Protect ViewPort
+  By Ubiquiti. Copyright Ubiquiti, no reuse licence
+  https://eu.store.ui.com/eu/en/products/ufp-viewport

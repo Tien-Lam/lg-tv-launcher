@@ -7,7 +7,6 @@
   'use strict';
 
   var data = window.LauncherDeviceData;
-  var photos = window.LauncherDevicePhotos || {};
   var BASE = 'devices/';
   var NEUTRAL = '#8a93a3';
   var MAX_SUGGESTIONS = 6;
@@ -125,8 +124,8 @@
   }
 
   function pictureOf(d) {
-    if (!has(photos, d.id)) return drawing(d.drawing);
-    return { src: BASE + 'photos/' + d.id + '.webp', w: photos[d.id][0], h: photos[d.id][1], kind: 'photo' };
+    if (!d.photo) return drawing(d.drawing);
+    return { src: BASE + 'photos/' + d.id + '.webp', w: d.photo[0], h: d.photo[1], kind: 'photo' };
   }
 
   function get(id) {

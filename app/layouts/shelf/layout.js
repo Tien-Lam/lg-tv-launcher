@@ -34,7 +34,10 @@
     // A tall device beside its controller is still as high as it is tall.
     if (size && !input.empty && size.h > size.w && p.w < p.h * 1.5) longest = p.h;
     var r = Math.max(cm, !input.empty && LEAST[input.device.category] || SMALLEST) * CM / longest;
-    return ui.fit(p, Math.min(p.w * r, 620), Math.min(p.h * r, SHELVES[0].h));
+    r = Math.min(r, ui.ZOOM);
+    // Soundbars fit on either shelf, even with the tall speaker some come with.
+    var most = SHELVES[input.device.category === 'sound' ? 1 : 0].h;
+    return ui.fit(p, Math.min(p.w * r, 620), Math.min(p.h * r, most));
   }
 
   /*
@@ -192,7 +195,7 @@
       });
       if (state.liveTv) {
         things.push({ key: LIVE, live: true, name: 'Live TV', label: 'Antenna or cable', logo: null, empty: false,
-          picture: { src: 'layouts/shelf/antenna.svg', w: 298, h: 280 }, full: { w: 230, h: 216 }, ok: api.openLiveTv });
+          picture: { src: 'layouts/shelf/antenna.svg', w: 298, h: 280, kind: 'generic' }, full: { w: 230, h: 216 }, ok: api.openLiveTv });
       }
       rows = arrange(things);
       ui.clear(thingsBox);

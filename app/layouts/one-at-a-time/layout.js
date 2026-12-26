@@ -6,10 +6,10 @@
   var Launcher = window.Launcher;
   var ui = Launcher.ui, el = ui.el;
   var EDGE = 96, WIDTH = 1728, APPS = 5, APP = 76, APP_STEP = 90, FADE = 260;
-  var PICTURE_W = 940, PICTURE_H = 660, MAX_ZOOM = 2;
+  var PICTURE_W = 940, PICTURE_H = 660;
   var NAME_SIZES = [124, 104, 88, 74, 62];
   var LIVE = { key: 'live-tv', live: true, name: 'Live TV', port: 'Antenna or cable', label: 'Antenna or cable',
-    picture: { src: 'layouts/one-at-a-time/antenna.webp', w: 623, h: 631 }, device: { logo: null, accent: '#8a5a86' } };
+    picture: { src: 'layouts/one-at-a-time/antenna.webp', w: 623, h: 631, kind: 'generic' }, device: { logo: null, accent: '#8a5a86' } };
 
   // ---- Colour: a background, a light glow and a dark shade from one brand colour,
   // each of a set brightness so white text and black devices both stand out.
@@ -98,11 +98,11 @@
       var shot = el('div', 'shot', null, box), stand = el('div', 'stand', null, shot);
       // A port is in the TV, not standing on anything.
       if (!item.empty) el('div', 'shadow', null, stand);
-      var img = ui.picture(picture, Math.min(PICTURE_W, picture.w * MAX_ZOOM), Math.min(PICTURE_H, picture.h * MAX_ZOOM));
+      var img = ui.picture(picture, PICTURE_W, PICTURE_H);
       // The owner's own pictures are often plain rectangles.
-      if (!picture.kind && !item.live) img.className += ' own';
+      if (!picture.kind) img.className += ' own';
       // A picture that will not load takes its shadow with it.
-      img.addEventListener('error', function () { stand.style.opacity = 0; });
+      img.addEventListener('error', function () { if (img.style.visibility === 'hidden') stand.style.opacity = 0; });
       stand.appendChild(img);
 
       el('div', 'port', unknown || item.live ? item.port : item.label, box);

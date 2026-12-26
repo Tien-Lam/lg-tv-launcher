@@ -86,7 +86,7 @@
           var item = el('div', 'picture-item', null, list), shot = el('div', 'shot', null, item);
           var img = el('img', '', null, shot);
           img.alt = '';
-          img.src = input.picture.src;
+          Launcher.ui.show(img, input.picture);
           var words = el('div', 'words', null, item);
           el('strong', '', input.name, words);
           el('span', '', input.port, words);

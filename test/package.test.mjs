@@ -38,46 +38,17 @@ function setup(t) {
   };
   write('app/index.html', '<title>Launcher</title>'.repeat(50));
   write('app/launcher.json', '{}');
-  write('app/devices/photos.js', 'window.LauncherDevicePhotos = {};');
-  write('app/devices/photos/stray.webp', 'a photo left in the checkout');
-  for (const name of ['one', 'two', 'three']) write(`photos/set/${name}.webp`, `photo ${name}`);
-  write('photos/set/metadata.json', JSON.stringify({
-    one: { width: 800, height: 600 }, two: { width: 800, height: 500 }, three: { width: 700, height: 500 },
-  }));
-  write('photos/pictures.json', JSON.stringify({
-    one: { kind: 'photo', file: 'set/one.webp', background: 'transparent' },
-    two: { kind: 'drawing', file: 'drawings/two.webp', background: 'transparent' },
-    three: { kind: 'photo', file: 'set/three.webp', background: 'white' },
-  }));
-  return { folder, app: join(folder, 'app'), out: join(folder, 'dist'), photos: join(folder, 'photos') };
+  write('app/devices/photos/one.webp', 'photo one');
+  return { folder, app: join(folder, 'app'), out: join(folder, 'dist') };
 }
 
-test('without photos the package holds the app and nothing else', (t) => {
+test('the package holds the app and nothing else', (t) => {
   const { app, out } = setup(t);
   const made = buildPackage({ app, out });
   const files = unzip(made.path);
-  assert.deepEqual(Object.keys(files), ['devices/photos.js', 'index.html', 'launcher.json']);
-  assert.equal(files['devices/photos.js'], 'window.LauncherDevicePhotos = {};');
-  assert.equal(made.photos, 0);
-});
-
-test('with photos the package holds those marked for use, and lists them', (t) => {
-  const { app, out, photos } = setup(t);
-  const made = buildPackage({ app, out, photos });
-  const files = unzip(made.path);
-  assert.match(made.path, /private\.zip$/);
+  assert.deepEqual(Object.keys(files), ['devices/photos/one.webp', 'index.html', 'launcher.json']);
   assert.equal(files['devices/photos/one.webp'], 'photo one');
-  assert.ok(!('devices/photos/two.webp' in files));
-  assert.ok(!('devices/photos/stray.webp' in files));
-  assert.equal(files['devices/photos.js'], 'window.LauncherDevicePhotos = {"one":[800,600]};\n');
-  // and the checkout is untouched
-  assert.equal(readFileSync(join(app, 'devices/photos.js'), 'utf8'), 'window.LauncherDevicePhotos = {};');
-});
-
-test('photos with a background are left out unless asked for', (t) => {
-  const { app, out, photos } = setup(t);
-  assert.ok(!('devices/photos/three.webp' in unzip(buildPackage({ app, out, photos }).path)));
-  assert.ok('devices/photos/three.webp' in unzip(buildPackage({ app, out, photos, boxed: true }).path));
+  assert.equal(made.files, 3);
 });
 
 test('the same files make the same package', (t) => {

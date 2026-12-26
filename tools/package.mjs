@@ -1,22 +1,13 @@
 #!/usr/bin/env node
 // Builds the .zip to upload on the Glasshouse dashboard from app/.
 //
-//   node tools/package.mjs                     drawings only, safe to share
-//   node tools/package.mjs --photos <folder>   with device photos, for your own TV
+//   node tools/package.mjs
 //
-// Photos with a white or scenic background show as a box on a tile, so those
-// devices keep their drawings. Add --boxed to use the photos anyway.
-//
-// The folder holds pictures.json, which says which devices use a photo and where
-// it is, and beside the photos a metadata.json with their sizes. Most of the
-// photos belong to the makers, so a package with them is private: never commit it
-// or attach it to a release. Each run also leaves the same files unpacked in
-// dist/, to open in a browser.
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+// Each run also leaves the same files unpacked in dist/, to open in a browser.
+import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { crc32, deflateRawSync } from 'node:zlib';
-import { parseArgs } from 'node:util';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MB = 1024 * 1024;
@@ -70,37 +61,10 @@ function filesIn(folder) {
     .sort((a, b) => (a.name < b.name ? -1 : 1));
 }
 
-// Copies the photos marked for use and returns the manifest devices.js reads.
-function addPhotos(from, to, boxed) {
-  const read = (path) => JSON.parse(readFileSync(join(from, path), 'utf8'));
-  const sizes = {};
-  const manifest = {};
-  mkdirSync(to, { recursive: true });
-  for (const [id, picture] of Object.entries(read('pictures.json'))) {
-    if (picture.kind !== 'photo' || (picture.background !== 'transparent' && !boxed)) continue;
-    const list = join(dirname(picture.file), 'metadata.json');
-    sizes[list] ||= read(list);
-    cpSync(join(from, picture.file), join(to, `${id}.webp`));
-    manifest[id] = [sizes[list][id].width, sizes[list][id].height];
-  }
-  return manifest;
-}
-
-export function buildPackage({ app = join(ROOT, 'app'), out = join(ROOT, 'dist'), photos, boxed = false } = {}) {
-  const name = photos ? 'lg-input-launcher-private' : 'lg-input-launcher';
-  const folder = join(out, name);
-  const photoFolder = join(folder, 'devices', 'photos');
+export function buildPackage({ app = join(ROOT, 'app'), out = join(ROOT, 'dist') } = {}) {
+  const folder = join(out, 'lg-input-launcher');
   rmSync(folder, { recursive: true, force: true });
   cpSync(app, folder, { recursive: true });
-  rmSync(photoFolder, { recursive: true, force: true }); // never by accident
-
-  let count = 0;
-  if (photos) {
-    const manifest = addPhotos(resolve(photos), photoFolder, boxed);
-    count = Object.keys(manifest).length;
-    if (!count) throw new Error(`No photos marked for use in ${photos}`);
-    writeFileSync(join(folder, 'devices', 'photos.js'), `window.LauncherDevicePhotos = ${JSON.stringify(manifest)};\n`);
-  }
 
   for (const needed of ['index.html', 'launcher.json']) {
     if (!existsSync(join(folder, needed))) throw new Error(`app/${needed} is missing`);
@@ -112,14 +76,12 @@ export function buildPackage({ app = join(ROOT, 'app'), out = join(ROOT, 'dist')
   if (unpacked > LIMITS.unpacked) throw new Error(`The files are ${(unpacked / MB).toFixed(1)} MB unpacked, over Glasshouse's 100 MB limit`);
   if (files.length > LIMITS.files) throw new Error(`${files.length} files, over Glasshouse's limit of 5,000`);
 
-  const path = join(out, `${name}.zip`);
+  const path = `${folder}.zip`;
   writeFileSync(path, packed);
-  return { path, folder, bytes: packed.length, unpacked, files: files.length, photos: count };
+  return { path, folder, bytes: packed.length, unpacked, files: files.length };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { values } = parseArgs({ options: { photos: { type: 'string' }, boxed: { type: 'boolean' } } });
-  const made = buildPackage(values);
-  console.log(`${relative(process.cwd(), made.path)}: ${(made.bytes / MB).toFixed(1)} MB, ${made.files} files, ${made.photos} photos`);
-  if (made.photos) console.log('Private: this one holds makers\' photos. Upload it to your own TV only.');
+  const made = buildPackage();
+  console.log(`${relative(process.cwd(), made.path)}: ${(made.bytes / MB).toFixed(1)} MB, ${made.files} files`);
 }

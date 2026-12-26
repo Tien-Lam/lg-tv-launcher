@@ -5,13 +5,13 @@ import vm from 'node:vm';
 import { build, render } from '../tools/devices/build.mjs';
 
 const app = new URL('../app/', import.meta.url);
+const photos = JSON.parse(readFileSync(new URL('../tools/devices/photos.json', import.meta.url)));
 
-function load(photos) {
+function load() {
   const window = {};
   const context = vm.createContext({ window });
-  for (const file of ['photos.js', 'data.js', 'devices.js']) {
+  for (const file of ['data.js', 'devices.js']) {
     vm.runInContext(readFileSync(new URL(`devices/${file}`, app), 'utf8'), context);
-    if (file === 'photos.js' && photos) window.LauncherDevicePhotos = photos;
   }
   // through JSON, so that objects from the other context compare as equal
   return Object.fromEntries(Object.entries(window.LauncherDevices)
@@ -104,7 +104,6 @@ test('every device is complete and its files exist', () => {
       assert.match(d.accent, /^#[0-9a-f]{6}$/);
       assert.ok(d.logo === null || (d.logo.path && d.logo.viewBox.length === 4), d.id);
       assert.ok(d.picture.w > 0 && d.picture.h > 0, d.id);
-      assert.notEqual(d.picture.kind, 'photo', d.id);
       assert.ok(existsSync(new URL(d.picture.src, app)), d.picture.src);
       assert.ok(d.size === null || (d.size.w > 0 && d.size.h > 0), d.id);
       assert.deepEqual(library.get(d.id), d);
@@ -123,11 +122,12 @@ test('get() answers null for an unknown id', () => {
   for (const id of ['nope', '', undefined, null, 'constructor']) assert.equal(library.get(id), null);
 });
 
-test('a photo is used where the package has one, and the drawing everywhere else', () => {
-  const withPhotos = load({ 'steam-machine': [800, 600] });
-  assert.deepEqual(withPhotos.get('steam-machine').picture,
-    { src: 'devices/photos/steam-machine.webp', w: 800, h: 600, kind: 'photo' });
-  assert.notEqual(withPhotos.get('xbox-series-x').picture.kind, 'photo');
+test('a photo is used where there is one, and a drawing everywhere else', () => {
+  const { w, h } = photos['steam-machine'];
+  assert.deepEqual(library.get('steam-machine').picture, { src: 'devices/photos/steam-machine.webp', w, h, kind: 'photo' });
+  for (const { id } of library.categories()) {
+    for (const d of library.list(id)) assert.equal(d.picture.kind === 'photo', d.id in photos, d.id);
+  }
 });
 
 test('suggest() always has up to six different devices, the match first', () => {
@@ -146,8 +146,46 @@ test('search() finds by brand and part of a name', () => {
   assert.deepEqual(library.search('zzzz'), []);
 });
 
-test('no photo is committed', () => {
-  assert.match(readFileSync(new URL('devices/photos.js', app), 'utf8'), /LauncherDevicePhotos = \{\};/);
-  const files = readdirSync(new URL('devices/', app), { recursive: true });
-  assert.deepEqual(files.filter((f) => /^photos[\\/]/.test(f)), []);
+// Reads the size from a WebP and the names of the parts it holds.
+function webp(path) {
+  const file = readFileSync(path);
+  assert.equal(file.toString('latin1', 0, 4) + file.toString('latin1', 8, 12), 'RIFFWEBP');
+  const parts = {};
+  for (let at = 12; at + 8 <= file.length;) {
+    const size = file.readUInt32LE(at + 4);
+    parts[file.toString('latin1', at, at + 4)] = file.subarray(at + 8, at + 8 + size);
+    at += 8 + size + (size % 2);
+  }
+  const [whole, plain] = [parts.VP8X, parts['VP8 ']];
+  const [w, h] = whole ? [whole.readUIntLE(4, 3) + 1, whole.readUIntLE(7, 3) + 1]
+    : [plain.readUInt16LE(6) & 0x3fff, plain.readUInt16LE(8) & 0x3fff];
+  return { w, h, parts: Object.keys(parts) };
+}
+
+test('every picture is in use, has the size listed and carries nothing hidden', () => {
+  const drawings = JSON.parse(readFileSync(new URL('../tools/devices/drawings.json', import.meta.url))).files;
+  const listed = {
+    photos: Object.fromEntries(Object.entries(photos).map(([id, photo]) => [`${id}.webp`, photo])),
+    drawings,
+  };
+  for (const [folder, files] of Object.entries(listed)) {
+    const found = readdirSync(new URL(`devices/${folder}/`, app)).filter((name) => name !== 'credits.txt');
+    assert.deepEqual(found.sort(), Object.keys(files).sort());
+    for (const name of found) {
+      const { w, h, parts } = webp(new URL(`devices/${folder}/${name}`, app));
+      assert.deepEqual([w, h], [files[name].w, files[name].h], name);
+      assert.deepEqual(parts.filter((part) => !['VP8X', 'ALPH', 'VP8 '].includes(part)), [], name);
+    }
+  }
+});
+
+test('every photo is credited', () => {
+  const credits = readFileSync(new URL('devices/photos/credits.txt', app), 'utf8');
+  for (const [id, { author, licence, source }] of Object.entries(photos)) {
+    assert.ok(author && licence && /^https?:/.test(source), id);
+    assert.ok(credits.includes(`\n${id}.webp: `), id);
+    assert.ok(credits.includes(`${author}. ${licence}\n  ${source}\n`), id);
+  }
+  const credited = [...credits.matchAll(/^(\S+)\.webp: /gm)].map((match) => match[1]);
+  assert.deepEqual(credited, Object.keys(photos));
 });

@@ -41,6 +41,27 @@ test('starts when the saved values are damaged', { skip }, async (t) => {
   assert.deepEqual(errors, []);
 });
 
+test('a picture that does not load gives way to the generic one', { skip }, async (t) => {
+  // What each picture ends up showing: its file, or nothing if it or what holds it can't be seen.
+  const settle = (page) => page.waitForFunction(() => {
+    const pictures = [...document.querySelectorAll('.layout img.picture')];
+    const shown = pictures.map((img) => {
+      for (let e = img; e; e = e.parentElement) if (e.style.visibility === 'hidden' || e.style.opacity === '0') return 'nothing';
+      return img.complete && img.naturalWidth ? img.getAttribute('src').split('/').pop() : null;
+    });
+    return shown.length > 0 && !shown.includes(null) && shown;
+  }, null, { timeout: 5000 }).then((handle) => handle.jsonValue());
+  await Promise.all(['four-doors', 'one-at-a-time', 'right-now', 'shelf', 'side-menu'].map(async (layout) => {
+    const some = await open(t, 'simple', { layout, missing: '**/devices/photos/*.webp' });
+    const shown = await settle(some.page);
+    assert.ok(shown.includes('unknown-device.webp'), layout);
+    assert.ok(!shown.includes('nothing'), layout);
+    const none = await open(t, 'simple', { layout, missing: '**/devices/{photos,drawings}/*.webp' });
+    assert.deepEqual((await settle(none.page)).filter((name) => !/^(nothing|antenna)/.test(name)), [], layout);
+    assert.deepEqual([...some.errors, ...none.errors], [], layout);
+  }));
+});
+
 test('asks again when the catalogue makes no sense', { skip }, async (t) => {
   const { errors } = await open(t, 'simple', { change: (g) => {
     const real = g.catalogue, answers = [null];
