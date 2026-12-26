@@ -43,9 +43,9 @@ If the Glasshouse dashboard asks for a token, that page answers only on the TV i
 ## Rules for everything in `app/`
 
 - **ES5 and old CSS.** The oldest TVs Glasshouse supports run Chromium 38. `npm test` checks.
-- **No device photos.** This repository is public and most product photos may not be shared. Drawings are fine. Photos are added when packaging, on your own computer.
+- **Credit every photo.** Most device photos belong to their makers. [Device library](docs/DEVICES.md#pictures) says how to add one or take one out.
 - **Nothing from the internet.** Fonts and pictures are bundled.
 
 ## Credits
 
-The fonts are [Onest](https://github.com/simpals/onest) and [Instrument Sans](https://github.com/Instrument/instrument-sans), under the SIL Open Font License; each folder of fonts has its licence. Brand names and logos belong to their owners.
+The fonts are [Onest](https://github.com/simpals/onest) and [Instrument Sans](https://github.com/Instrument/instrument-sans), under the SIL Open Font License; each folder of fonts has its licence. Brand names and logos belong to their owners. So do the device photos, which no licence of this project covers: [credits.txt](app/devices/photos/credits.txt) names the owner and source of each.

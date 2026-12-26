@@ -41,6 +41,21 @@ test('starts when the saved values are damaged', { skip }, async (t) => {
   assert.deepEqual(errors, []);
 });
 
+test('a picture that does not load gives way to the generic one', { skip }, async (t) => {
+  for (const missing of ['**/devices/photos/*.webp', '**/devices/{photos,drawings}/*.webp']) {
+    const { page, errors } = await open(t, 'simple', { missing });
+    const shown = () => page.evaluate(() => [...document.querySelectorAll('.layout img.picture')]
+      .map((img) => (img.style.visibility === 'hidden' ? 'hidden' : img.complete && img.naturalWidth ? img.getAttribute('src') : 'loading')));
+    await page.waitForFunction(() => [...document.querySelectorAll('.layout img.picture')]
+      .every((img) => img.style.visibility === 'hidden' || (img.complete && img.naturalWidth)), null, { timeout: 5000 });
+    const pictures = await shown();
+    assert.ok(pictures.length);
+    const wanted = missing.includes('drawings') ? /^hidden$/ : /drawings\//;
+    for (const src of pictures) assert.match(src, wanted);
+    assert.deepEqual(errors, []);
+  }
+});
+
 test('asks again when the catalogue makes no sense', { skip }, async (t) => {
   const { errors } = await open(t, 'simple', { change: (g) => {
     const real = g.catalogue, answers = [null];

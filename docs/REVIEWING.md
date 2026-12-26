@@ -57,7 +57,7 @@ Then open <http://localhost:8080/home/launcher/>. Choose the layout in the launc
 **Code: is it right and simple?**
 - Read the whole change and the code around it. Look for wrong results first, then for what could be shorter or already exists in `app/core/`.
 - The rules in the [README](../README.md#rules-for-everything-in-app) and [Adding a layout](LAYOUTS.md), and [Glasshouse's rules for launchers](https://github.com/rorygallagher2024/glasshouse/blob/main/docs/development/WRITING-LAUNCHERS.md).
-- No device photos, tokens, addresses or other private details, in the files or the commits.
+- No tokens, addresses or other private details, in the files or the commits. Every device photo has its owner, licence and source in `credits.txt`.
 
 If a change has nothing for one review to look at, such as design for a change to a guide, that reviewer says so and why.
 

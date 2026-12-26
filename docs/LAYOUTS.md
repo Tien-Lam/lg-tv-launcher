@@ -9,7 +9,7 @@ A layout is one way of drawing the launcher. It draws the inputs and apps it is 
 1. Make `app/layouts/<id>/` with `layout.js` and `layout.css`. Add its id and name to [`app/layouts/index.js`](../app/layouts/index.js).
 2. Work on it with `npm start` and `?layout=<id>`, which shows it before it is ready.
 3. When it is done, set `ready: true` in `app/layouts/index.js` and add its option to `layout` in `app/launcher.json`. Settings and the Glasshouse dashboard then offer it, and `npm test` runs it on every stand-in TV.
-4. Add `preview.webp`, a 640x360 picture of it for Settings, made with drawings only, never photos.
+4. Add `preview.webp`, a 640x360 picture of it for Settings.
 
 Everything a layout needs, fonts included, lives in its own folder, so two people can build layouts at once. If one needs a change in `app/core/`, make that a small pull request of its own.
 

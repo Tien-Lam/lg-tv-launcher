@@ -96,7 +96,15 @@
     img.draggable = false;
     img.style.width = ui.px(size.w);
     img.style.height = ui.px(size.h);
-    img.onerror = function () { img.style.visibility = 'hidden'; };
+    // A file that doesn't load gives way to the generic picture, in the same box.
+    img.onerror = function () {
+      var generic = window.LauncherDevices && window.LauncherDevices.generic({}).picture;
+      if (!generic || img.getAttribute('src') === generic.src) { img.style.visibility = 'hidden'; return; }
+      size = ui.fit(generic, w, h);
+      img.style.width = ui.px(size.w);
+      img.style.height = ui.px(size.h);
+      img.src = generic.src;
+    };
     img.src = picture.src;
     return img;
   };

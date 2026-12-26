@@ -4,10 +4,9 @@ Turns the name a TV gives an input into a device with a picture, logo and colour
 
 ## Using it
 
-Load the three scripts in this order, then use `window.LauncherDevices`. Every call answers straight away.
+Load the two scripts in this order, then use `window.LauncherDevices`. Every call answers straight away.
 
 ```html
-<script src="devices/photos.js"></script>
 <script src="devices/data.js"></script>
 <script src="devices/devices.js"></script>
 ```
@@ -43,7 +42,15 @@ For all but `model`, show `name` rather than the device's own name. The owner ca
 
 ## Pictures
 
-A device shows its photo if the package has one, then its drawing, then a generic picture. The photos are not in this repository, because most belong to the makers and have no reuse licence. Don't commit them.
+A device shows its photo if there is one, then its drawing, then a generic picture. Only devices without a photo have a drawing here.
+
+Most of the photos belong to the makers and have no reuse licence, and some belong to other sites. They are not covered by any licence of this project. `app/devices/photos/credits.txt` names the owner, licence and source of each, and goes into the package with them.
+
+The pictures are WebP, up to 800 pixels on the long side, which the largest layouts already enlarge a little. They are saved at quality 80, which looks the same as the originals on a TV.
+
+`tools/devices/import-pictures.py <folder>` puts a whole set of pictures in place. It cuts off shadows under a device, compresses each picture, and writes the credits, `photos.json` and `drawings.json`.
+
+To take out one photo, delete it, its line in `photos.json` and its entry in `credits.txt`. Then give the device a drawing in `drawings.json`: under `devices`, one that is listed under `files`. For a drawing of its own, add the file to `app/devices/drawings/` and list its size. Drawings of devices that now have photos are in the repository's history, up to commit `e989194`.
 
 ## Changing it
 
@@ -55,21 +62,17 @@ The sources are in `tools/devices/`. After a change, run `node tools/devices/bui
 | `names.mjs` | What TVs call them |
 | `accents.mjs` | Brand colours |
 | `logos.json` | Logo paths, made by `import-logos.py` |
-| `drawings.json` | Which drawing each device uses and its size, made by `import-drawings.mjs` |
+| `photos.json` | The photos: size, author, licence, source, and whether it shows the exact model |
+| `drawings.json` | Which drawing each other device uses, and every device's size in centimetres |
 
 If a device isn't recognised, add the name the TV shows to `names.mjs`. Most names there are assumptions that haven't been checked on a TV yet. Those marked "seen" come from published CEC scans.
 
-Logos come from [theSVG](https://github.com/glincker/thesvg) and [Simple Icons](https://simpleicons.org). The drawings are our own renders, and some show a maker's logo or name. All logos and names remain trademarks of their owners, who have no part in this project.
+Logos come from [theSVG](https://github.com/glincker/thesvg) and [Simple Icons](https://simpleicons.org). The drawings are our own renders, made with Claude, and some show a maker's logo or name. All logos and names remain trademarks of their owners, who have no part in this project.
 
 ## Packaging
 
 ```
-node tools/package.mjs                     # drawings only, safe to share
-node tools/package.mjs --photos <folder>   # with photos, for your own TV
+node tools/package.mjs
 ```
 
-Only photos with a transparent background are used. The others show as a box on a tile, so those devices keep their drawings; add `--boxed` to use them anyway.
-
-`tools/devices/trim-photos.py` prepares that folder from the collected photos. It cuts off shadows and reflections under a device, so that it stands on the bottom edge of its picture.
-
-This writes a `.zip` to `dist/` for uploading on the Glasshouse dashboard, and leaves the same files unpacked beside it. The one with photos is named `-private`; don't attach it to a release. It needs Node.js 22.2 or later and nothing else.
+This writes a `.zip` to `dist/` for uploading on the Glasshouse dashboard, and leaves the same files unpacked beside it. It needs Node.js 22.2 or later and nothing else.
