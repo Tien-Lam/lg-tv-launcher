@@ -160,6 +160,13 @@
     var a = ids.indexOf(input.id), b = ids.indexOf(other.id);
     ids.splice(a, 1);
     ids.splice(b, 0, input.id);
-    shared('setOrder', ['input', ids], cb);
+    shared('setOrder', ['input', ids], function (err) {
+      // Shown before Glasshouse is read again, so that the next move starts from here.
+      if (!err) {
+        catalogue.inputs.sort(function (x, y) { return ids.indexOf(x.id) - ids.indexOf(y.id); });
+        build();
+      }
+      cb(err);
+    });
   };
 })();

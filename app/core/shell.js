@@ -80,6 +80,10 @@
     }
   };
 
+  function updatePanels() {
+    for (var i = 0; i < panels.length; i++) if (panels[i].update) panels[i].update(tv.state);
+  }
+
   // ---- Layouts
   Launcher.addLayout = function (id, create) { registered[id] = create; };
 
@@ -136,10 +140,12 @@
       try {
         current.layout = registered[id](root, api);
         call('update', tv.state);
+        if (covered) call('covered', true);
       } catch (e) {
         current.layout = {};
-        failed(id, e);
+        return failed(id, e);
       }
+      updatePanels(); // Settings says which layout is in use.
     }
     function broke() {
       if (style.parentNode) document.head.removeChild(style);
@@ -178,7 +184,7 @@
     if (/^Waiting/.test(toast.textContent)) say('');
     useLayout();
     if (current && !loading) call('update', state);
-    for (var i = 0; i < panels.length; i++) if (panels[i].update) panels[i].update(state);
+    updatePanels();
     tick();
   }
 

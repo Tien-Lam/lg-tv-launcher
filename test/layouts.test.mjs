@@ -63,6 +63,24 @@ for (const id of layouts) {
     await close();
   });
 
+  test(`${id}: focus stays on an input when others come, go and move`, { skip }, async () => {
+    const { page, errors, close } = await open(`?layout=${id}&tv=simple`);
+    await page.evaluate(() => window.Launcher.api.open(window.Launcher.tv.state.inputs[1]));
+    await settle(page);
+    await page.evaluate(() => window.FakeTV.home());
+    await settle(page);
+    await page.evaluate(() => {
+      const of = (id, title, port) => ({ id, title, port });
+      window.FakeTV.set({ inputs: [of('hdmi4:xbox', 'Xbox', 4), of('hdmi3:shield', 'SHIELD', 3), of('hdmi2:playstation-5', 'PlayStation 5', 2)] });
+    });
+    await page.waitForFunction(() => window.Launcher.tv.state.inputs[2]?.name === 'PlayStation 5');
+    await page.keyboard.press('Enter');
+    await settle(page);
+    assert.deepEqual((await opened(page)).map((o) => o.id), ['hdmi2:playstation-5', 'hdmi2:playstation-5']);
+    assert.deepEqual(errors, []);
+    await close();
+  });
+
   test(`${id}: follows changes, covering and Home`, { skip }, async () => {
     const { page, errors, close } = await open(`?layout=${id}&tv=simple`);
     await page.evaluate(() => { window.FakeTV.plug(3, 'Xbox'); });

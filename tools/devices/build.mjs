@@ -27,7 +27,7 @@ const CATEGORIES = [
   ['other', 'Casting, meetings and more', ['Casting, meeting, security and other']],
 ];
 
-// The same squashing as compact() in app/devices/devices.js.
+// The same squashing as squash() in app/devices/devices.js.
 export function compact(text) {
   return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/\+/g, ' plus ').replace(/[^a-z0-9]+/g, '');
