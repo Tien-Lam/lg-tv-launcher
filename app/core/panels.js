@@ -240,22 +240,22 @@
 
   // ---- All apps
   function apps() {
-    var root = screen('all-apps'), panel = { el: root }, first = true, live = false;
+    var root = screen('all-apps'), panel = { el: root }, first = true;
     var grid = ui.grid(box(root, 96, 56, 1728, 1080 - 56 - EDGE * 2), 1080 - 56);
 
     function inputCell(input) {
-      return { cls: 'input' + (input.empty ? ' empty' : ''), ok: function () { Launcher.api.open(input); }, hold: function () { Launcher.api.showOptions(input); }, draw: function (e) {
+      return { cls: 'input' + (input.empty ? ' empty' : ''), id: input.key, ok: function () { Launcher.api.open(input); }, hold: function () { Launcher.api.showOptions(input); }, draw: function (e) {
         el('div', 'shot', null, e).appendChild(ui.picture(input.picture, 180, 92));
         el('div', 'name', input.name, e);
       } };
     }
     function appCell(app) {
-      return { cls: 'app', ok: function () { Launcher.api.openApp(app); }, draw: function (e) {
+      return { cls: 'app', id: app.id, ok: function () { Launcher.api.openApp(app); }, draw: function (e) {
         el('div', 'shot', null, e).appendChild(ui.appIcon(app, 112));
         el('div', 'name', app.title, e);
       } };
     }
-    function pill(text, ok) { return { cls: 'pill', text: text, ok: ok, draw: function (e) { el('span', '', text, e); } }; }
+    function pill(text, ok) { return { cls: 'pill', id: text, ok: ok, draw: function (e) { el('span', '', text, e); } }; }
 
     panel.update = function (s) {
       var rows = [], heads = [], y = EDGE, api = Launcher.api;
@@ -281,15 +281,11 @@
       s.extras.forEach(function (x) { pills.push(pill(x.name, function () { api.openExtra(x); })); });
       add(pills, { cols: 6, width: 268, height: 88, gap: 20, gapX: 24, cell: function (p) { return p; } });
       rows[rows.length - 1].height += 40;
-      // Live TV coming or going moves the others in its row: focus moves with them.
-      var moved = !first && grid.last() ? Number(s.liveTv) - Number(live) : 0;
-      live = s.liveTv;
       grid.set(rows, function (page) {
         heads.forEach(function (h) { ui.place(el('h2', '', h[0], page), { left: EDGE, top: h[1] }); });
         ui.place(api.clock(el('div', 'time', null, page)), { left: 1448, top: heads[0][1] + 6, width: 300 });
       }, !first);
       if (first && rows[start]) grid.to(start, 0);
-      if (moved) grid.to(rows.length - 1, Math.max(0, grid.col() + moved));
       first = false;
     };
     panel.key = grid.key;

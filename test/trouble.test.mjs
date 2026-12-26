@@ -153,7 +153,7 @@ for (const layout of ['four-doors', 'side-menu']) {
 test('All apps: focus stays on LG Home when Live TV appears', { skip }, async (t) => {
   const { page } = await open(t, 'simple', { change: (g) => {
     const real = g.channels;
-    g.channels = (cb) => { window.answerChannels = () => real(cb); };
+    g.channels = (cb) => { window.answerChannels = () => { g.channels = real; real(cb); }; };
   } });
   await page.evaluate(() => window.Launcher.api.showApps());
   for (let i = 0; i < 8; i++) await page.keyboard.press('ArrowDown');
@@ -162,15 +162,50 @@ test('All apps: focus stays on LG Home when Live TV appears', { skip }, async (t
   await page.evaluate(() => window.answerChannels());
   await page.waitForFunction(() => window.Launcher.tv.state.liveTv);
   assert.equal(await focus(), 'LG Home');
+  // A seventh button starts a row of its own.
+  await page.evaluate(() => {
+    const more = { id: 'dms:nas', title: 'My NAS', port: 0 };
+    window.Glasshouse.catalogue((err, c) => window.FakeTV.set({ inputs: [...c.inputs, more], channels: [] }));
+  });
+  await page.waitForFunction(() => !window.Launcher.tv.state.liveTv && window.Launcher.tv.state.extras.length === 4);
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await focus(), 'Settings');
+  await page.evaluate(() => window.FakeTV.set({ channels: [{ id: '1', number: '1', title: 'One' }] }));
+  await page.waitForFunction(() => window.Launcher.tv.state.liveTv);
+  assert.equal(await focus(), 'Settings');
 });
 
 test('pictures of inputs that are gone can be removed', { skip }, async (t) => {
   const context = await browser.newContext();
   t.after(() => context.close());
   const page = await context.newPage();
-  const store = { 'picture:hdmi1|old box': { src: 'data:image/webp;base64,AA', w: 4, h: 3 } };
+  const picture = { src: 'data:image/webp;base64,AA', w: 4, h: 3 };
+  // One the TV no longer lists, and one from a device without a name on a port that is empty now.
+  const store = { 'picture:hdmi1|old box': picture, 'picture:hdmi3|hdmi 3': picture };
   await page.addInitScript((value) => localStorage.setItem('stand-in:simple', value), JSON.stringify({ store, hidden: { app: [], input: [] }, order: { app: [], input: [] } }));
   await page.goto(`${site.url}?tv=simple#pictures`);
   await page.click('[aria-label="Remove your picture for old box"]');
-  await page.waitForFunction(() => !('picture:hdmi1|old box' in window.FakeTV.saved().store));
+  await page.click('[aria-label="Remove your picture for hdmi 3"]');
+  await page.waitForFunction(() => !Object.keys(window.FakeTV.saved().store).some((k) => /^picture:/.test(k)));
+});
+
+test('answers out of order leave what is saved on screen', { skip }, async (t) => {
+  const { page, names } = await open(t, 'simple');
+  await page.evaluate(() => {
+    const { tv } = window.Launcher, real = window.Glasshouse.storage.set, one = tv.state.inputs[0];
+    window.Glasshouse.storage.set = (key, value, cb) => setTimeout(() => real(key, value, cb), 200);
+    const first = new Promise((done) => tv.setChoice(one, { name: 'Den' }, done));
+    window.Glasshouse.storage.set = (key, value, cb) => setTimeout(() => cb(new Error('No answer')), 20);
+    return Promise.all([first, new Promise((done) => tv.setChoice(one, { name: 'Attic' }, done))]);
+  });
+  assert.equal((await names())[0], 'Den');
+});
+
+test('a chosen device is remembered for its port as soon as it is saved', { skip }, async (t) => {
+  const { page } = await open(t, 'unknown');
+  await page.evaluate(() => new Promise((done) => {
+    const { tv } = window.Launcher;
+    tv.setChoice(tv.state.inputs.find((i) => i.portNumber === 2), { device: 'playstation-5-slim-disc' }, done);
+  }));
+  await page.waitForFunction(() => window.FakeTV.saved().store.ports?.[2]?.device === 'playstation-5-slim-disc');
 });

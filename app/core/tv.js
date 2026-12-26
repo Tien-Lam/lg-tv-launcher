@@ -37,10 +37,14 @@
     s.history = known.history.map(function (h) { return { kind: h[0], key: h[1], at: h[2] }; });
     s.settings = { layout: known.layout, clock24: known.clock24 };
     s.ready = true;
-    // Not from a choice that may yet be refused.
-    var ports = saved && !saving && model.ports(list.inputs.concat(list.hidden), saved);
-    if (ports) keep('ports', ports);
+    remember();
     changed(s);
+  }
+
+  // Keeps the device on each port, but not from a choice that may yet be refused.
+  function remember() {
+    var ports = saved && !saving && tv.state.ready && model.ports(tv.state.inputs.concat(tv.state.hiddenInputs), saved);
+    if (ports) keep('ports', ports);
   }
 
   // Saves one value. Until the saved choices have been read, nothing may replace them.
@@ -53,7 +57,7 @@
     window.Glasshouse.storage.set(key, value, function (err) {
       saving--;
       cb(err);
-      if (outdated && !saving) reread();
+      if (outdated && !saving) reread(); else remember();
     });
   }
 
@@ -70,8 +74,8 @@
     c.waiting++;
     keep(key, value, function (err) {
       c.waiting--;
-      if (!err) c.saved = value;
-      else if (within && mine === c.newest) { within[name] = c.saved; build(); }
+      if (!err) c.saved = value; else if (mine === c.newest) c.refused = mine;
+      if (within && c.refused === c.newest) { within[name] = c.saved; build(); }
       if (cb) cb(err);
     });
     build();
@@ -157,10 +161,13 @@
 
   // What is saved for one input: { device, name, asked }, any of them missing.
   tv.choice = function (input) { return saved && saved.inputs[input.key] || {}; };
-  // The keys of pictures for inputs the TV no longer lists.
+  // Pictures for what is not plugged in now: [{ key, name, port, picture }].
   tv.sparePictures = function () {
-    var s = tv.state, all = s.inputs.concat(s.hiddenInputs);
-    return Object.keys(saved ? saved.pictures : {}).filter(function (k) { return saved.pictures[k] && model.indexOf(all, k) < 0; });
+    var s = tv.state, here = s.inputs.concat(s.hiddenInputs).filter(function (i) { return !i.empty; });
+    return Object.keys(saved ? saved.pictures : {}).filter(function (k) { return saved.pictures[k] && model.indexOf(here, k) < 0; }).map(function (k) {
+      var port = /^hdmi(\d)\|/.exec(k), label = port ? 'HDMI ' + port[1] : '';
+      return { key: k, name: tv.choice({ key: k }).name || k.split('|')[1] || label || k, port: label, picture: saved.pictures[k] };
+    });
   };
   tv.hasPicture = function (input) { return !!(saved && saved.pictures[input.key]); };
 
@@ -206,15 +213,6 @@
     if (a < 0 || b < 0) return cb(null); // Its id has just changed: the next press has the new one.
     ids.splice(a, 1);
     ids.splice(b, 0, input.id);
-    shared('setOrder', ['input', ids], function (err) {
-      // Shown before Glasshouse is read again, so that the next move starts from here.
-      if (!err) {
-        // What appeared in the meantime goes last, as Glasshouse puts it.
-        var place = function (i) { var at = ids.indexOf(i.id); return at < 0 ? ids.length : at; };
-        catalogue.inputs.sort(function (x, y) { return place(x) - place(y); });
-        build();
-      }
-      cb(err);
-    });
+    shared('setOrder', ['input', ids], cb);
   };
 })();

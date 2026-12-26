@@ -95,13 +95,15 @@
           remove.onclick = function () { tv.setPicture(input, null, saved('Removed your picture for ' + input.name + '.')); };
         });
         // They still take up room.
-        tv.sparePictures().forEach(function (key) {
-          var item = el('div', 'picture-item', null, list), words = el('div', 'words', null, item), name = key.split('|')[1] || key;
-          el('strong', '', name, words);
-          el('span', '', 'Not plugged in now', words);
-          var remove = el('button', '', 'Remove', item);
-          remove.setAttribute('aria-label', 'Remove your picture for ' + name);
-          remove.onclick = function () { tv.setPicture({ key: key }, null, saved('Removed your picture for ' + name + '.')); };
+        tv.sparePictures().forEach(function (spare) {
+          var item = el('div', 'picture-item', null, list), img = el('img', '', null, el('div', 'shot', null, item));
+          img.alt = '';
+          img.src = spare.picture.src;
+          var words = el('div', 'words', null, item), remove = el('button', '', 'Remove', item);
+          el('strong', '', spare.name, words);
+          el('span', '', (spare.port ? spare.port + ', n' : 'N') + 'ot plugged in now', words);
+          remove.setAttribute('aria-label', 'Remove your picture for ' + spare.name);
+          remove.onclick = function () { tv.setPicture(spare, null, saved('Removed your picture for ' + spare.name + '.')); };
         });
       });
     }
