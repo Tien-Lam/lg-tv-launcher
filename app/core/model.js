@@ -71,7 +71,8 @@
       if (view.device) { view.recognised = 'remembered'; view.name = before.name; }
     }
     if (!view.device) {
-      view.recognised = own.name || picture ? 'chosen' : 'unknown';
+      // A USB drive has a name of its own, and no model worth asking for.
+      view.recognised = own.name || picture ? 'chosen' : /^usb/.test(raw.id) ? 'matched' : 'unknown';
       view.device = devices.generic(raw);
       view.name = portName(raw.title) ? 'New device' : clean(raw.title);
     }

@@ -56,8 +56,10 @@ body { font-size: .3rem; -webkit-user-select: none; user-select: none; }
 .options .field:focus { border-color: #ff9470; }
 
 .picker .device { padding: .16rem .16rem .2rem; border-radius: .24rem; background: #6883b3; }
-.picker .device .shot { height: 2.32rem; }
-.picker .device .name { font-size: .29rem; line-height: .4rem; height: .4rem; margin-top: .14rem; font-weight: 600; text-align: center; }
+.picker .side .row { font-size: .3rem; }
+.picker .device .shot { height: 2.1rem; }
+/* Two lines: models often differ only in their last word. */
+.picker .device .name { height: .72rem; margin-top: .1rem; overflow: hidden; white-space: normal; font-size: .28rem; line-height: .36rem; font-weight: 600; text-align: center; }
 .picker .device.focus { background: #c3d5f2; color: #10223d; box-shadow: 0 0 0 .07rem #eaf2ff; }
 .picker .note { position: absolute; font-size: .34rem; line-height: .5rem; }
 .picker .row.button { background: #2c4470; }

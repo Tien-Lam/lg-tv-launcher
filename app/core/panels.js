@@ -168,7 +168,7 @@
         var pic = el('div', 'shot', null, e);
         // A logo says more than a plain box does.
         var logo = d.picture.kind === 'generic' ? ui.logo(d.logo, 200, 110) : null;
-        pic.appendChild(logo || ui.picture(d.picture, 310, 200));
+        pic.appendChild(logo || ui.picture(d.picture, 310, 196));
         el('div', 'name', d.name, e);
       } };
     }
