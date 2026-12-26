@@ -4,6 +4,9 @@
 //   node tools/package.mjs                     drawings only, safe to share
 //   node tools/package.mjs --photos <folder>   with device photos, for your own TV
 //
+// Photos with a white or scenic background show as a box on a tile, so those
+// devices keep their drawings. Add --boxed to use the photos anyway.
+//
 // The photo folder holds <device id>.webp files and their metadata.json. Most of
 // those photos belong to the makers, so a package with them is private: never
 // commit it or attach it to a release. Each run also leaves the same files
@@ -67,19 +70,19 @@ function filesIn(folder) {
 }
 
 // Copies the photos marked for use and returns the manifest devices.js reads.
-function addPhotos(from, to) {
+function addPhotos(from, to, boxed) {
   const metadata = JSON.parse(readFileSync(join(from, 'metadata.json'), 'utf8'));
   const manifest = {};
   mkdirSync(to, { recursive: true });
   for (const [id, photo] of Object.entries(metadata)) {
-    if (photo.use !== 'photo') continue;
+    if (photo.use !== 'photo' || (photo.background !== 'transparent' && !boxed)) continue;
     cpSync(join(from, photo.file), join(to, `${id}.webp`));
     manifest[id] = [photo.width, photo.height];
   }
   return manifest;
 }
 
-export function buildPackage({ app = join(ROOT, 'app'), out = join(ROOT, 'dist'), photos } = {}) {
+export function buildPackage({ app = join(ROOT, 'app'), out = join(ROOT, 'dist'), photos, boxed = false } = {}) {
   const name = photos ? 'lg-input-launcher-private' : 'lg-input-launcher';
   const folder = join(out, name);
   const photoFolder = join(folder, 'devices', 'photos');
@@ -89,7 +92,7 @@ export function buildPackage({ app = join(ROOT, 'app'), out = join(ROOT, 'dist')
 
   let count = 0;
   if (photos) {
-    const manifest = addPhotos(resolve(photos), photoFolder);
+    const manifest = addPhotos(resolve(photos), photoFolder, boxed);
     count = Object.keys(manifest).length;
     if (!count) throw new Error(`No photos marked for use in ${photos}`);
     writeFileSync(join(folder, 'devices', 'photos.js'), `window.LauncherDevicePhotos = ${JSON.stringify(manifest)};\n`);
@@ -111,7 +114,7 @@ export function buildPackage({ app = join(ROOT, 'app'), out = join(ROOT, 'dist')
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { values } = parseArgs({ options: { photos: { type: 'string' } } });
+  const { values } = parseArgs({ options: { photos: { type: 'string' }, boxed: { type: 'boolean' } } });
   const made = buildPackage(values);
   console.log(`${relative(process.cwd(), made.path)}: ${(made.bytes / MB).toFixed(1)} MB, ${made.files} files, ${made.photos} photos`);
   if (made.photos) console.log('Private: this one holds makers\' photos. Upload it to your own TV only.');

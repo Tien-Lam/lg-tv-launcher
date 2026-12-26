@@ -68,4 +68,6 @@ node tools/package.mjs                     # drawings only, safe to share
 node tools/package.mjs --photos <folder>   # with photos, for your own TV
 ```
 
+Only photos with a transparent background are used. The others show as a box on a tile, so those devices keep their drawings; add `--boxed` to use them anyway.
+
 This writes a `.zip` to `dist/` for uploading on the Glasshouse dashboard, and leaves the same files unpacked beside it. The one with photos is named `-private`; don't attach it to a release. It needs Node.js 22.2 or later and nothing else.

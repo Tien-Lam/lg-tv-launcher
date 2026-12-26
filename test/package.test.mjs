@@ -42,9 +42,11 @@ function setup(t) {
   write('app/devices/photos/stray.webp', 'a photo left in the checkout');
   write('photos/one.webp', 'photo one');
   write('photos/two.webp', 'photo two');
+  write('photos/three.webp', 'photo three');
   write('photos/metadata.json', JSON.stringify({
-    one: { file: 'one.webp', width: 800, height: 600, use: 'photo' },
-    two: { file: 'two.webp', width: 800, height: 500, use: 'drawing' },
+    one: { file: 'one.webp', width: 800, height: 600, use: 'photo', background: 'transparent' },
+    two: { file: 'two.webp', width: 800, height: 500, use: 'drawing', background: 'transparent' },
+    three: { file: 'three.webp', width: 700, height: 500, use: 'photo', background: 'white' },
   }));
   return { folder, app: join(folder, 'app'), out: join(folder, 'dist'), photos: join(folder, 'photos') };
 }
@@ -69,6 +71,12 @@ test('with photos the package holds those marked for use, and lists them', (t) =
   assert.equal(files['devices/photos.js'], 'window.LauncherDevicePhotos = {"one":[800,600]};\n');
   // and the checkout is untouched
   assert.equal(readFileSync(join(app, 'devices/photos.js'), 'utf8'), 'window.LauncherDevicePhotos = {};');
+});
+
+test('photos with a background are left out unless asked for', (t) => {
+  const { app, out, photos } = setup(t);
+  assert.ok(!('devices/photos/three.webp' in unzip(buildPackage({ app, out, photos }).path)));
+  assert.ok('devices/photos/three.webp' in unzip(buildPackage({ app, out, photos, boxed: true }).path));
 });
 
 test('the same files make the same package', (t) => {
