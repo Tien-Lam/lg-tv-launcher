@@ -7,10 +7,11 @@
 // Photos with a white or scenic background show as a box on a tile, so those
 // devices keep their drawings. Add --boxed to use the photos anyway.
 //
-// The photo folder holds <device id>.webp files and their metadata.json. Most of
-// those photos belong to the makers, so a package with them is private: never
-// commit it or attach it to a release. Each run also leaves the same files
-// unpacked in dist/, to open in a browser.
+// The folder holds pictures.json, which says which devices use a photo and where
+// it is, and beside the photos a metadata.json with their sizes. Most of the
+// photos belong to the makers, so a package with them is private: never commit it
+// or attach it to a release. Each run also leaves the same files unpacked in
+// dist/, to open in a browser.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -71,13 +72,16 @@ function filesIn(folder) {
 
 // Copies the photos marked for use and returns the manifest devices.js reads.
 function addPhotos(from, to, boxed) {
-  const metadata = JSON.parse(readFileSync(join(from, 'metadata.json'), 'utf8'));
+  const read = (path) => JSON.parse(readFileSync(join(from, path), 'utf8'));
+  const sizes = {};
   const manifest = {};
   mkdirSync(to, { recursive: true });
-  for (const [id, photo] of Object.entries(metadata)) {
-    if (photo.use !== 'photo' || (photo.background !== 'transparent' && !boxed)) continue;
-    cpSync(join(from, photo.file), join(to, `${id}.webp`));
-    manifest[id] = [photo.width, photo.height];
+  for (const [id, picture] of Object.entries(read('pictures.json'))) {
+    if (picture.kind !== 'photo' || (picture.background !== 'transparent' && !boxed)) continue;
+    const list = join(dirname(picture.file), 'metadata.json');
+    sizes[list] ||= read(list);
+    cpSync(join(from, picture.file), join(to, `${id}.webp`));
+    manifest[id] = [sizes[list][id].width, sizes[list][id].height];
   }
   return manifest;
 }

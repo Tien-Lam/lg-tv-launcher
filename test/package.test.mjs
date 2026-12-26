@@ -40,13 +40,14 @@ function setup(t) {
   write('app/launcher.json', '{}');
   write('app/devices/photos.js', 'window.LauncherDevicePhotos = {};');
   write('app/devices/photos/stray.webp', 'a photo left in the checkout');
-  write('photos/one.webp', 'photo one');
-  write('photos/two.webp', 'photo two');
-  write('photos/three.webp', 'photo three');
-  write('photos/metadata.json', JSON.stringify({
-    one: { file: 'one.webp', width: 800, height: 600, use: 'photo', background: 'transparent' },
-    two: { file: 'two.webp', width: 800, height: 500, use: 'drawing', background: 'transparent' },
-    three: { file: 'three.webp', width: 700, height: 500, use: 'photo', background: 'white' },
+  for (const name of ['one', 'two', 'three']) write(`photos/set/${name}.webp`, `photo ${name}`);
+  write('photos/set/metadata.json', JSON.stringify({
+    one: { width: 800, height: 600 }, two: { width: 800, height: 500 }, three: { width: 700, height: 500 },
+  }));
+  write('photos/pictures.json', JSON.stringify({
+    one: { kind: 'photo', file: 'set/one.webp', background: 'transparent' },
+    two: { kind: 'drawing', file: 'drawings/two.webp', background: 'transparent' },
+    three: { kind: 'photo', file: 'set/three.webp', background: 'white' },
   }));
   return { folder, app: join(folder, 'app'), out: join(folder, 'dist'), photos: join(folder, 'photos') };
 }
